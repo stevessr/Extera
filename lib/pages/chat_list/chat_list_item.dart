@@ -20,6 +20,14 @@ import '../../config/themes.dart';
 import '../../utils/date_time_extension.dart';
 import '../../widgets/avatar.dart';
 
+// Laying out a huge lastEvent body costs hundreds of ms per frame; cap the preview.
+String _truncateLastEventPreview(String text) {
+  const maxPreviewCharacters = 200;
+  final characters = text.characters;
+  if (characters.length <= maxPreviewCharacters) return text;
+  return '${characters.take(maxPreviewCharacters)}...';
+}
+
 /// Memoized hero-user loads for unnamed rooms. The FutureBuilder future used
 /// to be recreated on every rebuild, refiring per-hero database lookups each
 /// sync tick. Keyed by room id and hero set so membership changes retrigger;
@@ -441,23 +449,25 @@ class ChatListItem extends StatelessWidget {
                                   ),
                                 Flexible(
                                   child: Text(
-                                    room.membership == Membership.invite
-                                        ? room
-                                                  .getState(
-                                                    EventTypes.RoomMember,
-                                                    room.client.userID!,
-                                                  )
-                                                  ?.content
-                                                  .tryGet<String>('reason') ??
-                                              (isDirectChat
-                                                  ? L10n.of(
-                                                      context,
-                                                    ).newChatRequest
-                                                  : L10n.of(
-                                                      context,
-                                                    ).inviteGroupChat)
-                                        : snapshot.data ??
-                                              L10n.of(context).noMessagesYet,
+                                    _truncateLastEventPreview(
+                                      room.membership == Membership.invite
+                                          ? room
+                                                    .getState(
+                                                      EventTypes.RoomMember,
+                                                      room.client.userID!,
+                                                    )
+                                                    ?.content
+                                                    .tryGet<String>('reason') ??
+                                                (isDirectChat
+                                                    ? L10n.of(
+                                                        context,
+                                                      ).newChatRequest
+                                                    : L10n.of(
+                                                        context,
+                                                      ).inviteGroupChat)
+                                          : snapshot.data ??
+                                                L10n.of(context).noMessagesYet,
+                                    ),
                                     softWrap: false,
                                     maxLines: room.notificationCount >= 1
                                         ? 2

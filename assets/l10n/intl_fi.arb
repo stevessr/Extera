@@ -1,2646 +1,4286 @@
 {
-  "repeatPassword": "Salasana uudelleen",
-  "@repeatPassword": {},
-  "about": "Tietoa Exteraista",
-  "@about": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "accept": "Hyväksy",
-  "@accept": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "account": "Tili",
-  "@account": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "acceptedTheInvitation": "{username} hyväksyi kutsun",
-  "@acceptedTheInvitation": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "activatedEndToEndEncryption": "🔐 {username} otti käyttöön päästä-päähän salauksen",
-  "@activatedEndToEndEncryption": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "archive": "Arkisto",
-  "@archive": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "askSSSSSign": "Voidaksesi allekirjoittaa toisen henkilön, syötä turvavaraston salalause tai palautusavain.",
-  "@askSSSSSign": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "addEmail": "Lisää sähköpostiosoite",
-  "@addEmail": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "addToSpace": "Lisää tilaan",
-  "@addToSpace": {},
-  "admin": "Ylläpitäjä",
-  "@admin": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "alias": "alias",
-  "@alias": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "all": "Kaikki",
-  "@all": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "allChats": "Kaikki keskustelut",
-  "@allChats": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "answeredTheCall": "{senderName} vastasi puheluun",
-  "@answeredTheCall": {
-    "type": "String",
-    "placeholders": {
-      "senderName": {
-        "type": "String"
-      }
-    }
-  },
-  "anyoneCanJoin": "Kuka tahansa voi liittyä",
-  "@anyoneCanJoin": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "appLock": "Sovelluksen lukitus",
-  "@appLock": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "areGuestsAllowedToJoin": "Sallitaanko vieraiden liittyminen",
-  "@areGuestsAllowedToJoin": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "areYouSureYouWantToLogout": "Haluatko varmasti kirjautua ulos?",
-  "@areYouSureYouWantToLogout": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "areYouSure": "Oletko varma?",
-  "@areYouSure": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "autoplayImages": "Toista animoidut tarrat ja emojit automaattisesti",
-  "@autoplayImages": {
-    "type": "String",
-    "placeholder": {}
-  },
-  "askVerificationRequest": "Hyväksytäänkö tämä varmennuspyyntö käyttäjältä {username}?",
-  "@askVerificationRequest": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "sendOnEnter": "Lähetä painamalla rivinvaihtonäppäintä",
-  "@sendOnEnter": {},
-  "badServerVersionsException": "Kotipalvelin tukee Matrix Spec versio(it)a:\n{serverVersions}, mutta tämä sovellus tukee vain versio(it)a {supportedVersions}",
-  "@badServerVersionsException": {
-    "type": "String",
-    "placeholders": {
-      "serverVersions": {
-        "type": "String"
-      },
-      "supportedVersions": {
-        "type": "String"
-      }
-    }
-  },
-  "badServerLoginTypesException": "Tämä kotipalvelin tukee sisäänkirjautumistapoja: \n{serverVersions},\nmutta tämä sovellus tukee vain -tapoja: \n{supportedVersions}",
-  "@badServerLoginTypesException": {
-    "type": "String",
-    "placeholders": {
-      "serverVersions": {
-        "type": "String"
-      },
-      "supportedVersions": {
-        "type": "String"
-      }
-    }
-  },
-  "banFromChat": "Anna porttikielto keskusteluun",
-  "@banFromChat": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "banned": "Porttikiellossa",
-  "@banned": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "bannedUser": "{username} antoi porttikiellon käyttäjälle {targetName}",
-  "@bannedUser": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "targetName": {
-        "type": "String"
-      }
-    }
-  },
-  "blockDevice": "Estä laite",
-  "@blockDevice": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "blocked": "Estetty",
-  "@blocked": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "botMessages": "Bottien lähettämät viestit",
-  "@botMessages": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "cancel": "Peruuta",
-  "@cancel": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "changeDeviceName": "Vaihda laitteen nimeä",
-  "@changeDeviceName": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "changedTheChatAvatar": "{username} muutti keskustelun kuvaa",
-  "@changedTheChatAvatar": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "changedTheChatNameTo": "{username} asetti keskustelun nimeksi: '{chatname}'",
-  "@changedTheChatNameTo": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "chatname": {
-        "type": "String"
-      }
-    }
-  },
-  "changedTheDisplaynameTo": "{username} asetti näyttönimekseen: '{displayname}'",
-  "@changedTheDisplaynameTo": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "displayname": {
-        "type": "String"
-      }
-    }
-  },
-  "changedTheGuestAccessRules": "{username} muutti vieraspääsyn sääntöjä",
-  "@changedTheGuestAccessRules": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "changedTheGuestAccessRulesTo": "{username} asetti vieraspääsyn säännö(i)ksi: {rules}",
-  "@changedTheGuestAccessRulesTo": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "rules": {
-        "type": "String"
-      }
-    }
-  },
-  "changedTheHistoryVisibility": "{username} muutti historian näkyvyyttä",
-  "@changedTheHistoryVisibility": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "changedTheHistoryVisibilityTo": "{username} asetti historian näkymissäännöksi: {rules}",
-  "@changedTheHistoryVisibilityTo": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "rules": {
-        "type": "String"
-      }
-    }
-  },
-  "changedTheJoinRules": "{username} muutti liittymissääntöjä",
-  "@changedTheJoinRules": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "changedTheJoinRulesTo": "{username} asetti liittymissäännöiksi: {joinRules}",
-  "@changedTheJoinRulesTo": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "joinRules": {
-        "type": "String"
-      }
-    }
-  },
-  "changedTheProfileAvatar": "{username} vaihtoi profiilikuvaansa",
-  "@changedTheProfileAvatar": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "changedTheRoomInvitationLink": "{username} muutti kutsulinkkiä",
-  "@changedTheRoomInvitationLink": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "changePassword": "Vaihda salasana",
-  "@changePassword": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "changedTheRoomAliases": "{username} muutti huoneen aliaksia",
-  "@changedTheRoomAliases": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "cantOpenUri": "URI-osoitetta {uri} ei voida avata",
-  "@cantOpenUri": {
-    "type": "String",
-    "placeholders": {
-      "uri": {
-        "type": "String"
-      }
-    }
-  },
-  "changedTheChatDescriptionTo": "{username} asetti keskustelun kuvaukseksi: '{description}'",
-  "@changedTheChatDescriptionTo": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "description": {
-        "type": "String"
-      }
-    }
-  },
-  "changedTheChatPermissions": "{username} muutti keskustelun oikeuksia",
-  "@changedTheChatPermissions": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "changeTheme": "Vaihda tyyliäsi",
-  "@changeTheme": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "yourChatBackupHasBeenSetUp": "Keskustelujesi varmuuskopiointi on asetettu.",
-  "@yourChatBackupHasBeenSetUp": {},
-  "chatBackup": "Keskustelun varmuuskopiointi",
-  "@chatBackup": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "chatBackupDescription": "Vanhat viestisi on suojattu palautusavaimella. Varmistathan ettet hävitä sitä.",
-  "@chatBackupDescription": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "chatDetails": "Keskustelun tiedot",
-  "@chatDetails": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "chatHasBeenAddedToThisSpace": "Keskustelu on lisätty tähän tilaan",
-  "@chatHasBeenAddedToThisSpace": {},
-  "chats": "Keskustelut",
-  "@chats": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "chooseAStrongPassword": "Valitse vahva salasana",
-  "@chooseAStrongPassword": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "close": "Sulje",
-  "@close": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "commandHint_html": "Lähetä HTML-muotoiltua tekstiä",
-  "@commandHint_html": {
-    "type": "String",
-    "description": "Usage hint for the command /html"
-  },
-  "commandHint_ban": "Anna syötetylle käyttäjälle porttikielto tähän huoneeseen",
-  "@commandHint_ban": {
-    "type": "String",
-    "description": "Usage hint for the command /ban"
-  },
-  "commandHint_invite": "Kutsu syötetty käyttäjä tähän huoneeseen",
-  "@commandHint_invite": {
-    "type": "String",
-    "description": "Usage hint for the command /invite"
-  },
-  "commandHint_leave": "Poistu tästä huoneesta",
-  "@commandHint_leave": {
-    "type": "String",
-    "description": "Usage hint for the command /leave"
-  },
-  "commandHint_myroomavatar": "Aseta profiilikuvasi tähän huoneeseen (syöttämällä mxc-uri)",
-  "@commandHint_myroomavatar": {
-    "type": "String",
-    "description": "Usage hint for the command /myroomavatar"
-  },
-  "commandHint_myroomnick": "Aseta näyttönimesi vain tässä huoneessa",
-  "@commandHint_myroomnick": {
-    "type": "String",
-    "description": "Usage hint for the command /myroomnick"
-  },
-  "commandHint_op": "Aseta käyttäjän voimataso (oletus: 50)",
-  "@commandHint_op": {
-    "type": "String",
-    "description": "Usage hint for the command /op"
-  },
-  "commandHint_plain": "Lähetä muotoilematonta tekstiä",
-  "@commandHint_plain": {
-    "type": "String",
-    "description": "Usage hint for the command /plain"
-  },
-  "commandHint_react": "Lähetä vastaus reaktiona",
-  "@commandHint_react": {
-    "type": "String",
-    "description": "Usage hint for the command /react"
-  },
-  "create": "Luo",
-  "@create": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "createdTheChat": "{username} loi keskustelun",
-  "@createdTheChat": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "createNewSpace": "Uusi tila",
-  "@createNewSpace": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "currentlyActive": "Aktiivinen nyt",
-  "@currentlyActive": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "dateWithoutYear": "{day}.{month}",
-  "@dateWithoutYear": {
-    "type": "String",
-    "placeholders": {
-      "month": {
-        "type": "String"
-      },
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "dateAndTimeOfDay": "{date}, {timeOfDay}",
-  "@dateAndTimeOfDay": {
-    "type": "String",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      },
-      "timeOfDay": {
-        "type": "String"
-      }
-    }
-  },
-  "dateWithYear": "{day}.{month}.{year}",
-  "@dateWithYear": {
-    "type": "String",
-    "placeholders": {
-      "year": {
-        "type": "String"
-      },
-      "month": {
-        "type": "String"
-      },
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "deactivateAccountWarning": "Tämä poistaa tunnuksesi käytöstä. Tätä ei voi kumota! Oletko varma?",
-  "@deactivateAccountWarning": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "defaultPermissionLevel": "Uusien käyttäjien oikeuksien oletustaso",
-  "@defaultPermissionLevel": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "delete": "Poista",
-  "@delete": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "deleteAccount": "Poista tunnus",
-  "@deleteAccount": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "deleteMessage": "Poista viesti",
-  "@deleteMessage": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "device": "Laite",
-  "@device": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "deviceId": "Laite-ID",
-  "@deviceId": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "devices": "Laitteet",
-  "@devices": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "directChats": "Suorat keskustelut",
-  "@directChats": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "displaynameHasBeenChanged": "Näyttönimi on vaihdettu",
-  "@displaynameHasBeenChanged": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "downloadFile": "Lataa tiedosto",
-  "@downloadFile": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "edit": "Muokkaa",
-  "@edit": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "editBlockedServers": "Muokkaa estettyjä palvelimia",
-  "@editBlockedServers": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "editDisplayname": "Muokkaa näyttönimeä",
-  "@editDisplayname": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "editRoomAliases": "Muokkaa huoneen aliaksia",
-  "@editRoomAliases": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "editRoomAvatar": "Muokkaa huoneen profiilikuvaa",
-  "@editRoomAvatar": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "emoteExists": "Emote on jo olemassa!",
-  "@emoteExists": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "emoteInvalid": "Epäkelpo emote-lyhytkoodi",
-  "@emoteInvalid": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "emotePacks": "Huoneen emote-paketit",
-  "@emotePacks": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "emoteSettings": "Emote-asetukset",
-  "@emoteSettings": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "emoteShortcode": "Emote-lyhytkoodi",
-  "@emoteShortcode": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "emoteWarnNeedToPick": "Emote-lyhytkoodi ja kuva on valittava!",
-  "@emoteWarnNeedToPick": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "emptyChat": "Tyhjä keskustelu",
-  "@emptyChat": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "enableEncryptionWarning": "Et voi poistaa salausta myöhemmin. Oletko varma?",
-  "@enableEncryptionWarning": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "encryptionNotEnabled": "Salaus ei ole käytössä",
-  "@encryptionNotEnabled": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "endedTheCall": "{senderName} päätti puhelun",
-  "@endedTheCall": {
-    "type": "String",
-    "placeholders": {
-      "senderName": {
-        "type": "String"
-      }
-    }
-  },
-  "enterAnEmailAddress": "Syötä sähköposti-osoite",
-  "@enterAnEmailAddress": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "homeserver": "Kotipalvelin",
-  "@homeserver": {},
-  "enterYourHomeserver": "Syötä kotipalvelimesi",
-  "@enterYourHomeserver": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "errorObtainingLocation": "Virhe paikannuksessa: {error}",
-  "@errorObtainingLocation": {
-    "type": "String",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "everythingReady": "Kaikki on valmista!",
-  "@everythingReady": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "extremeOffensive": "Erittäin loukkaavaa",
-  "@extremeOffensive": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "fileName": "Tiedostonimi",
-  "@fileName": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "fromJoining": "Alkaen liittymisestä",
-  "@fromJoining": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "fromTheInvitation": "Alkaen kutsumisesta",
-  "@fromTheInvitation": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "goToTheNewRoom": "Mene uuteen huoneeseen",
-  "@goToTheNewRoom": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "group": "Ryhmä",
-  "@group": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "groupIsPublic": "Ryhmä on julkinen",
-  "@groupIsPublic": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "groups": "Ryhmät",
-  "@groups": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "groupWith": "Ryhmä seuralaisina {displayname}",
-  "@groupWith": {
-    "type": "String",
-    "placeholders": {
-      "displayname": {
-        "type": "String"
-      }
-    }
-  },
-  "guestsAreForbidden": "Vieraat on kielletty",
-  "@guestsAreForbidden": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "guestsCanJoin": "Vieraat voivat liittyä",
-  "@guestsCanJoin": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "hasWithdrawnTheInvitationFor": "{username} on perunnut käyttäjän {targetName} kutsun",
-  "@hasWithdrawnTheInvitationFor": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "targetName": {
-        "type": "String"
-      }
-    }
-  },
-  "help": "Apua",
-  "@help": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "hideRedactedEvents": "Piilota poistetut tapahtumat",
-  "@hideRedactedEvents": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "hideUnknownEvents": "Piilota tuntemattomat tapahtumat",
-  "@hideUnknownEvents": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "howOffensiveIsThisContent": "Kuinka loukkaavaa tämä sisältö on?",
-  "@howOffensiveIsThisContent": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "id": "ID",
-  "@id": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "identity": "Identiteetti",
-  "@identity": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "ignore": "Jätä huomioitta",
-  "@ignore": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "ignoredUsers": "Huomiotta jätetyt käyttäjät",
-  "@ignoredUsers": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "inviteContact": "Kutsu yhteystieto",
-  "@inviteContact": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "invited": "Kutsuttu",
-  "@invited": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "invitedUser": "📩 {username} kutsui käyttäjän {targetName}",
-  "@invitedUser": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "targetName": {
-        "type": "String"
-      }
-    }
-  },
-  "invitedUsersOnly": "Vain kutsutut käyttäjät",
-  "@invitedUsersOnly": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "inviteForMe": "Kutsu minua varten",
-  "@inviteForMe": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "inviteText": "{username} kutsui sinut Exteratiin.\n1. Viereaile sivulla: https://extera.xyz ja asenna sovellus\n2. Rekisteröidy tai kirjaudu sisään\n3. Avaa kutsulinkki:\n{link}",
-  "@inviteText": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "link": {
-        "type": "String"
-      }
-    }
-  },
-  "kicked": "👞 {username} potki käyttäjän {targetName}",
-  "@kicked": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "targetName": {
-        "type": "String"
-      }
-    }
-  },
-  "kickedAndBanned": "🙅 {username} potki ja antoi porttikiellon käyttäjälle {targetName}",
-  "@kickedAndBanned": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "targetName": {
-        "type": "String"
-      }
-    }
-  },
-  "kickFromChat": "Potki keskustelusta",
-  "@kickFromChat": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "lastActiveAgo": "Aktiivinen viimeksi: {localizedTimeShort}",
-  "@lastActiveAgo": {
-    "type": "String",
-    "placeholders": {
-      "localizedTimeShort": {
-        "type": "String"
-      }
-    }
-  },
-  "leave": "Poistu",
-  "@leave": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "leftTheChat": "Poistui keskustelusta",
-  "@leftTheChat": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "license": "Lisenssi",
-  "@license": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "lightTheme": "Vaalea",
-  "@lightTheme": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "loadingPleaseWait": "Ladataan... Hetkinen.",
-  "@loadingPleaseWait": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "loadCountMoreParticipants": "Lataa vielä {count} osallistujaa",
-  "@loadCountMoreParticipants": {
-    "type": "String",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "loadMore": "Lataa lisää…",
-  "@loadMore": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "locationDisabledNotice": "Sijaintipalvelut ovat poissa käytöstä. Otathan ne käyttöön jakaaksesi sijaintisi.",
-  "@locationDisabledNotice": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "locationPermissionDeniedNotice": "SIjaintioikeus on estetty. Myönnäthän sen jakaaksesi sijaintisi.",
-  "@locationPermissionDeniedNotice": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "login": "Kirjaudu sisään",
-  "@login": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "logInTo": "Kirjaudu sisään palvelimelle {homeserver}",
-  "@logInTo": {
-    "type": "String",
-    "placeholders": {
-      "homeserver": {
-        "type": "String"
-      }
-    }
-  },
-  "logout": "Kirjaudu ulos",
-  "@logout": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "mention": "Mainitse",
-  "@mention": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "messages": "Viestit",
-  "@messages": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "moderator": "Valvoja",
-  "@moderator": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "muteChat": "Vaienna keskustelu",
-  "@muteChat": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "newChat": "Uusi keskustelu",
-  "@newChat": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "newMessageInFluffyChat": "💬 Uusi viesti FluffyChätissä",
-  "@newMessageInFluffyChat": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "newVerificationRequest": "Uusi varmennuspyyntö!",
-  "@newVerificationRequest": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "next": "Seuraava",
-  "@next": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "no": "Ei",
-  "@no": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "noConnectionToTheServer": "Ei yhteyttä palvelimeen",
-  "@noConnectionToTheServer": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "noEncryptionForPublicRooms": "Voit ottaa salauksen käyttöön vasta kun huone ei ole julkisesti liityttävissä.",
-  "@noEncryptionForPublicRooms": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "noMatrixServer": "{server1} ei ole Matrix-palvelin, käytetäänkö {server2} sen sijaan?",
-  "@noMatrixServer": {
-    "type": "String",
-    "placeholders": {
-      "server1": {
-        "type": "String"
-      },
-      "server2": {
-        "type": "String"
-      }
-    }
-  },
-  "scanQrCode": "Skannaa QR-koodi",
-  "@scanQrCode": {},
-  "none": "Ei yhtään",
-  "@none": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "noPasswordRecoveryDescription": "Et ole vielä lisännyt tapaa salasanasi palauttamiseksi.",
-  "@noPasswordRecoveryDescription": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "noRoomsFound": "Huoneita ei löytynyt…",
-  "@noRoomsFound": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "notifications": "Ilmoitukset",
-  "@notifications": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "numUsersTyping": "{count} käyttäjää kirjoittavat…",
-  "@numUsersTyping": {
-    "type": "String",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "obtainingLocation": "Paikannetaan sijantia…",
-  "@obtainingLocation": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "offensive": "Loukkaava",
-  "@offensive": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "offline": "Poissa verkosta",
-  "@offline": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "ok": "ok",
-  "@ok": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "online": "Linjoilla",
-  "@online": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "copiedToClipboard": "Kopioitu leikepöydälle",
-  "@copiedToClipboard": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "copy": "Kopioi",
-  "@copy": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "changeYourAvatar": "Vaihda profiilikuvasi",
-  "@changeYourAvatar": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "chat": "Keskustelu",
-  "@chat": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "clearArchive": "Tyhjennä arkisto",
-  "@clearArchive": {},
-  "forward": "Edelleenlähetä",
-  "@forward": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "commandHint_join": "Liity syötettyyn huoneeseen",
-  "@commandHint_join": {
-    "type": "String",
-    "description": "Usage hint for the command /join"
-  },
-  "commandHint_me": "Kuvaile itseäsi",
-  "@commandHint_me": {
-    "type": "String",
-    "description": "Usage hint for the command /me"
-  },
-  "compareEmojiMatch": "Vertaa hymiöitä",
-  "@compareEmojiMatch": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "confirm": "Vahvista",
-  "@confirm": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "containsUserName": "Sisältää käyttäjätunnuksen",
-  "@containsUserName": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "countParticipants": "{count} osallistujaa",
-  "@countParticipants": {
-    "type": "String",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "changeTheHomeserver": "Vaihda kotipalvelinta",
-  "@changeTheHomeserver": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "changeTheNameOfTheGroup": "Vaihda ryhmän nimeä",
-  "@changeTheNameOfTheGroup": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "channelCorruptedDecryptError": "Salaus on korruptoitunut",
-  "@channelCorruptedDecryptError": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "commandHint_kick": "Poista syötetty käyttäjä huoneesta",
-  "@commandHint_kick": {
-    "type": "String",
-    "description": "Usage hint for the command /kick"
-  },
-  "commandHint_unban": "Poista syötetyn käyttäjän porttikielto tästä huoneesta",
-  "@commandHint_unban": {
-    "type": "String",
-    "description": "Usage hint for the command /unban"
-  },
-  "commandMissing": "{command} ei ole komento.",
-  "@commandMissing": {
-    "type": "String",
-    "placeholders": {
-      "command": {
-        "type": "String"
-      }
-    },
-    "description": "State that {command} is not a valid /command."
-  },
-  "commandHint_send": "Lähetä tekstiä",
-  "@commandHint_send": {
-    "type": "String",
-    "description": "Usage hint for the command /send"
-  },
-  "commandInvalid": "Epäkelvollinen komento",
-  "@commandInvalid": {
-    "type": "String"
-  },
-  "compareNumbersMatch": "Vertaa numeroita",
-  "@compareNumbersMatch": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "configureChat": "Määritä keskustelu",
-  "@configureChat": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "connect": "Yhdistä",
-  "@connect": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "contactHasBeenInvitedToTheGroup": "Yhteystieto on kutsuttu ryhmään",
-  "@contactHasBeenInvitedToTheGroup": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "containsDisplayName": "Sisältää näyttönimen",
-  "@containsDisplayName": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "contentHasBeenReported": "Sisältö on ilmoitettu palvelimen ylläpitäjille",
-  "@contentHasBeenReported": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "copyToClipboard": "Kopioi leikepöydälle",
-  "@copyToClipboard": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "couldNotDecryptMessage": "Viestin salausta ei voitu purkaa: {error}",
-  "@couldNotDecryptMessage": {
-    "type": "String",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "encrypted": "Salattu",
-  "@encrypted": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "encryption": "Salaus",
-  "@encryption": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "inoffensive": "Loukkaamatonta",
-  "@inoffensive": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "inviteContactToGroup": "Kutsu yhteystieto ryhmään {groupName}",
-  "@inviteContactToGroup": {
-    "type": "String",
-    "placeholders": {
-      "groupName": {
-        "type": "String"
-      }
-    }
-  },
-  "isTyping": "kirjoittaa…",
-  "@isTyping": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "enableEmotesGlobally": "Ota emote-paketti käyttöön kaikkialla",
-  "@enableEmotesGlobally": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "darkTheme": "Tumma",
-  "@darkTheme": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "enableEncryption": "Ota salaus käyttöön",
-  "@enableEncryption": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "fontSize": "Fonttikoko",
-  "@fontSize": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "fluffychat": "Extera",
-  "@fluffychat": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "iHaveClickedOnLink": "Olen klikannut linkkiä",
-  "@iHaveClickedOnLink": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "incorrectPassphraseOrKey": "Virheellinen salasana tai palautusavain",
-  "@incorrectPassphraseOrKey": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "joinedTheChat": "👋 {username} liittyi keskusteluun",
-  "@joinedTheChat": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "notificationsEnabledForThisAccount": "Tämän tunnuksen ilmoitukset ovat käytössä",
-  "@notificationsEnabledForThisAccount": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "joinRoom": "Liity huoneeseen",
-  "@joinRoom": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "memberChanges": "Jäsenmuutoksia",
-  "@memberChanges": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "needPantalaimonWarning": "Tiedäthän tarvitsevasi toistaiseksi Pantalaimonin käyttääksesi päästä-päähän-salausta.",
-  "@needPantalaimonWarning": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "noEmotesFound": "Emoteja ei löytynyt. 😕",
-  "@noEmotesFound": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "noGoogleServicesWarning": "Firebase Cloud Messaging -palvelu ei vaikuta olevan saatavilla laitteellasi. Saadaksesi push-ilmoituksia silti, suosittelemme Ntfy-sovelluksen asentamista. Käyttämällä Ntfy-sovellusta tai muuta Unified Push -tarjoajaa, saat push-ilmoitukset tietoturvallisella tavalla. Voit ladata Ntfy-sovelluksen Play Kaupasta tai F-Droidista.",
-  "@noGoogleServicesWarning": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "noPermission": "Ei lupaa",
-  "@noPermission": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "enableMultiAccounts": "(BETA) Ota käyttöön tuki usealle tilille tällä laitteella",
-  "@enableMultiAccounts": {},
-  "onlineKeyBackupEnabled": "Verkkkoavainvarmuuskopio on käytössä",
-  "@onlineKeyBackupEnabled": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "oopsPushError": "Hups! Valitettavasti push-ilmoituksia käyttöönotettaessa tapahtui virhe.",
-  "@oopsPushError": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "oopsSomethingWentWrong": "Hups, jotakin meni pieleen…",
-  "@oopsSomethingWentWrong": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "openAppToReadMessages": "Avaa sovellus lukeaksesi viestit",
-  "@openAppToReadMessages": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "openCamera": "Avaa kamera",
-  "@openCamera": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "oneClientLoggedOut": "Yksi tunnuksistasi on kirjattu ulos",
-  "@oneClientLoggedOut": {},
-  "addAccount": "Lisää tili",
-  "@addAccount": {},
-  "editBundlesForAccount": "Muokkaa tämän tilin kääröjä",
-  "@editBundlesForAccount": {},
-  "addToBundle": "Lisää kääreeseen",
-  "@addToBundle": {},
-  "removeFromBundle": "Poista tästä kääreestä",
-  "@removeFromBundle": {},
-  "bundleName": "Kääreen nimi",
-  "@bundleName": {},
-  "openInMaps": "Avaa kartoissa",
-  "@openInMaps": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "or": "Tai",
-  "@or": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "participant": "Osallistuja",
-  "@participant": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "password": "Salasana",
-  "@password": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "passwordHasBeenChanged": "Salasana on vaihdettu",
-  "@passwordHasBeenChanged": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "passwordRecovery": "Salasanan palautus",
-  "@passwordRecovery": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "people": "Ihmiset",
-  "@people": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "pickImage": "Valitse kuva",
-  "@pickImage": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "pin": "Kiinnitä",
-  "@pin": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "play": "Toista {fileName}",
-  "@play": {
-    "type": "String",
-    "placeholders": {
-      "fileName": {
-        "type": "String"
-      }
-    }
-  },
-  "pleaseChoose": "Valitse",
-  "@pleaseChoose": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "pleaseChooseAPasscode": "Valitse pääsykoodi",
-  "@pleaseChooseAPasscode": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "pleaseClickOnLink": "Klikkaa linkkiä sähköpostissa ja sitten jatka.",
-  "@pleaseClickOnLink": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "pleaseEnter4Digits": "Syötä 4 numeroa tai jätä tyhjäksi poistaaksesi sovelluksen lukituksen.",
-  "@pleaseEnter4Digits": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "pleaseEnterYourPin": "Syötä PIN-koodisi",
-  "@pleaseEnterYourPin": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "pleaseEnterYourUsername": "Syötä käyttäjätunnuksesi",
-  "@pleaseEnterYourUsername": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "pleaseFollowInstructionsOnWeb": "Seuraa ohjeita verkkosivulla ja paina seuraava.",
-  "@pleaseFollowInstructionsOnWeb": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "privacy": "Yksityisyys",
-  "@privacy": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "recording": "Tallenne",
-  "@recording": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "redactedAnEvent": "{username} poisti tapahtuman",
-  "@redactedAnEvent": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "redactMessage": "Poista viesti",
-  "@redactMessage": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "register": "Rekisteröidy",
-  "@register": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "reject": "Hylkää",
-  "@reject": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "rejectedTheInvitation": "{username} hylkäsi kutsun",
-  "@rejectedTheInvitation": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "rejoin": "Liity uudelleen",
-  "@rejoin": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "remove": "Poista",
-  "@remove": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "removeAllOtherDevices": "Poista kaikki muut laitteet",
-  "@removeAllOtherDevices": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "removedBy": "Poistanut {username}",
-  "@removedBy": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "removeDevice": "Poista laite",
-  "@removeDevice": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "unbanFromChat": "Poista porttikielto keskusteluun",
-  "@unbanFromChat": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "seenByUser": "Nähnyt {username}",
-  "@seenByUser": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "sendAMessage": "Lähetä viesti",
-  "@sendAMessage": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "send": "Lähetä",
-  "@send": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "sendAsText": "Lähetä tekstinä",
-  "@sendAsText": {
-    "type": "String"
-  },
-  "sendAudio": "Lähetä ääniviesti",
-  "@sendAudio": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "sendFile": "Lähetä tiedosto",
-  "@sendFile": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "sendImage": "Lähetä kuva",
-  "@sendImage": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "sendMessages": "Lähetä viestejä",
-  "@sendMessages": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "sendOriginal": "Lähetä alkuperäinen",
-  "@sendOriginal": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "setAsCanonicalAlias": "Aseta pääalias",
-  "@setAsCanonicalAlias": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "setCustomEmotes": "Aseta mukautetut emotet",
-  "@setCustomEmotes": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "setInvitationLink": "Aseta kutsulinkki",
-  "@setInvitationLink": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "setPermissionsLevel": "Aseta oikeustasot",
-  "@setPermissionsLevel": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "setStatus": "Aseta tila",
-  "@setStatus": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "settings": "Asetukset",
-  "@settings": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "share": "Jaa",
-  "@share": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "sharedTheLocation": "{username} jakoi sijaintinsa",
-  "@sharedTheLocation": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "singlesignon": "Kertakirjautuminen",
-  "@singlesignon": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "skip": "Ohita",
-  "@skip": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "sourceCode": "Lähdekoodi",
-  "@sourceCode": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "spaceIsPublic": "Tila on julkinen",
-  "@spaceIsPublic": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "spaceName": "Tilan nimi",
-  "@spaceName": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "status": "Tila",
-  "@status": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "synchronizingPleaseWait": "Synkronoidaan... Hetkinen.",
-  "@synchronizingPleaseWait": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "systemTheme": "Järjestelmä",
-  "@systemTheme": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "theyDontMatch": "Ne eivät täsmää",
-  "@theyDontMatch": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "theyMatch": "Ne täsmäävät",
-  "@theyMatch": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "title": "Extera",
-  "@title": {
-    "description": "Title for the application",
-    "type": "String",
-    "placeholders": {}
-  },
-  "toggleMuted": "Mykistetty-kytkin",
-  "@toggleMuted": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "tooManyRequestsWarning": "Liikaa pyyntöjä. Yritä myöhemmin uudelleen!",
-  "@tooManyRequestsWarning": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "toggleUnread": "Merkitse lukemattomaksi/luetuksi",
-  "@toggleUnread": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "transferFromAnotherDevice": "Siirrä toiselta laitteelta",
-  "@transferFromAnotherDevice": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "tryToSendAgain": "Yritä uudelleenlähettämistä",
-  "@tryToSendAgain": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "unbannedUser": "{username} poisti käyttäjän {targetName} porttikiellon",
-  "@unbannedUser": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "targetName": {
-        "type": "String"
-      }
-    }
-  },
-  "unblockDevice": "Poista laitteen esto",
-  "@unblockDevice": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "unknownDevice": "Tuntematon laite",
-  "@unknownDevice": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "unknownEncryptionAlgorithm": "Tuntematon salausalgoritmi",
-  "@unknownEncryptionAlgorithm": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "unknownEvent": "Tuntematon tapahtuma '{type}'",
-  "@unknownEvent": {
-    "type": "String",
-    "placeholders": {
-      "type": {
-        "type": "String"
-      }
-    }
-  },
-  "userAndOthersAreTyping": "{username} ja {count} muuta kirjoittavat…",
-  "@userAndOthersAreTyping": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "userAndUserAreTyping": "{username} ja {username2} kirjoittavat…",
-  "@userAndUserAreTyping": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "username2": {
-        "type": "String"
-      }
-    }
-  },
-  "userIsTyping": "{username} kirjoittaa…",
-  "@userIsTyping": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "userLeftTheChat": "🚪 {username} poistui keskustelusta",
-  "@userLeftTheChat": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "userSentUnknownEvent": "{username} lähetti {type}-tapahtuman",
-  "@userSentUnknownEvent": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "type": {
-        "type": "String"
-      }
-    }
-  },
-  "unverified": "Varmistamaton",
-  "@unverified": {},
-  "verified": "Varmistettu",
-  "@verified": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "verifyStart": "Aloita varmennus",
-  "@verifyStart": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "verifySuccess": "Varmensit onnistuneesti!",
-  "@verifySuccess": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "verifyTitle": "Varmistetaan toista tunnusta",
-  "@verifyTitle": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "visibilityOfTheChatHistory": "Keskusteluhistorian näkyvyys",
-  "@visibilityOfTheChatHistory": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "visibleForAllParticipants": "Näkyy kaikille osallistujille",
-  "@visibleForAllParticipants": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "visibleForEveryone": "Näkyy kaikille",
-  "@visibleForEveryone": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "voiceMessage": "Ääniviesti",
-  "@voiceMessage": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "waitingPartnerAcceptRequest": "Odotetaan kumppanin varmistavan pyynnön…",
-  "@waitingPartnerAcceptRequest": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "waitingPartnerEmoji": "Odotetaan kumppanin hyväksyvän emojit…",
-  "@waitingPartnerEmoji": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "waitingPartnerNumbers": "Odotetaan kumppanin hyväksyvän numerot…",
-  "@waitingPartnerNumbers": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "wallpaper": "Taustakuva:",
-  "@wallpaper": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "warning": "Varoitus!",
-  "@warning": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "weSentYouAnEmail": "Lähetimme sinulle sähköpostia",
-  "@weSentYouAnEmail": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "whoCanPerformWhichAction": "Kuka voi suorittaa minkä toimenpiteen",
-  "@whoCanPerformWhichAction": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "whoIsAllowedToJoinThisGroup": "Kenen on sallittua liittyä ryhmään",
-  "@whoIsAllowedToJoinThisGroup": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "whyDoYouWantToReportThis": "Miksi haluat ilmoittaa tämän?",
-  "@whyDoYouWantToReportThis": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "wipeChatBackup": "Pyyhi keskusteluvarmuuskopio luodaksesi uuden palautusavaimen?",
-  "@wipeChatBackup": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "withTheseAddressesRecoveryDescription": "Näillä osoitteilla voit palauttaa salasanasi.",
-  "@withTheseAddressesRecoveryDescription": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "youAreNoLongerParticipatingInThisChat": "Et enää osallistu tähän keskusteluun",
-  "@youAreNoLongerParticipatingInThisChat": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "youHaveBeenBannedFromThisChat": "Sinulle on annettu porttikielto tähän keskusteluun",
-  "@youHaveBeenBannedFromThisChat": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "removeFromSpace": "Poista tilasta",
-  "@removeFromSpace": {},
-  "addToSpaceDescription": "Valitse tila, johon tämä keskustelu lisätään.",
-  "@addToSpaceDescription": {},
-  "start": "Aloita",
-  "@start": {},
-  "serverRequiresEmail": "Tämän palvelimen täytyy tarkistaa sähköposti-osoitteesi rekisteröitymistä varten.",
-  "@serverRequiresEmail": {},
-  "roomVersion": "Huoneen versio",
-  "@roomVersion": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "sentCallInformations": "{senderName} lähetti puhelutiedot",
-  "@sentCallInformations": {
-    "type": "String",
-    "placeholders": {
-      "senderName": {
-        "type": "String"
-      }
-    }
-  },
-  "unavailable": "Ei saatavilla",
-  "@unavailable": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "verify": "Varmista",
-  "@verify": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "passphraseOrKey": "salalause tai palautusavain",
-  "@passphraseOrKey": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "pleaseEnterYourPassword": "Syötä salasanasi",
-  "@pleaseEnterYourPassword": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "roomHasBeenUpgraded": "Huone on päivitetty",
-  "@roomHasBeenUpgraded": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "search": "Hae",
-  "@search": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "sentAFile": "📁 {username} lähetti tiedoston",
-  "@sentAFile": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "sentAnAudio": "🎤 {username} lähetti ääniviestin",
-  "@sentAnAudio": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "link": "Linkki",
-  "@link": {},
-  "passwordForgotten": "Salasana unohtunut",
-  "@passwordForgotten": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "removeYourAvatar": "Poista profiilikuvasi",
-  "@removeYourAvatar": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "renderRichContent": "Renderöi rikas-viestisisältö",
-  "@renderRichContent": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "reply": "Vastaa",
-  "@reply": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "reportMessage": "Ilmoita viesti",
-  "@reportMessage": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "requestPermission": "Pyydä lupaa",
-  "@requestPermission": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "saveFile": "Tallenna tiedosto",
-  "@saveFile": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "security": "Turvallisuus",
-  "@security": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "sendSticker": "Lähetä tarra",
-  "@sendSticker": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "publicRooms": "Julkiset huoneet",
-  "@publicRooms": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "pushRules": "Push-säännöt",
-  "@pushRules": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "reason": "Syy",
-  "@reason": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "replaceRoomWithNewerVersion": "Korvaa huone uudemmalla versiolla",
-  "@replaceRoomWithNewerVersion": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "sendVideo": "Lähetä video",
-  "@sendVideo": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "sentAPicture": "🖼️ {username} lähetti kuvan",
-  "@sentAPicture": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "sentASticker": "😊 {username} lähetti tarran",
-  "@sentASticker": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "sentAVideo": "🎥 {username} lähetti videon",
-  "@sentAVideo": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "shareLocation": "Jaa sijainti",
-  "@shareLocation": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "showPassword": "Näytä salasana",
-  "@showPassword": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "statusExampleMessage": "Millainen on vointisi?",
-  "@statusExampleMessage": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "unreadChats": "{unreadCount, plural, =1{1 lukematon keskustelu} other{{unreadCount} lukematonta keskustelua}}",
-  "@unreadChats": {
-    "type": "String",
-    "placeholders": {
-      "unreadCount": {
-        "type": "int"
-      }
-    }
-  },
-  "videoCall": "Videopuhelu",
-  "@videoCall": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "sender": "Lähettäjä",
-  "@sender": {},
-  "startedACall": "{senderName} aloitti puhelun",
-  "@startedACall": {
-    "type": "String",
-    "placeholders": {
-      "senderName": {
-        "type": "String"
-      }
-    }
-  },
-  "submit": "Lähetä",
-  "@submit": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "toggleFavorite": "Suosikki-kytkin",
-  "@toggleFavorite": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "unmuteChat": "Poista keskustelun mykistys",
-  "@unmuteChat": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "unpin": "Poista kiinnitys",
-  "@unpin": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "time": "Aika",
-  "@time": {},
-  "messageType": "Viestin tyyppi",
-  "@messageType": {},
-  "username": "Käyttäjätunnus",
-  "@username": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "writeAMessage": "Kirjoita viesti…",
-  "@writeAMessage": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "yes": "Kyllä",
-  "@yes": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "you": "Sinä",
-  "@you": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "yourPublicKey": "Julkinen avaimesi",
-  "@yourPublicKey": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "messageInfo": "Viestin tiedot",
-  "@messageInfo": {},
-  "openGallery": "Avaa galleria",
-  "@openGallery": {},
-  "commandHint_clearcache": "Tyhjennä välimuisti",
-  "@commandHint_clearcache": {
-    "type": "String",
-    "description": "Usage hint for the command /clearcache"
-  },
-  "commandHint_create": "Luo tyhjä ryhmäkeskustelu\nKäytä parametria --no-encryption poistaaksesi salauksen käytöstä",
-  "@commandHint_create": {
-    "type": "String",
-    "description": "Usage hint for the command /create"
-  },
-  "commandHint_dm": "Aloita yksityiskeskustelu\nKäytä parametria --no-encryption poistaaksesi salauksen käytöstä",
-  "@commandHint_dm": {
-    "type": "String",
-    "description": "Usage hint for the command /dm"
-  },
-  "commandHint_discardsession": "Hylkää istunto",
-  "@commandHint_discardsession": {
-    "type": "String",
-    "description": "Usage hint for the command /discardsession"
-  },
-  "openVideoCamera": "Avaa kamera videokuvausta varten",
-  "@openVideoCamera": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "videoWithSize": "Video ({size})",
-  "@videoWithSize": {
-    "type": "String",
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
-  "publish": "Julkaise",
-  "@publish": {},
-  "markAsRead": "Merkitse luetuksi",
-  "@markAsRead": {},
-  "dismiss": "Hylkää",
-  "@dismiss": {},
-  "emojis": "Hymiöt",
-  "@emojis": {},
-  "unsupportedAndroidVersionLong": "Tämä ominaisuus vaatii uudemman Android-version. Tarkista päivitykset tai LineageOS-tuki.",
-  "@unsupportedAndroidVersionLong": {},
-  "unsupportedAndroidVersion": "Ei tuettu Android-versio",
-  "@unsupportedAndroidVersion": {},
-  "reportUser": "Ilmianna käyttäjä",
-  "@reportUser": {},
-  "voiceCall": "Äänipuhelu",
-  "@voiceCall": {},
-  "videoCallsBetaWarning": "Huomaathan videopuheluiden ovan beta-asteella. Ne eivät ehkä toimi odotetusti tai toimi ollenkaan kaikilla alustoilla.",
-  "@videoCallsBetaWarning": {},
-  "placeCall": "Soita",
-  "@placeCall": {},
-  "reactedWith": "{sender} reagoi {reaction}",
-  "@reactedWith": {
-    "type": "String",
-    "placeholders": {
-      "sender": {
-        "type": "String"
-      },
-      "reaction": {
-        "type": "String"
-      }
-    }
-  },
-  "openChat": "Avaa Keskustelu",
-  "@openChat": {},
-  "pinMessage": "Kiinnitä huoneeseen",
-  "@pinMessage": {},
-  "confirmEventUnpin": "Haluatko varmasti irrottaa tapahtuman pysyvästi?",
-  "@confirmEventUnpin": {},
-  "widgetVideo": "Video",
-  "@widgetVideo": {},
-  "widgetJitsi": "Jitsi Meet",
-  "@widgetJitsi": {},
-  "widgetCustom": "Mukautettu",
-  "@widgetCustom": {},
-  "widgetName": "Nimi",
-  "@widgetName": {},
-  "widgetUrlError": "Epäkelvollinen URL.",
-  "@widgetUrlError": {},
-  "errorAddingWidget": "Virhe lisättäessä pienoissovellusta.",
-  "@errorAddingWidget": {},
-  "nextAccount": "Seuraava tili",
-  "@nextAccount": {},
-  "switchToAccount": "Siirry tilille {number}",
-  "@switchToAccount": {
-    "type": "number",
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
-  },
-  "experimentalVideoCalls": "Kokeelliset videopuhelut",
-  "@experimentalVideoCalls": {},
-  "emailOrUsername": "Sähköposti-osoite tai käyttäjätunnus",
-  "@emailOrUsername": {},
-  "previousAccount": "Edellinen tili",
-  "@previousAccount": {},
-  "widgetEtherpad": "Tekstimuotoinen muistiinpano",
-  "@widgetEtherpad": {},
-  "widgetNameError": "Syötä näyttönimi.",
-  "@widgetNameError": {},
-  "addWidget": "Lisää pienoissovellus",
-  "@addWidget": {},
-  "youRejectedTheInvitation": "Kieltäydyit kutsusta",
-  "@youRejectedTheInvitation": {},
-  "youJoinedTheChat": "Liityit keskusteluun",
-  "@youJoinedTheChat": {},
-  "youAcceptedTheInvitation": "👍 Hyväksyit kutsun",
-  "@youAcceptedTheInvitation": {},
-  "youBannedUser": "Annoit porttikiellon käyttäjälle {user}",
-  "@youBannedUser": {
-    "placeholders": {
-      "user": {
-        "type": "String"
-      }
-    }
-  },
-  "youHaveWithdrawnTheInvitationFor": "Olet perunut kutsun käyttäjälle {user}",
-  "@youHaveWithdrawnTheInvitationFor": {
-    "placeholders": {
-      "user": {
-        "type": "String"
-      }
-    }
-  },
-  "youInvitedBy": "📩 {user} kutsui sinut",
-  "@youInvitedBy": {
-    "placeholders": {
-      "user": {
-        "type": "String"
-      }
-    }
-  },
-  "youKicked": "👞 Potkit käyttäjän {user} keskustelusta",
-  "@youKicked": {
-    "placeholders": {
-      "user": {
-        "type": "String"
-      }
-    }
-  },
-  "youInvitedUser": "📩 Kutsuit käyttäjän {user}",
-  "@youInvitedUser": {
-    "placeholders": {
-      "user": {
-        "type": "String"
-      }
-    }
-  },
-  "youKickedAndBanned": "🙅 Potkit ja annoit porttikiellon käyttäjälle {user}",
-  "@youKickedAndBanned": {
-    "placeholders": {
-      "user": {
-        "type": "String"
-      }
-    }
-  },
-  "youUnbannedUser": "Poistit käyttäjän {user} porttikiellon",
-  "@youUnbannedUser": {
-    "placeholders": {
-      "user": {
-        "type": "String"
-      }
-    }
-  },
-  "separateChatTypes": "Erota yksityiskeskustelut ryhmistä",
-  "@separateChatTypes": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "dehydrateTor": "TOR-käyttäjät: vie istunto",
-  "@dehydrateTor": {},
-  "hydrateTor": "TOR-käyttäjät: tuo viety istunto",
-  "@hydrateTor": {},
-  "hydrateTorLong": "Veitkö edellisen istuntosi käyttäessäsi TORia? Tuo se nopeasti ja jatka jutustelua.",
-  "@hydrateTorLong": {},
-  "pleaseEnterRecoveryKey": "Syötä palautusavaimesi:",
-  "@pleaseEnterRecoveryKey": {},
-  "recoveryKey": "Palautusavain",
-  "@recoveryKey": {},
-  "recoveryKeyLost": "Kadonnut palautusavain?",
-  "@recoveryKeyLost": {},
-  "dehydrateTorLong": "Tor-käyttäjille suositellaan istunnon vientiä ennen ikkunan sulkemista.",
-  "@dehydrateTorLong": {},
-  "hydrate": "Palauta varmuuskopiotiedostosta",
-  "@hydrate": {},
-  "dehydrate": "Vie istunto ja tyhjennä laite",
-  "@dehydrate": {},
-  "dehydrateWarning": "Tätä toimenpidettä ei voi kumota.\nVarmista varmuuskopiotiedoston turvallinen tallennus.",
-  "@dehydrateWarning": {},
-  "users": "Käyttäjät",
-  "@users": {},
-  "storeSecurlyOnThisDevice": "Tallenna turvallisesti tälle laitteelle",
-  "@storeSecurlyOnThisDevice": {},
-  "pleaseEnterRecoveryKeyDescription": "Avataksesi vanhojen viestiesi salauksen, syötä palautusavaimesi, joka luotiin edellisessä istunnossa. Palautusavaimesi EI OLE salasanasi.",
-  "@pleaseEnterRecoveryKeyDescription": {},
-  "unlockOldMessages": "Pura vanhojen viestien salaus",
-  "@unlockOldMessages": {},
-  "indexedDbErrorLong": "Viestivarasto ei ole käytössä yksityisselauksessa oletuksena.\nKäythän osoitteessa\n - about:config\n - Aseta dom.indexedDB.privateBrowsing.enabled arvoon true\nMuuten Exterain käyttäminen ei ole mahdollista.",
-  "@indexedDbErrorLong": {},
-  "saveKeyManuallyDescription": "Tallenna tämä avain manuaalisesti käyttäen järjestelmän jakodialogia tai leikepöytää.",
-  "@saveKeyManuallyDescription": {},
-  "storeInAndroidKeystore": "Tallenna Android KeyStoreen",
-  "@storeInAndroidKeystore": {},
-  "storeInAppleKeyChain": "Tallenna Applen avainnippuun",
-  "@storeInAppleKeyChain": {},
-  "countFiles": "{count} tiedostoa",
-  "@countFiles": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "storeInSecureStorageDescription": "Tallenna palautusavain tämän laitteen turvavarastoon.",
-  "@storeInSecureStorageDescription": {},
-  "indexedDbErrorTitle": "Yksityisen selauksen ongelmat",
-  "@indexedDbErrorTitle": {},
-  "user": "Käyttäjä",
-  "@user": {},
-  "custom": "Mukautettu",
-  "@custom": {},
-  "confirmMatrixId": "Kirjoita Matrix IDsi uudelleen poistaaksesi tunnuksesi.",
-  "@confirmMatrixId": {},
-  "supposedMxid": "Tämän pitäisi olla {mxid}",
-  "@supposedMxid": {
-    "type": "String",
-    "placeholders": {
-      "mxid": {
-        "type": "String"
-      }
-    }
-  },
-  "commandHint_markasgroup": "Merkitse ryhmäksi",
-  "@commandHint_markasgroup": {},
-  "whyIsThisMessageEncrypted": "Miksei tätä viestiä voida lukea?",
-  "@whyIsThisMessageEncrypted": {},
-  "noKeyForThisMessage": "Tämä voi tapahtua mikäli viesti lähetettiin ennen sisäänkirjautumistasi tälle laitteelle.\n\nOn myös mahdollista, että lähettäjä on estänyt tämän laitteen tai jokin meni pieleen verkkoyhteyden kanssa.\n\nPystytkö lukemaan viestin toisella istunnolla? Siinä tapauksessa voit siirtää viestin siltä! Mene Asetukset > Laitteet ja varmista, että laitteesi ovat varmistaneet toisensa. Seuraavankerran avatessasi huoneen ja molempien istuntojen ollessa etualalla, avaimet siirretään automaattisesti.\n\nHaluatko varmistaa ettet menetä avaimia uloskirjautuessa tai laitteita vaihtaessa? Varmista avainvarmuuskopion käytössäolo asetuksista.",
-  "@noKeyForThisMessage": {},
-  "commandHint_markasdm": "Merkitse yksityiskeskusteluksi syötetyn Matrix IDn kanssa",
-  "@commandHint_markasdm": {},
-  "foregroundServiceRunning": "Tämä ilmoitus näkyy etualapalvelun ollessa käynnissä.",
-  "@foregroundServiceRunning": {},
-  "callingPermissions": "Puheluoikeudet",
-  "@callingPermissions": {},
-  "callingAccount": "Soittamistunnus",
-  "@callingAccount": {},
-  "callingAccountDetails": "Sallii Exterain käyttää Androidin omaa Puhelut-sovellusta.",
-  "@callingAccountDetails": {},
-  "appearOnTop": "Näy päällä",
-  "@appearOnTop": {},
-  "appearOnTopDetails": "Sallii sovelluksen näkyä muiden sovellusten päällä (tätä ei tarvita, mikäli olet jo määrittänyt Exterain puhelin-tunnukseksi)",
-  "@appearOnTopDetails": {},
-  "newSpace": "Uusi tila",
-  "@newSpace": {},
-  "enterSpace": "Siirry tilaan",
-  "@enterSpace": {},
-  "enterRoom": "Siirry huoneeseen",
-  "@enterRoom": {},
-  "allSpaces": "Kaikki tilat",
-  "@allSpaces": {},
-  "screenSharingTitle": "ruudunjako",
-  "@screenSharingTitle": {},
-  "otherCallingPermissions": "Mikrofoni, kamera ja muut Exterain oikeudet",
-  "@otherCallingPermissions": {},
-  "newGroup": "Uusi ryhmä",
-  "@newGroup": {},
-  "screenSharingDetail": "Jaat ruutuasi Exteraissä",
-  "@screenSharingDetail": {},
-  "hugContent": "{senderName} halaa sinua",
-  "@hugContent": {
-    "type": "String",
-    "placeholders": {
-      "senderName": {
-        "type": "String"
-      }
-    }
-  },
-  "cuddleContent": "{senderName} kokovartalohalaa sinua",
-  "@cuddleContent": {
-    "type": "String",
-    "placeholders": {
-      "senderName": {
-        "type": "String"
-      }
-    }
-  },
-  "commandHint_hug": "Lähetä halaus",
-  "@commandHint_hug": {},
-  "googlyEyesContent": "{senderName} lähettää askartelusilmiä",
-  "@googlyEyesContent": {
-    "type": "String",
-    "placeholders": {
-      "senderName": {
-        "type": "String"
-      }
-    }
-  },
-  "numChats": "{number} keskustelua",
-  "@numChats": {
-    "type": "number",
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
-  },
-  "commandHint_googly": "Lähetä askartelusilmiä",
-  "@commandHint_googly": {},
-  "commandHint_cuddle": "Lähetä kokovartaluhalaus",
-  "@commandHint_cuddle": {},
-  "hideUnimportantStateEvents": "Piilota ei-niin-tärkeät tilatapahtumat",
-  "@hideUnimportantStateEvents": {},
-  "doNotShowAgain": "Älä näytä uudelleen",
-  "@doNotShowAgain": {},
-  "fileHasBeenSavedAt": "Tiedosto on tallennettu sijaintiin {path}",
-  "@fileHasBeenSavedAt": {
-    "type": "String",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "disableEncryptionWarning": "Turvallisuuden vuoksi et voi poistaa salausta käytöstä huoneista, joissa se on aiemmin otettu käyttöön.",
-  "@disableEncryptionWarning": {},
-  "allRooms": "Kaikki ryhmäkeskustelut",
-  "@allRooms": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "startFirstChat": "Aloita ensimmäinen keskustelusi",
-  "@startFirstChat": {},
-  "newSpaceDescription": "Tilat mahdollistavat keskusteluidesi keräämisen ja yksityisten tai julkisten yhteisöjen rakentamisen.",
-  "@newSpaceDescription": {},
-  "deviceKeys": "Laite-avaimet:",
-  "@deviceKeys": {},
-  "reopenChat": "Avaa keskustelu uudelleen",
-  "@reopenChat": {},
-  "noOtherDevicesFound": "Muita laitteita ei löytynyt",
-  "@noOtherDevicesFound": {},
-  "jumpToLastReadMessage": "Hyppää viimeiseen luettuun viestiin",
-  "@jumpToLastReadMessage": {},
-  "readUpToHere": "Luettu tähän asti",
-  "@readUpToHere": {},
-  "jump": "Hyppää",
-  "@jump": {},
-  "openLinkInBrowser": "Avaa linkki selaimessa",
-  "@openLinkInBrowser": {},
-  "report": "ilmoita",
-  "@report": {},
-  "encryptThisChat": "Salaa tämä keskustelu",
-  "@encryptThisChat": {},
-  "noBackupWarning": "Varoitus! Ilman avainvarmuuskopion käyttöönottoa menetät pääsyn salattuihin viesteihisi. Suosittelemme ehdottomasti avainvarmuuskopion käyttöönottoa ennen uloskirjautumista.",
-  "@noBackupWarning": {},
-  "fileIsTooBigForServer": "Ei voi lähettää! Palvelin tukee liitetiedostoja vain enintään {max}.",
-  "@fileIsTooBigForServer": {},
-  "reportErrorDescription": "😭 Voi ei. Jokin meni pieleen. Halutessasi voit ilmoittaa ongelman kehittäjille.",
-  "@reportErrorDescription": {},
-  "wasDirectChatDisplayName": "Tyhjä keskustelu (oli {oldDisplayName})",
-  "@wasDirectChatDisplayName": {
-    "type": "String",
-    "placeholders": {
-      "oldDisplayName": {
-        "type": "String"
-      }
-    }
-  },
-  "sorryThatsNotPossible": "Anteeksi... se ei ole mahdollista",
-  "@sorryThatsNotPossible": {},
-  "signInWithPassword": "Kirjaudu sisään salasanalla",
-  "@signInWithPassword": {},
-  "pleaseTryAgainLaterOrChooseDifferentServer": "Yritä myöhemmin uudelleen tai valitse toinen palvelin.",
-  "@pleaseTryAgainLaterOrChooseDifferentServer": {},
-  "setColorTheme": "Aseta väriteema:",
-  "@setColorTheme": {},
-  "tryAgain": "Yritä uudelleen",
-  "@tryAgain": {},
-  "messagesStyle": "Viestit:",
-  "@messagesStyle": {},
-  "chatDescription": "Keskustelun kuvaus",
-  "@chatDescription": {},
-  "invalidServerName": "Virheellinen palvelimen nimi",
-  "@invalidServerName": {},
-  "chatPermissions": "Keskustelun oikeudet",
-  "@chatPermissions": {},
-  "setChatDescription": "Asetti keskustelun kuvauksen",
-  "@setChatDescription": {},
-  "importFromZipFile": "Tuo .zip -tiedostosta",
-  "@importFromZipFile": {},
-  "redactedBy": "Poistanut {username}",
-  "@redactedBy": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "signInWith": "Kirjaudu sisään palvelulla {provider}",
-  "@signInWith": {
-    "type": "String",
-    "placeholders": {
-      "provider": {
-        "type": "String"
-      }
-    }
-  },
-  "optionalRedactReason": "(Vapaaehtoinen) Syy tämän viestin poistamiselle...",
-  "@optionalRedactReason": {},
-  "archiveRoomDescription": "Keskustelu siirretään arkistoon. Muut käyttäjät näkevät sinun poistuneen keskustelusta.",
-  "@archiveRoomDescription": {},
-  "exportEmotePack": "Vie emotepaketti .zip-tiedostona",
-  "@exportEmotePack": {},
-  "inviteContactToGroupQuestion": "Tahdotko kutsua yhteystiedon {contact} keskusteluun \"{groupName}\"?",
-  "@inviteContactToGroupQuestion": {},
-  "redactedByBecause": "Poistanut {username} syystä: \"{reason}\"",
-  "@redactedByBecause": {
-    "type": "String",
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "redactMessageDescription": "Viesti poistetaan kaikilta keskustelun osallistujilta. Tätä ei voida kumota.",
-  "@redactMessageDescription": {},
-  "invalidInput": "Virheellinen syöte!",
-  "@invalidInput": {},
-  "addChatDescription": "Lisää keskustelulle kuvaus...",
-  "@addChatDescription": {},
-  "hasKnocked": "🚪 {user} on koputtanut",
-  "@hasKnocked": {
-    "placeholders": {
-      "user": {
-        "type": "String"
-      }
-    }
-  },
-  "directChat": "Yksityiskeskustelu",
-  "@directChat": {},
-  "wrongPinEntered": "Väärä pin-koodi! Yritä uudelleen {seconds} sekuntin kuluttua...",
-  "@wrongPinEntered": {
-    "type": "String",
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "sendTypingNotifications": "Lähetä kirjoitusilmoituksia",
-  "@sendTypingNotifications": {},
-  "inviteGroupChat": "Kutsu ryhmäkeskusteluun",
-  "@inviteGroupChat": {},
-  "invitePrivateChat": "Kutsu yksityiskeskusteluun",
-  "@invitePrivateChat": {},
-  "importEmojis": "Tuo emojit",
-  "@importEmojis": {},
-  "noChatDescriptionYet": "Keskustelun kuvausta ei ole vielä luotu.",
-  "@noChatDescriptionYet": {},
-  "notAnImage": "Tämä ei ole kuvatiedosto.",
-  "@notAnImage": {},
-  "chatDescriptionHasBeenChanged": "Keskustelun kuvaus muutettu",
-  "@chatDescriptionHasBeenChanged": {},
-  "roomUpgradeDescription": "Keskustelu luodaan uudelleen uudella huoneversiolla. Kaikille osallistujille ilmoitetaan, että heidän tulee siirtyä uuteen keskusteluun. Voit lukea lisää huoneversioista osoitteesta https://spec.matrix.org/latest/rooms/",
-  "@roomUpgradeDescription": {},
-  "pleaseEnterANumber": "Syötä suurempi luku kuin 0",
-  "@pleaseEnterANumber": {},
-  "profileNotFound": "Käyttäjää ei löydy palvelimelta. Tämä voi olla yhteysongelma tai käyttäjä ei ole olemassa.",
-  "@profileNotFound": {},
-  "shareInviteLink": "Jaa kutsulinkki",
-  "@shareInviteLink": {},
-  "emoteKeyboardNoRecents": "Viimeaikoina käytetyt emotet tulevat näkymään täällä...",
-  "@emoteKeyboardNoRecents": {
-    "type": "String",
-    "placeholders": {}
-  },
-  "setTheme": "Aseta teema:",
-  "@setTheme": {},
-  "replace": "Korvaa",
-  "@replace": {},
-  "createGroup": "Luo ryhmä",
-  "@createGroup": {},
-  "importNow": "Tuo nyt",
-  "@importNow": {},
-  "invite": "Kutsu",
-  "@invite": {},
-  "swipeRightToLeftToReply": "Vastaa pyyhkäisemällä oikealta vasemmalle",
-  "@swipeRightToLeftToReply": {},
-  "accessAndVisibility": "Pääsy ja näkyvyys",
-  "@accessAndVisibility": {},
-  "unread": "Lukemattomat",
-  "@unread": {},
-  "noMoreChatsFound": "Lisää keskusteluja ei löytynyt...",
-  "@noMoreChatsFound": {},
-  "@@last_modified": "2025-06-05 12:38:37.885451",
-  "@@locale": "fi",
-  "messageLayout": "Viestien asettelu",
-  "bubblesLayout": "Uudet kuplat",
-  "legacyBubblesLayout": "Kuplat",
-  "modernLayout": "Moderni"
+	"noSendPermission": "Et voi lähettää viestejä täällä",
+	"noMessagesYet": "Ei vielä viestejä",
+	"longPressToRecordVoiceMessage": "Paina pitkään tallentaaksesi ääniviestin.",
+	"pause": "Tauko",
+	"resume": "Jatka",
+	"newSubSpace": "Uusi alitila",
+	"moveToDifferentSpace": "Siirrä toiseen tilaan",
+	"moveUp": "Siirrä ylös",
+	"moveDown": "Siirrä alas",
+	"removeFromSpaceDescription": "Keskustelu poistetaan tilasta, mutta se näkyy edelleen keskustelulistassasi.",
+	"endPoll": "Lopeta kysely",
+	"anonymousPoll": "Anonyymi",
+	"publicPoll": "Julkinen",
+	"endedPoll": "Päättynyt",
+	"activePoll": "Aktiivinen",
+	"singleChoice": "Yksi vaihtoehto",
+	"multipleChoice": "Useita vaihtoehtoja",
+	"vote": "Äänestä",
+	"changeVote": "Äänestä uudelleen",
+	"choicesSelected": "Valittu {selected}/{max}",
+	"discuss": "Keskustele",
+	"pollType": "Kyselyn tyyppi",
+	"question": "Kysymys",
+	"answer": "Vastaus",
+	"addAnswer": "Lisää vastaus",
+	"pleaseEnterQuestion": "Syötä kysymys",
+	"atLeastTwoAnswersRequired": "Vähintään kaksi vastausta vaaditaan",
+	"maxSelections": "Valintojen enimmäismäärä",
+	"createPoll": "Luo kysely",
+	"alwaysUse24HourFormat": "ei",
+	"cleanExif": "Puhdista EXIF-metatiedot",
+	"cleanExifDescription": "Poista EXIF-metatiedot (kameramalli, geosijainti, aika) valokuvaa lähetettäessä.",
+	"doNotSendIfCantClean": "Ehdottomasti ei EXIF:iä",
+	"doNotSendIfCantCleanDescription": "Älä lähetä kuvaa, jos EXIF-metatietojen puhdistamisessa tapahtui virhe",
+	"repeatPassword": "Toista salasana",
+	"notAnImage": "Ei kuvatiedosto.",
+	"setCustomPermissionLevel": "Aseta mukautettu käyttöoikeustaso",
+	"setPermissionsLevelDescription": "Valitse alla oleva ennalta määritetty rooli tai syötä mukautettu käyttöoikeustaso väliltä 0–100.",
+	"ignoreUser": "Sivuuta käyttäjä",
+	"normalUser": "Normaali käyttäjä",
+	"pinCode": "PIN-koodi",
+	"displayNavigationRail": "Näytä navigointipalkki mobiilissa",
+	"enableGradient": "Ota käyttöön viestikuplien taustan liukuväri",
+	"translationDisabledInE2e": "Pilvikäännös on poistettu käytöstä salatuissa huoneissa yksityisyyden suojaamiseksi. Valitse yksittäisiä sanoja ja käytä järjestelmän kontekstivalikkoa kääntääksesi sovelluksilla, jotka tukevat sitä.",
+	"remove": "Poista",
+	"importNow": "Tuo nyt",
+	"importEmojis": "Tuo emojit",
+	"importFromZipFile": "Tuo .zip-tiedostosta",
+	"exportEmotePack": "Vie emote-paketti .zip-tiedostona",
+	"replace": "Korvaa",
+	"about": "Tietoja",
+	"aboutHomeserver": "Tietoja kotipalvelimesta {homeserver}",
+	"accept": "Hyväksy",
+	"acceptedTheInvitation": "👍 {username} hyväksyi kutsun",
+	"account": "Tili",
+	"activatedEndToEndEncryption": "🔐 {username} otti käyttöön päästä päähän -salauksen",
+	"addEmail": "Lisää sähköposti",
+	"confirmMatrixId": "Vahvista Matrix-ID:si, jotta voit poistaa tilisi.",
+	"supposedMxid": "Tämän pitäisi olla {mxid}",
+	"addChatDescription": "Lisää keskustelun kuvaus...",
+	"addToSpace": "Lisää tilaan",
+	"admin": "Ylläpitäjä",
+	"alias": "alias",
+	"all": "Kaikki",
+	"allChats": "Kaikki keskustelut",
+	"commandHint_roomupgrade": "Päivitä tämä huone annettuun huoneversioon",
+	"commandHint_googly": "Lähetä googly-silmät",
+	"commandHint_cuddle": "Lähetä hyväily",
+	"commandHint_hug": "Lähetä halaus",
+	"googlyEyesContent": "{senderName} lähettää sinulle googly-silmät",
+	"cuddleContent": "{senderName} hyväilee sinua",
+	"hugContent": "{senderName} halaa sinua",
+	"answeredTheCall": "{senderName} vastasi puheluun",
+	"anyoneCanJoin": "Kuka tahansa voi liittyä",
+	"appLock": "Sovelluksen lukitus",
+	"appLockDescription": "Lukitse sovellus PIN-koodilla, kun se ei ole käytössä",
+	"archive": "Arkisto",
+	"areGuestsAllowedToJoin": "Saavatko vieraat liittyä",
+	"areYouSure": "Oletko varma?",
+	"areYouSureYouWantToLogout": "Haluatko varmasti kirjautua ulos?",
+	"askSSSSSign": "Jotta voit allekirjoittaa toisen henkilön, syötä turvavarastosi salalause tai palautusavain.",
+	"askVerificationRequest": "Hyväksytkö tämän vahvistuspyynnön käyttäjältä {username}?",
+	"autoplayImages": "Toista animoidut tarrat ja emotet automaattisesti",
+	"badServerLoginTypesException": "Kotipalvelin tukee kirjautumistyyppejä:\n{serverVersions}\nMutta tämä sovellus tukee vain:\n{supportedVersions}",
+	"sendTypingNotifications": "Lähetä kirjoitusilmoitukset",
+	"swipeRightToLeftToReply": "Vastaa pyyhkäisemällä oikealta vasemmalle",
+	"sendOnEnter": "Lähetä Enterillä",
+	"badServerVersionsException": "Kotipalvelin tukee spesifikaatioversioita:\n{serverVersions}\nMutta tämä sovellus tukee vain {supportedVersions}",
+	"countChatsAndCountParticipants": "{chats} keskustelua ja {participants} osallistujaa",
+	"noMoreChatsFound": "Lisää keskusteluja ei löytynyt...",
+	"noChatsFoundHere": "Täältä ei löytynyt vielä keskusteluja. Aloita uusi keskustelu jonkun kanssa alla olevalla painikkeella. ⤵️",
+	"joinedChats": "Liittyneet keskustelut",
+	"unread": "Lukemattomat",
+	"space": "Tila",
+	"spaces": "Tilat",
+	"banFromChat": "Anna porttikielto",
+	"banned": "Porttikiellossa",
+	"bannedUser": "{username} antoi porttikiellon käyttäjälle {targetName}",
+	"blockDevice": "Estä laite",
+	"blocked": "Estetty",
+	"botMessages": "Bottiviestit",
+	"cancel": "Peruuta",
+	"cantOpenUri": "URI:n {uri} avaaminen ei onnistu",
+	"changeDeviceName": "Vaihda laitteen nimi",
+	"changedTheChatAvatar": "{username} vaihtoi keskustelun profiilikuvan",
+	"changedTheChatDescriptionTo": "{username} vaihtoi keskustelun kuvaukseksi: '{description}'",
+	"changedTheChatNameTo": "{username} vaihtoi keskustelun nimeksi: '{chatname}'",
+	"changedTheChatPermissions": "{username} vaihtoi keskustelun käyttöoikeuksia",
+	"changedTheDisplaynameTo": "{username} vaihtoi näyttönimekseen: '{displayname}'",
+	"changedTheGuestAccessRules": "{username} vaihtoi vieraskäyttöoikeuksien sääntöjä",
+	"changedTheGuestAccessRulesTo": "{username} vaihtoi vieraskäyttöoikeuksien säännöt muotoon: {rules}",
+	"changedTheHistoryVisibility": "{username} vaihtoi historian näkyvyyttä",
+	"changedTheHistoryVisibilityTo": "{username} vaihtoi historian näkyvyyden muotoon: {rules}",
+	"changedTheJoinRules": "{username} vaihtoi liittymisehtoja",
+	"changedTheJoinRulesTo": "{username} vaihtoi liittymisehdot muotoon: {joinRules}",
+	"changedTheProfileAvatar": "{username} vaihtoi profiilikuvansa",
+	"changedTheRoomAliases": "{username} vaihtoi huoneen aliakset",
+	"changedTheRoomInvitationLink": "{username} vaihtoi kutsulinkin",
+	"changePassword": "Vaihda salasana",
+	"changeTheHomeserver": "Vaihda kotipalvelin",
+	"changeTheme": "Ulkoasu",
+	"changeTheNameOfTheGroup": "Vaihda ryhmän nimi",
+	"changeYourAvatar": "Vaihda profiilikuvasi",
+	"channelCorruptedDecryptError": "Salaus on vioittunut",
+	"chat": "Keskustelu",
+	"newChat": "Uusi keskustelu",
+	"yourChatBackupHasBeenSetUp": "Avainvarmuuskopiosi on määritetty.",
+	"chatBackup": "Avainvarmuuskopio",
+	"@@locale": "fi",
+	"@@last_modified": "2026-11-05T13:55:08.460Z",
+	"chatBackupDescription": "Vanhat viestisi on suojattu palautusavaimella. Varmista, ettet menetä sitä.",
+	"chatDetails": "Keskustelun tiedot",
+	"chatHasBeenAddedToThisSpace": "Keskustelu on lisätty tähän tilaan",
+	"chats": "Keskustelut",
+	"chooseAStrongPassword": "Valitse vahva salasana",
+	"clearArchive": "Tyhjennä arkisto",
+	"close": "Sulje",
+	"commandHint_markasdm": "Merkitse yksityisviestihuoneeksi annetulle Matrix-ID:lle",
+	"commandHint_markasgroup": "Merkitse ryhmäksi",
+	"commandHint_ban": "Aseta annetulle käyttäjälle porttikielto tähän huoneeseen",
+	"commandHint_clearcache": "Tyhjennä välimuisti",
+	"commandHint_create": "Luo tyhjä ryhmäkeskustelu\nKäytä --no-encryption poistaaksesi salauksen käytöstä",
+	"commandHint_discardsession": "Hylkää istunto",
+	"commandHint_dm": "Aloita yksityiskeskustelu\nKäytä --no-encryption poistaaksesi salauksen käytöstä",
+	"commandHint_html": "Lähetä HTML-muotoiltua tekstiä",
+	"commandHint_invite": "Kutsu annettu käyttäjä tähän huoneeseen",
+	"commandHint_join": "Liity annettuun huoneeseen",
+	"commandHint_kick": "Poista annettu käyttäjä tästä huoneesta",
+	"commandHint_leave": "Poistu tästä huoneesta",
+	"commandHint_me": "Kuvaile itseäsi",
+	"commandHint_myroomavatar": "Aseta kuvasi tähän huoneeseen (mxc-URI:n avulla)",
+	"commandHint_myroomnick": "Aseta näyttönimesi tälle huoneelle",
+	"commandHint_op": "Aseta annetun käyttäjän valtuustaso (oletus: 50)",
+	"commandHint_plain": "Lähetä muotoilematonta tekstiä",
+	"commandHint_react": "Lähetä vastaus reaktiona",
+	"commandHint_send": "Lähetä teksti",
+	"commandHint_unban": "Poista annetun käyttäjän porttikielto tästä huoneesta",
+	"commandInvalid": "Virheellinen komento",
+	"commandMissing": "{command} ei ole komento.",
+	"compareEmojiMatch": "Vertaa emojeita",
+	"compareNumbersMatch": "Vertaa numeroita",
+	"configureChat": "Määritä keskustelu",
+	"confirm": "Vahvista",
+	"connect": "Yhdistä",
+	"contactHasBeenInvitedToTheGroup": "Kontakti on kutsuttu ryhmään",
+	"containsDisplayName": "Sisältää näyttönimen",
+	"containsUserName": "Sisältää käyttäjänimen",
+	"contentHasBeenReported": "Sisältö on raportoitu palvelimen ylläpitäjille",
+	"copiedToClipboard": "Kopioitu leikepöydälle",
+	"copy": "Kopioi",
+	"copyToClipboard": "Kopioi leikepöydälle",
+	"couldNotDecryptMessage": "Viestin salauksen purkaminen epäonnistui: {error}",
+	"countParticipants": "{count} osallistujaa",
+	"create": "Luo",
+	"createdTheChat": "💬 {username} loi keskustelun",
+	"createGroup": "Luo ryhmä",
+	"createNewSpace": "Uusi tila",
+	"createNewTag": "Luo uusi tunniste",
+	"currentlyActive": "Tällä hetkellä aktiivinen",
+	"darkTheme": "Tumma",
+	"dateAndTimeOfDay": "{date} klo {timeOfDay}",
+	"dateWithoutYear": "{day}.{month}.",
+	"dateWithYear": "{day}.{month}.{year}",
+	"deactivateAccountWarning": "Tämä poistaa käyttäjätilisi käytöstä. Toimintoa ei voi kumota! Oletko varma?",
+	"defaultPermissionLevel": "Uusien käyttäjien oletuskäyttöoikeustaso",
+	"delete": "Poista",
+	"deleteAccount": "Poista tili",
+	"deleteMessage": "Poista viesti",
+	"device": "Laite",
+	"deviceId": "Laitteen ID",
+	"devices": "Laitteet",
+	"directChats": "Yksityiskeskustelut",
+	"allRooms": "Kaikki ryhmäkeskustelut",
+	"displaynameHasBeenChanged": "Näyttönimi on vaihdettu",
+	"downloadFile": "Lataa tiedosto",
+	"edit": "Muokkaa",
+	"editBlockedServers": "Muokkaa estettyjä palvelimia",
+	"chatPermissions": "Keskustelun käyttöoikeudet",
+	"chatThreads": "Säikeet",
+	"chatThreadsDescription": "Näytä kaikki tämän huoneen säikeet",
+	"editDisplayname": "Muokkaa näyttönimeä",
+	"editRoomAliases": "Muokkaa huoneen aliaksia",
+	"editRoomAvatar": "Muokkaa huoneen avatar-kuvaa",
+	"emoteExists": "Emoji on jo olemassa!",
+	"emoteInvalid": "Virheellinen emojin lyhytkoodi!",
+	"emoteKeyboardNoRecents": "Viimeksi käytetyt emojit näkyvät täällä...",
+	"emotePacks": "Huoneen emojipaketit",
+	"emoteSettings": "Emojiasetukset",
+	"globalChatId": "Globaalin keskustelun ID",
+	"accessAndVisibility": "Pääsy ja näkyvyys",
+	"accessAndVisibilityDescription": "Kuka voi liittyä tähän keskusteluun ja miten keskustelu on löydettävissä",
+	"calls": "Puhelut",
+	"customEmojisAndStickers": "Mukautetut emojit ja tarrat",
+	"customEmojisAndStickersBody": "Lisää tai jaa mukautettuja emojeita tai tarroja, joita voi käyttää kaikissa keskusteluissa.",
+	"emoteShortcode": "Emojin lyhytkoodi",
+	"emoteWarnNeedToPick": "Sinun on valittava emojin lyhytkoodi ja kuva!",
+	"emptyChat": "Tyhjä keskustelu",
+	"enableEmotesGlobally": "Ota emojipaketti käyttöön globaalisti",
+	"enableEncryption": "Ota salaus käyttöön",
+	"enableEncryptionWarning": "Et voi enää poistaa salausta käytöstä. Oletko varma?",
+	"encrypted": "Salattu",
+	"encryption": "Salaus",
+	"encryptionNotEnabled": "Salaus ei ole käytössä",
+	"endedTheCall": "{senderName} lopetti puhelun",
+	"enterAnEmailAddress": "Anna sähköpostiosoite",
+	"homeserver": "Kotipalvelin",
+	"enterYourHomeserver": "Anna kotipalvelimesi osoite",
+	"errorObtainingLocation": "Sijainnin hankkimisessa tapahtui virhe: {error}",
+	"everythingReady": "Kaikki on valmista!",
+	"extremeOffensive": "Erittäin loukkaava",
+	"fileName": "Tiedostonimi",
+	"fluffychat": "Extera",
+	"fontSize": "Fonttikoko",
+	"messageFontSize": "Viestin fonttikoko",
+	"avatarBorderRadius": "Avatarin reunojen pyöristyssäde",
+	"forward": "Välitä",
+	"forwardedFrom": "Välitetty käyttäjältä {sender}",
+	"forwardedMessage": "Välitetty viesti",
+	"fromJoining": "Liittymisestä lähtien",
+	"fromTheInvitation": "Kutsusta lähtien",
+	"goToTheNewRoom": "Siirry uuteen huoneeseen",
+	"group": "Ryhmä",
+	"chatDescription": "Keskustelun kuvaus",
+	"chatDescriptionHasBeenChanged": "Keskustelun kuvaus muutettu",
+	"groupIsPublic": "Ryhmä on julkinen",
+	"groups": "Ryhmät",
+	"groupWith": "Ryhmä käyttäjän {displayname} kanssa",
+	"guestsAreForbidden": "Vieraat eivät voi liittyä",
+	"guestsCanJoin": "Vieraat voivat liittyä",
+	"hasWithdrawnTheInvitationFor": "{username} on peruuttanut kutsun käyttäjälle {targetName}",
+	"help": "Ohje",
+	"hideRedactedEvents": "Piilota poistetut tapahtumat",
+	"hideRedactedMessages": "Piilota poistetut viestit",
+	"hideRedactedMessagesBody": "Jos joku poistaa viestin, se ei enää näy keskustelussa.",
+	"hideInvalidOrUnknownMessageFormats": "Piilota virheelliset tai tuntemattomat viestimuodot",
+	"howOffensiveIsThisContent": "Kuinka loukkaavaa tämä sisältö on?",
+	"id": "ID",
+	"identity": "Identiteetti",
+	"block": "Estä",
+	"blockedUsers": "Estetyt käyttäjät",
+	"blockListDescription": "Voit estää häiritseviä käyttäjiä. Et voi vastaanottaa viestejä tai huonekutsuja käyttäjiltä, jotka ovat henkilökohtaisella estolistallasi.",
+	"blockUsername": "Sivuuta käyttäjänimi",
+	"iHaveClickedOnLink": "Olen napsauttanut linkkiä",
+	"incorrectPassphraseOrKey": "Virheellinen salalause tai palautusavain",
+	"inoffensive": "Harmiton",
+	"inviteContact": "Kutsu yhteystieto",
+	"inviteContactToGroupQuestion": "Haluatko kutsua käyttäjän {contact} chattiin \"{groupName}\"?",
+	"inviteContactToGroup": "Kutsu yhteystieto chattiin {groupName}",
+	"noChatDescriptionYet": "Chatin kuvausta ei ole vielä luotu.",
+	"tryAgain": "Yritä uudelleen",
+	"invalidServerName": "Virheellinen palvelimen nimi",
+	"invited": "Kutsuttu",
+	"redactMessageDescription": "Viesti poistetaan kaikilta tämän keskustelun osallistujilta. Tätä ei voi kumota.",
+	"optionalRedactReason": "(Valinnainen) Syy tämän viestin poistamiselle…",
+	"invitedUser": "📩 {username} kutsui käyttäjän {targetName}",
+	"invitedUsersOnly": "Vain kutsutut käyttäjät",
+	"inviteForMe": "Kutsu minulle",
+	"inviteText": "{username} kutsui sinut Exteraan.\n1. Käy osoitteessa https://extera.xyz/?utm_medium=invite ja asenna sovellus \n2. Rekisteröidy tai kirjaudu sisään \n3. Avaa kutsulinkki: \n {link}",
+	"isTyping": "kirjoittaa…",
+	"joinedTheChat": "👋 {username} liittyi chattiin",
+	"joinRoom": "Liity huoneeseen",
+	"kicked": "👞 {username} potkaisi käyttäjän {targetName}",
+	"kickedAndBanned": "🙅 {username} potkaisi ja esti käyttäjän {targetName}",
+	"kickFromChat": "Potkaise chatista",
+	"lastActiveAgo": "Viimeksi aktiivinen: {localizedTimeShort}",
+	"leave": "Poistu",
+	"leftTheChat": "Poistui chatista",
+	"license": "Lisenssi",
+	"lightTheme": "Vaalea",
+	"loadCountMoreParticipants": "Lataa {count} osallistujaa lisää",
+	"dehydrate": "Vie istunto ja tyhjennä laite",
+	"dehydrateWarning": "Tätä toimintoa ei voi kumota. Varmista, että tallennat varmuuskopiotiedoston turvallisesti.",
+	"dehydrateTor": "TOR-käyttäjät: Vie istunto",
+	"dehydrateTorLong": "TOR-käyttäjille suositellaan istunnon viemistä ennen ikkunan sulkemista.",
+	"hydrateTor": "TOR-käyttäjät: Tuo viety istunto",
+	"hydrateTorLong": "Veitkö istuntosi viimeksi TORissa? Tuo se nopeasti ja jatka keskustelua.",
+	"hydrate": "Palauta varmuuskopiotiedostosta",
+	"loadingPleaseWait": "Ladataan… Odota hetki.",
+	"loadMore": "Lataa lisää…",
+	"locationDisabledNotice": "Sijaintipalvelut on poistettu käytöstä. Ota ne käyttöön, jotta voit jakaa sijaintisi.",
+	"locationPermissionDeniedNotice": "Sijaintilupa evätty. Myönnä se, jotta voit jakaa sijaintisi.",
+	"login": "Kirjaudu sisään",
+	"logInTo": "Kirjaudu sisään palvelimelle {homeserver}",
+	"logout": "Kirjaudu ulos",
+	"memberChanges": "Jäsenten muutokset",
+	"mention": "Mainitse",
+	"mentions": "Maininnat",
+	"messages": "Viestit",
+	"messagesStyle": "Viestit:",
+	"moderator": "Moderaattori",
+	"muteChat": "Mykistä chat",
+	"needPantalaimonWarning": "Huomioi, että tarvitset toistaiseksi Pantalaimonin päästä-päähän-salauksen käyttämiseen.",
+	"newMessageInFluffyChat": "💬 Uusi viesti Exterassa",
+	"newVerificationRequest": "Uusi vahvistuspyyntö!",
+	"next": "Seuraava",
+	"no": "Ei",
+	"noConnectionToTheServer": "Ei yhteyttä palvelimeen",
+	"noEmotesFound": "Emojeja ei löytynyt. 😕",
+	"noEncryptionForPublicRooms": "Voit ottaa salauksen käyttöön vasta, kun huone ei ole enää julkisesti saatavilla.",
+	"noGoogleServicesWarning": "Firebase Cloud Messaging ei näytä olevan käytettävissä laitteellasi. Jotta voit yhä vastaanottaa push-ilmoituksia, suosittelemme asentamaan ntfy:n. ntfy:n tai muun Unified Push -tarjoajan avulla voit vastaanottaa push-ilmoituksia tietoturvallisesti. Voit ladata ntfy:n Play-kaupasta tai F-Droidista.",
+	"noMatrixServer": "{server1} ei ole Matrix-palvelin, käytetäänkö sen sijaan palvelinta {server2}?",
+	"shareInviteLink": "Jaa kutsulinkki",
+	"scanQrCode": "Skannaa QR-koodi",
+	"none": "Ei mitään",
+	"noPasswordRecoveryDescription": "Et ole vielä lisännyt tapaa palauttaa salasanasi.",
+	"noPermission": "Ei käyttöoikeutta",
+	"noRoomsFound": "Huoneita ei löytynyt…",
+	"notifications": "Ilmoitukset",
+	"notificationsEnabledForThisAccount": "Ilmoitukset ovat käytössä tälle tilille",
+	"numUsersTyping": "{count} käyttäjää kirjoittaa…",
+	"obtainingLocation": "Haetaan sijaintia…",
+	"offensive": "Loukkaava",
+	"offline": "Poissa",
+	"ok": "Ok",
+	"online": "Paikalla",
+	"onlineKeyBackupEnabled": "Online-avainvarmuuskopiointi on käytössä",
+	"oopsPushError": "Hups! Push-ilmoitusten asetuksissa tapahtui valitettavasti virhe.",
+	"oopsSomethingWentWrong": "Hups, jokin meni pieleen…",
+	"openAppToReadMessages": "Avaa sovellus lukeaksesi viestit",
+	"openCamera": "Avaa kamera",
+	"openVideoCamera": "Avaa kamera videota varten",
+	"oneClientLoggedOut": "Yksi asiakasohjelmistasi on kirjattu ulos",
+	"addAccount": "Lisää tili",
+	"editBundlesForAccount": "Muokkaa tämän tilin paketteja",
+	"addToBundle": "Lisää pakettiin",
+	"removeFromBundle": "Poista tästä paketista",
+	"bundleName": "Paketin nimi",
+	"enableMultiAccounts": "(BETA) Ota useat tilit käyttöön tällä laitteella",
+	"openInMaps": "Avaa kartoissa",
+	"link": "Linkki",
+	"serverRequiresEmail": "Tämä palvelin edellyttää sähköpostiosoitteesi vahvistamista rekisteröitymistä varten.",
+	"or": "Tai",
+	"participant": "Osallistuja",
+	"passphraseOrKey": "Salalause tai palautusavain",
+	"password": "Salasana",
+	"downloads": "Lataukset",
+	"passwordForgotten": "Unohditko salasanan",
+	"passwordHasBeenChanged": "Salasana on vaihdettu",
+	"hideMemberChangesInPublicChats": "Piilota jäsenten muutokset julkisissa chateissa",
+	"hideMemberChangesInPublicChatsBody": "Älä näytä chat-aikajanassa, kun joku liittyy tai poistuu julkisesta chatista, luettavuuden parantamiseksi.",
+	"overview": "Yleiskatsaus",
+	"notifyMeFor": "Ilmoita minulle aiheesta",
+	"passwordRecoverySettings": "Salasanan palautusasetukset",
+	"passwordRecovery": "Salasanan palautus",
+	"people": "Ihmiset",
+	"pickImage": "Valitse kuva",
+	"pin": "Kiinnitä",
+	"play": "Toista {fileName}",
+	"pleaseChoose": "Valitse",
+	"pleaseChooseAPasscode": "Valitse pääsykoodi",
+	"pleaseClickOnLink": "Napsauta sähköpostissa olevaa linkkiä ja jatka sitten.",
+	"pleaseEnter4Digits": "Syötä 4 numeroa tai jätä tyhjäksi poistaaksesi sovelluslukituksen käytöstä.",
+	"pleaseEnterRecoveryKey": "Syötä palautusavaimesi:",
+	"pleaseEnterYourPassword": "Syötä salasanasi",
+	"pleaseEnterYourPin": "Syötä PIN-koodisi",
+	"pleaseEnterYourUsername": "Syötä käyttäjänimesi",
+	"pleaseFollowInstructionsOnWeb": "Seuraa verkkosivuston ohjeita ja napauta Seuraava.",
+	"privacy": "Tietosuoja",
+	"publicRooms": "Julkiset huoneet",
+	"pushRules": "Push-säännöt",
+	"reason": "Syy",
+	"recording": "Tallennus",
+	"redactedBy": "Käyttäjä {username} poisti viestin",
+	"directChat": "Yksityiskeskustelu",
+	"redactedByBecause": "Käyttäjä {username} poisti viestin syystä: \"{reason}\"",
+	"redactedAnEvent": "{username} poisti tapahtuman",
+	"redactMessage": "Poista viestin sisältö",
+	"register": "Rekisteröidy",
+	"reject": "Hylkää",
+	"rejectedTheInvitation": "{username} hylkäsi kutsun",
+	"rejoin": "Liity uudelleen",
+	"removeAllOtherDevices": "Poista kaikki muut laitteet",
+	"removedBy": "Poistanut {username}",
+	"removeDevice": "Poista laite",
+	"unbanFromChat": "Poista esto keskustelusta",
+	"removeYourAvatar": "Poista avatarisi",
+	"replaceRoomWithNewerVersion": "Korvaa huone uudemmalla versiolla",
+	"reply": "Vastaa",
+	"reportMessage": "Ilmoita viestistä",
+	"translateMessage": "Käännä viesti",
+	"translatedMessage": "Käännetty viesti",
+	"errorTranslatingMessage": "Viestin kääntämisessä tapahtui virhe.",
+	"recoverMessage": "Palauta viesti",
+	"recoveredMessage": "Palautettu viesti",
+	"errorRecoveringMessage": "Viestin palauttamisessa tapahtui virhe.",
+	"errorRecoveringMessageNoAdmin": "Tämä ominaisuus on Synapse-palvelimilla saatavilla vain ylläpitäjille.",
+	"requestPermission": "Pyydä lupaa",
+	"roomHasBeenUpgraded": "Huone on päivitetty",
+	"roomVersion": "Huoneen versio",
+	"saveFile": "Tallenna tiedosto",
+	"retry": "Yritä uudelleen",
+	"search": "Haku",
+	"security": "Turvallisuus",
+	"recoveryKey": "Palautusavain",
+	"recoveryKeyLost": "Palautusavain kadonnut?",
+	"seenByUser": "Nähnyt {username}",
+	"send": "Lähetä",
+	"sendAMessage": "Lähetä viesti",
+	"sendAsText": "Lähetä tekstinä",
+	"sendAudio": "Lähetä ääni",
+	"sendFile": "Lähetä tiedosto",
+	"sendImage": "Lähetä kuva",
+	"sendImages": "Lähetä {count} kuvaa",
+	"sendMessages": "Lähetä viestejä",
+	"sendOriginal": "Lähetä alkuperäinen",
+	"sendSticker": "Lähetä tarra",
+	"sendVideo": "Lähetä video",
+	"sentAFile": "📁 {username} lähetti tiedoston",
+	"sentAnAudio": "🎤 {username} lähetti äänen",
+	"sentAPicture": "🖼️ {username} lähetti kuvan",
+	"sentASticker": "😊 {username} lähetti tarran",
+	"sentAVideo": "🎥 {username} lähetti videon",
+	"sentCallInformations": "{senderName} lähetti puhelutiedot",
+	"separateChatTypes": "Erottele yksityiskeskustelut ja ryhmät",
+	"setAsCanonicalAlias": "Aseta pääaliakseksi",
+	"setCustomEmotes": "Aseta mukautetut emojit",
+	"setChatDescription": "Aseta keskustelun kuvaus",
+	"setInvitationLink": "Aseta kutsulinkki",
+	"setPermissionsLevel": "Aseta käyttöoikeustaso",
+	"setStatus": "Aseta tila",
+	"settings": "Asetukset",
+	"share": "Jaa",
+	"sharedTheLocation": "{username} jakoi sijaintinsa",
+	"shareLocation": "Jaa sijainti",
+	"showPassword": "Näytä salasana",
+	"presenceStyle": "Läsnäolo:",
+	"hideAvatarsInInvites": "Piilota avatarit kutsuissa",
+	"hideAvatarsInInvitesDescription": "Älä näytä huoneiden avatareja kutsuissa",
+	"presencesToggle": "Näytä muiden käyttäjien tilaviestit",
+	"pureBlackToggle": "Puhdas musta",
+	"singlesignon": "Kertakirjautuminen",
+	"skip": "Ohita",
+	"sourceCode": "Lähdekoodi",
+	"spaceIsPublic": "Tila on julkinen",
+	"spaceName": "Tilan nimi",
+	"pollHasBeenEnded": "Äänestys on päättynyt",
+	"startedAPoll": "{senderName} aloitti äänestyksen",
+	"startedACall": "{senderName} aloitti puhelun",
+	"startFirstChat": "Aloita ensimmäinen keskustelusi",
+	"status": "Tila",
+	"statusExampleMessage": "Mitä sinulle kuuluu tänään?",
+	"submit": "Lähetä",
+	"synchronizingPleaseWait": "Synkronoidaan… Odota hetki.",
+	"synchronizingPleaseWaitCounter": " Synkronoidaan… ({percentage}%)",
+	"systemTheme": "Järjestelmä",
+	"theyDontMatch": "Ne eivät täsmää",
+	"theyMatch": "Ne täsmäävät",
+	"title": "Extera",
+	"toggleFavorite": "Vaihda suosikki",
+	"toggleMuted": "Vaihda mykistys",
+	"toggleUnread": "Merkitse luetuksi/lukemattomaksi",
+	"tooManyRequestsWarning": "Liian monta pyyntöä. Yritä myöhemmin uudelleen!",
+	"transferFromAnotherDevice": "Siirrä toiselta laitteelta",
+	"tryToSendAgain": "Yritä lähettää uudelleen",
+	"unavailable": "Ei saatavilla",
+	"unbannedUser": "{username} poisti eston käyttäjältä {targetName}",
+	"unblockDevice": "Poista laitteen esto",
+	"unknownDevice": "Tuntematon laite",
+	"unknownEncryptionAlgorithm": "Tuntematon salausalgoritmi",
+	"unknownEvent": "Tuntematon tapahtuma '{type}'",
+	"unmuteChat": "Poista keskustelun mykistys",
+	"unpin": "Poista kiinnitys",
+	"unreadChats": "{unreadCount, plural, =1{1 lukematon keskustelu} other{{unreadCount} lukematonta keskustelua}}",
+	"userAndOthersAreTyping": "{username} ja {count} muuta kirjoittavat…",
+	"userAndUserAreTyping": "{username} ja {username2} kirjoittavat…",
+	"userIsTyping": "{username} kirjoittaa…",
+	"userLeftTheChat": "🚪 {username} poistui keskustelusta",
+	"username": "Käyttäjänimi",
+	"userSentUnknownEvent": "{username} lähetti tapahtuman {type}",
+	"unverified": "Vahvistamaton",
+	"verified": "Vahvistettu",
+	"verify": "Vahvista",
+	"verifyStart": "Aloita vahvistus",
+	"verifySuccess": "Vahvistus onnistui!",
+	"verifyTitle": "Vahvistetaan toista tiliä",
+	"videoCall": "Videopuhelu",
+	"visibilityOfTheChatHistory": "Keskusteluhistorian näkyvyys",
+	"visibleForAllParticipants": "Näkyy kaikille osallistujille",
+	"visibleForEveryone": "Näkyy kaikille",
+	"voiceMessage": "Ääniviesti",
+	"waitingPartnerAcceptRequest": "Odotetaan, että toinen osapuoli hyväksyy pyynnön…",
+	"waitingPartnerEmoji": "Odotetaan, että toinen osapuoli hyväksyy emojin…",
+	"waitingPartnerNumbers": "Odotetaan, että toinen osapuoli hyväksyy numerot…",
+	"wallpaper": "Taustakuva:",
+	"warning": "Varoitus!",
+	"weSentYouAnEmail": "Lähetimme sinulle sähköpostin",
+	"whoCanPerformWhichAction": "Kuka voi suorittaa minkä toiminnon",
+	"whoIsAllowedToJoinThisGroup": "Kuka saa liittyä tähän ryhmään",
+	"whyDoYouWantToReportThis": "Miksi haluat ilmoittaa tästä?",
+	"wipeChatBackup": "Tyhjennä avainvarmuuskopiosi luodaksesi uuden palautusavaimen?",
+	"withTheseAddressesRecoveryDescription": "Näillä osoitteilla voit palauttaa salasanasi.",
+	"writeAMessage": "Kirjoita viesti…",
+	"yes": "Kyllä",
+	"you": "Sinä",
+	"youAreNoLongerParticipatingInThisChat": "Et enää osallistu tähän keskusteluun",
+	"youHaveBeenBannedFromThisChat": "Sinut on estetty tästä keskustelusta",
+	"yourPublicKey": "Julkinen avaimesi",
+	"deviceIdentityKey": "Laitteen identiteettiavain",
+	"messageInfo": "Viestin tiedot",
+	"time": "Aika",
+	"messageType": "Viestin tyyppi",
+	"sender": "Lähettäjä",
+	"openGallery": "Avaa galleria",
+	"removeFromSpace": "Poista tilasta",
+	"addToSpaceDescription": "Valitse tila, johon tämä keskustelu lisätään.",
+	"start": "Aloita",
+	"pleaseEnterRecoveryKeyDescription": "Vanhojen viestien lukituksen avaamiseksi syötä aiemmassa istunnossa luotu palautusavain. Palautusavaimesi EI ole salasanasi.",
+	"publish": "Julkaise",
+	"videoWithSize": "Video ({size})",
+	"openChat": "Avaa keskustelu",
+	"markAsRead": "Merkitse luetuksi",
+	"reportUser": "Ilmoita käyttäjästä",
+	"dismiss": "Ohita",
+	"reactedWith": "{sender} reagoi reaktiolla {reaction}",
+	"pinMessage": "Kiinnitä huoneeseen",
+	"confirmEventUnpin": "Haluatko varmasti poistaa tapahtuman kiinnityksen pysyvästi?",
+	"emojis": "Emojit",
+	"placeCall": "Soita",
+	"voiceCall": "Äänipuhelu",
+	"unsupportedAndroidVersion": "Ei-tuettu Android-versio",
+	"unsupportedAndroidVersionLong": "Tämä ominaisuus vaatii uudemman Android-version. Tarkista päivitykset tai LineageOS-tuki.",
+	"videoCallsBetaWarning": "Huomaa, että videopuhelut ovat tällä hetkellä beta-vaiheessa. Ne eivät välttämättä toimi odotetusti tai ollenkaan kaikilla alustoilla.",
+	"experimentalVideoCalls": "Kokeelliset videopuhelut",
+	"emailOrUsername": "Sähköposti tai käyttäjänimi",
+	"indexedDbErrorTitle": "Yksityisyystilan ongelmat",
+	"indexedDbErrorLong": "Viestien tallennus ei valitettavasti ole oletuksena käytössä yksityisessä tilassa.\nSiirry osoitteeseen\n - about:config\n - aseta dom.indexedDB.privateBrowsing.enabled arvoon true\nMuuten Exteraa ei voi käyttää.",
+	"switchToAccount": "Vaihda tiliin {number}",
+	"nextAccount": "Seuraava tili",
+	"previousAccount": "Edellinen tili",
+	"addWidget": "Lisää widget",
+	"widgetVideo": "Video",
+	"widgetEtherpad": "Tekstimuistiinpano",
+	"widgetJitsi": "Jitsi Meet",
+	"widgetCustom": "Mukautettu",
+	"widgetName": "Nimi",
+	"widgetUrlError": "Tämä URL-osoite ei ole kelvollinen.",
+	"widgetNameError": "Anna näyttönimi.",
+	"errorAddingWidget": "Virhe widgetin lisäämisessä.",
+	"youRejectedTheInvitation": "Hylkäsit kutsun",
+	"youJoinedTheChat": "Liityit keskusteluun",
+	"youAcceptedTheInvitation": "👍 Hyväksyit kutsun",
+	"youBannedUser": "Esti käyttäjän {user}",
+	"youHaveWithdrawnTheInvitationFor": "Olet peruuttanut kutsun käyttäjälle {user}",
+	"youInvitedToBy": "📩 Sinut on kutsuttu linkin kautta kohteeseen:\n{alias}",
+	"youInvitedBy": "Käyttäjä {user} kutsui sinut",
+	"invitedBy": "Kutsunut {user}",
+	"youInvitedUser": "📩 Kutsuit käyttäjän {user}",
+	"youKicked": "👞 Potkit käyttäjän {user}",
+	"youKickedAndBanned": "🙅 Potkit ja estit käyttäjän {user}",
+	"youUnbannedUser": "Poistit käyttäjän {user} eston",
+	"hasKnocked": "🚪 {user} koputti",
+	"usersMustKnock": "Käyttäjien on pyydettävä liittymistä",
+	"noOneCanJoin": "Kukaan ei voi liittyä",
+	"userWouldLikeToChangeTheChat": "{user} haluaisi liittyä keskusteluun.",
+	"noPublicLinkHasBeenCreatedYet": "Julkista linkkiä ei ole vielä luotu",
+	"knock": "Koputa",
+	"users": "Käyttäjät",
+	"unlockOldMessages": "Avaa vanhat viestit",
+	"storeInSecureStorageDescription": "Tallenna palautusavain tämän laitteen suojattuun tallennustilaan.",
+	"saveKeyManuallyDescription": "Tallenna tämä avain manuaalisesti avaamalla järjestelmän jakovalinta tai leikepöytä.",
+	"storeInAndroidKeystore": "Tallenna Android KeyStoreen",
+	"storeInAppleKeyChain": "Tallenna Apple KeyChainiin",
+	"storeSecurlyOnThisDevice": "Tallenna turvallisesti tälle laitteelle",
+	"countFiles": "{count} tiedostoa",
+	"user": "Käyttäjä",
+	"custom": "Mukautettu",
+	"foregroundServiceRunning": "Tämä ilmoitus näkyy, kun etualapalvelu on käynnissä.",
+	"screenSharingTitle": "Näytön jakaminen",
+	"screenSharingDetail": "Jaet näyttöäsi käyttäjän {name} kanssa",
+	"callingPermissions": "Puheluiden käyttöoikeudet",
+	"callingAccount": "Puhelutili",
+	"callingAccountDetails": "Sallii Exteran käyttää Androidin alkuperäistä puhelinsovellusta.",
+	"appearOnTop": "Näy päällimmäisenä",
+	"appearOnTopDetails": "Sallii sovelluksen näkyä päällimmäisenä (ei tarvita, jos Extera on jo määritetty puhelutiliin)",
+	"otherCallingPermissions": "Mikrofoni, kamera ja muut Exteran käyttöoikeudet",
+	"whyIsThisMessageEncrypted": "Miksi tämä viesti on lukukelvoton?",
+	"noKeyForThisMessage": "Tämä voi tapahtua, jos viesti lähetettiin ennen kuin kirjauduit tilillesi tällä laitteella.\n\nOn myös mahdollista, että lähettäjä on estänyt laitteesi tai internetyhteydessä tapahtui virhe.\n\nVoitko lukea viestin toisessa istunnossa? Silloin voit siirtää viestin sieltä! Siirry kohtaan Asetukset > Laitteet ja varmista, että laitteesi ovat vahvistaneet toisensa. Kun avaat huoneen seuraavan kerran ja molemmat istunnot ovat etualalla, avaimet siirretään automaattisesti.\n\nEt halua menettää avaimia, kun kirjaudut ulos tai vaihdat laitetta? Varmista, että olet ottanut keskustelun varmuuskopioinnin käyttöön asetuksissa.",
+	"newGroup": "Uusi ryhmä",
+	"newSpace": "Uusi tila",
+	"enterSpace": "Siirry tilaan",
+	"enterRoom": "Siirry huoneeseen",
+	"allSpaces": "Kaikki tilat",
+	"numChats": "{number} keskustelua",
+	"hideUnimportantStateEvents": "Piilota merkityksettömät tilatapahtumat",
+	"hidePresences": "Piilota tilaluettelo?",
+	"doNotShowAgain": "Älä näytä uudelleen",
+	"wasDirectChatDisplayName": "Tyhjä keskustelu (oli {oldDisplayName})",
+	"newSpaceDescription": "Tilojen avulla voit koota keskustelusi yhteen ja rakentaa yksityisiä tai julkisia yhteisöjä.",
+	"encryptThisChat": "Salaa tämä keskustelu",
+	"disableEncryptionWarning": "Turvallisuussyistä et voi poistaa salausta käytöstä keskustelussa, jossa se on aiemmin otettu käyttöön.",
+	"sorryThatsNotPossible": "Anteeksi... se ei ole mahdollista",
+	"deviceKeys": "Laitteen avaimet:",
+	"reopenChat": "Avaa keskustelu uudelleen",
+	"noBackupWarning": "Varoitus! Jos et ota keskustelun varmuuskopiointia käyttöön, menetät pääsyn salattuihin viesteihisi. On erittäin suositeltavaa ottaa keskustelun varmuuskopiointi käyttöön ennen uloskirjautumista.",
+	"noOtherDevicesFound": "Muita laitteita ei löytynyt",
+	"fileIsTooBigForServer": "Lähetys epäonnistui! Palvelin tukee vain enintään {max} kokoisia liitteitä.",
+	"fileHasBeenSavedAt": "Tiedosto on tallennettu sijaintiin {path}",
+	"jumpToLastReadMessage": "Siirry viimeksi luettuun viestiin",
+	"newMessages": "Uudet viestit",
+	"jump": "Siirry",
+	"openLinkInBrowser": "Avaa linkki selaimessa",
+	"reportErrorDescription": "😭 Voi ei. Jotain meni pieleen. Voit halutessasi ilmoittaa tästä virheestä kehittäjille.",
+	"report": "Ilmoita",
+	"signInWithPassword": "Kirjaudu sisään salasanalla",
+	"pleaseTryAgainLaterOrChooseDifferentServer": "Yritä myöhemmin uudelleen tai valitse toinen palvelin.",
+	"signInWith": "Kirjaudu sisään palvelulla {provider}",
+	"signInWithLabel": "Kirjaudu sisään palvelulla",
+	"profileNotFound": "Käyttäjää ei löytynyt palvelimelta. Syynä voi olla yhteysongelma tai käyttäjää ei ole olemassa.",
+	"setTheme": "Aseta teema:",
+	"setColorTheme": "Aseta väriteema:",
+	"invite": "Kutsu",
+	"inviteGroupChat": "📨 Kutsu ryhmäkeskusteluun",
+	"invitePrivateChat": "📨 Kutsu yksityiskeskusteluun",
+	"invalidInput": "Virheellinen syöte!",
+	"wrongPinEntered": "Väärä PIN-koodi! Yritä uudelleen {seconds} sekunnin kuluttua...",
+	"pleaseEnterANumber": "Anna numero, joka on suurempi kuin 0",
+	"archiveRoomDescription": "Haluatko varmasti poistua tästä huoneesta? Muut käyttäjät näkevät, että olet poistunut keskustelusta.",
+	"roomUpgradeDescription": "Keskustelu luodaan sen jälkeen uudelleen uudella huoneversiolla. Kaikille osallistujille ilmoitetaan, että heidän on siirryttävä uuteen keskusteluun. Voit lukea lisää huoneversioista osoitteessa https://spec.matrix.org/latest/rooms/",
+	"removeDevicesDescription": "Sinut kirjataan ulos tältä laitteelta, etkä voi enää vastaanottaa viestejä.",
+	"removeTag": "Poista tunniste",
+	"banUserDescription": "Haluatko estää tämän käyttäjän? Hän ei voi liittyä uudelleen. Voit myös antaa syyn.",
+	"unbanUserDescription": "Käyttäjä voi yrittää päästä keskusteluun uudelleen.",
+	"doYouWantToKick": "Potki {user}",
+	"doYouWantToBan": "Estä {user}",
+	"kickUserDescription": "Haluatko potkia tämän käyttäjän? Jos huone on julkinen, hän voi liittyä takaisin milloin tahansa. Voit myös antaa syyn.",
+	"makeAdminDescription": "Kun teet tästä käyttäjästä ylläpitäjän, et ehkä voi perua tätä, sillä hänellä on silloin samat oikeudet kuin sinulla.",
+	"pushNotificationsNotAvailable": "Push-ilmoitukset eivät ole käytettävissä",
+	"learnMore": "Lue lisää",
+	"yourGlobalUserIdIs": "Globaali käyttäjätunnuksesi on: ",
+	"noUsersFoundWithQuery": "Valitettavasti käyttäjää ei löytynyt haulla \"{query}\". Tarkista, ettei hakusanassa ole kirjoitusvirhettä.",
+	"knocking": "Koputtamassa",
+	"chatCanBeDiscoveredViaSearchOnServer": "Julkaise palvelimen {server} huonehakemistossa",
+	"searchChatsRooms": "Hae #chatteja, @käyttäjiä...",
+	"nothingFound": "Mitään ei löytynyt...",
+	"groupName": "Ryhmän nimi",
+	"createGroupAndInviteUsers": "Luo ryhmä ja kutsu käyttäjiä",
+	"groupCanBeFoundViaSearch": "Ryhmä on löydettävissä haulla",
+	"wrongRecoveryKey": "Anteeksi... tämä ei vaikuta olevan oikea palautusavain.",
+	"startConversation": "Aloita keskustelu",
+	"commandHint_sendraw": "Lähetä raaka JSON",
+	"databaseMigrationTitle": "Tietokanta on optimoitu",
+	"databaseMigrationBody": "Odota. Tämä voi kestää hetken.",
+	"leaveEmptyToClearStatus": "Jätä tyhjäksi tyhjentääksesi tilasi.",
+	"select": "Valitse",
+	"searchForUsers": "Hae @käyttäjiä...",
+	"pleaseEnterYourCurrentPassword": "Anna nykyinen salasanasi",
+	"newPassword": "Uusi salasana",
+	"pleaseChooseAStrongPassword": "Valitse vahva salasana",
+	"passwordsDoNotMatch": "Salasanat eivät täsmää",
+	"passwordIsWrong": "Antamasi salasana on väärä",
+	"publicLink": "Julkinen linkki",
+	"publicChatAddresses": "Julkisen chatin osoitteet",
+	"createNewAddress": "Luo uusi osoite",
+	"joinSpace": "Liity tilaan",
+	"publicSpaces": "Julkiset tilat",
+	"addChatOrSubSpace": "Lisää chat tai alitila",
+	"subspace": "Alitila",
+	"decline": "Hylkää",
+	"thisDevice": "Tämä laite:",
+	"initAppError": "Sovelluksen alustuksessa tapahtui virhe",
+	"userRole": "Käyttäjän rooli",
+	"minimumPowerLevel": "{level} on vähimmäisvaltuustaso.",
+	"searchIn": "Hae chatista \"{chat}\"...",
+	"searchMore": "Hae lisää...",
+	"gallery": "Galleria",
+	"files": "Tiedostot",
+	"databaseBuildErrorBody": "SQLite-tietokannan rakentaminen epäonnistui. Sovellus yrittää käyttää toistaiseksi vanhaa tietokantaa. Ilmoita tästä virheestä kehittäjille osoitteessa {url}. Virheilmoitus: {error}",
+	"sessionLostBody": "Istuntosi on kadonnut. Ilmoita tästä virheestä kehittäjille osoitteessa {url}. Virheilmoitus: {error}",
+	"restoreSessionBody": "Sovellus yrittää nyt palauttaa istuntosi varmuuskopiosta. Ilmoita tästä virheestä kehittäjille osoitteessa {url}. Virheilmoitus: {error}",
+	"forwardMessageTo": "Välitä viesti huoneeseen {roomName}?",
+	"sendReadReceipts": "Lähetä lukukuittaukset",
+	"sendTypingNotificationsDescription": "Muut chatissa olevat osallistujat näkevät, kun kirjoitat uutta viestiä.",
+	"sendReadReceiptsDescription": "Muut chatissa olevat osallistujat näkevät, kun olet lukenut viestin.",
+	"formattedMessages": "Muotoillut viestit",
+	"formattedMessagesDescription": "Näytä viestien muotoiltu sisältö, kuten lihavoitu teksti, Markdownia käyttäen.",
+	"verifyOtherUser": "Vahvista toinen käyttäjä",
+	"verifyOtherUserDescription": "Jos vahvistat toisen käyttäjän, voit olla varma, että tiedät, kenelle todella kirjoitat. Kun aloitat vahvistuksen, sinä ja toinen käyttäjä näette ponnahdusikkunan sovelluksessa. Siinä näette sarjan emojeita tai numeroita, jotka teidän on vertailtava keskenään.\n\nParas tapa tehdä tämä on tavata kasvokkain tai aloittaa videopuhelu. Jos elät kaukaisessa tulevaisuudessa, jossa deepfake-teknologiat ovat laajasti saatavilla ja erottamattomia, älä luota videopuheluihin.",
+	"verifyOtherDevice": "Vahvista toinen laite",
+	"verifyOtherDeviceDescription": "Kun vahvistat toisen laitteen, laitteet voivat vaihtaa avaimia, mikä parantaa kokonaisturvallisuuttasi. Kun aloitat vahvistuksen, ponnahdusikkuna ilmestyy sovellukseen molemmilla laitteilla. Siinä näette sarjan emojeita tai numeroita, jotka teidän on vertailtava keskenään. On parasta pitää molemmat laitteet käsillä ennen vahvistuksen aloittamista.",
+	"acceptedKeyVerification": "{sender} hyväksyi avainten vahvistuksen",
+	"customReaction": "Lisää reaktio",
+	"canceledKeyVerification": "{sender} peruutti avainten vahvistuksen",
+	"completedKeyVerification": "{sender} suoritti avainten vahvistuksen",
+	"isReadyForKeyVerification": "{sender} on valmis avainten vahvistukseen",
+	"requestedKeyVerification": "{sender} pyysi avainten vahvistusta",
+	"startedKeyVerification": "{sender} aloitti avainten vahvistuksen",
+	"transparent": "Läpinäkyvä",
+	"incomingMessages": "Saapuvat viestit",
+	"stickers": "Tarrat",
+	"discover": "Löydä",
+	"commandHint_ignore": "Sivuuta annettu Matrix-ID",
+	"commandHint_unignore": "Lopeta annetun Matrix-ID:n sivuuttaminen",
+	"unreadChatsInApp": "{appname}: {unread} lukematonta chattia",
+	"noDatabaseEncryption": "Tietokannan salausta ei tueta tällä alustalla",
+	"thereAreCountUsersBlocked": "Tällä hetkellä estettyjä käyttäjiä on {count}.",
+	"restricted": "Rajoitettu",
+	"spaceMemberOf": "Tilan {spaces} jäsen",
+	"spaceMemberOfCanKnock": "Tilan {spaces} jäsen voi koputtaa",
+	"knockRestricted": "Koputus rajoitettu",
+	"goToSpace": "Siirry tilaan: {space}",
+	"markAsUnread": "Merkitse lukemattomaksi",
+	"userLevel": "{level} - Käyttäjä",
+	"moderatorLevel": "{level} - Moderaattori",
+	"adminLevel": "{level} - Ylläpitäjä",
+	"changeGeneralChatSettings": "Muuta chatin yleisiä asetuksia",
+	"inviteOtherUsers": "Kutsu muita käyttäjiä",
+	"changeTheChatPermissions": "Muuta chatin käyttöoikeuksia",
+	"changeTheVisibilityOfChatHistory": "Muuta historian näkyvyyttä",
+	"changeTheCanonicalRoomAlias": "Muuta chatin ensisijaista julkista osoitetta",
+	"sendRoomNotifications": "Pingaa @room",
+	"changeTheDescriptionOfTheGroup": "Muuta chatin kuvausta",
+	"chatPermissionsDescription": "Määritä, mikä valtuustaso tarvitaan tiettyihin toimintoihin tässä chatissa. Valtuustasot 0, 50 ja 100 edustavat yleensä käyttäjiä, moderaattoreita ja ylläpitäjiä, mutta mikä tahansa porrastus on mahdollinen.",
+	"updateInstalled": "🎉 Päivitys {version} asennettu!",
+	"changelog": "Muutosloki",
+	"sendCanceled": "Lähetys peruutettu",
+	"loginWithMatrixId": "Kirjaudu Matrix-ID:llä",
+	"discoverHomeservers": "Löydä kotipalvelimia",
+	"whatIsAHomeserver": "Mikä on kotipalvelin?",
+	"homeserverDescription": "Kaikki tietosi tallennetaan kotipalvelimelle, aivan kuten sähköpostipalveluntarjoajalle. Voit valita, mitä kotipalvelinta haluat käyttää, ja voit silti viestiä kaikkien kanssa. Lue lisää osoitteessa https://matrix.org.",
+	"doesNotSeemToBeAValidHomeserver": "Ei vaikuta yhteensopivalta kotipalvelimelta. Onko URL väärä?",
+	"calculatingFileSize": "Lasketaan tiedoston kokoa...",
+	"prepareSendingAttachment": "Valmistellaan liitteen lähetystä...",
+	"sendingAttachment": "Lähetetään liitettä...",
+	"generatingVideoThumbnail": "Luodaan videon esikatselukuvaa...",
+	"compressVideo": "Pakataan videota...",
+	"sendingAttachmentCountOfCount": "Lähetetään liitettä {index}/{length}...",
+	"serverLimitReached": "Palvelimen raja saavutettu! Odotetaan {seconds} sekuntia...",
+	"oneOfYourDevicesIsNotVerified": "Yhtä laitteistasi ei ole vahvistettu",
+	"noticeChatBackupDeviceVerification": "Huomautus: Kun yhdistät kaikki laitteesi avainten varmuuskopioon, ne vahvistetaan automaattisesti.",
+	"continueText": "Jatka",
+	"welcomeText": "Moikka 👋 Tämä on Extera. Voit kirjautua sisään mille tahansa kotipalvelimelle, joka on yhteensopiva osoitteen https://matrix.org kanssa. Sen jälkeen voit keskustella kenen tahansa kanssa. Se on valtava hajautettu viestintäverkko!",
+	"blur": "Sumennus:",
+	"opacity": "Peittävyys:",
+	"setWallpaper": "Aseta taustakuva",
+	"manageAccount": "Hallinnoi tiliä",
+	"noContactInformationProvided": "Palvelin ei tarjoa kelvollisia yhteystietoja",
+	"contactServerAdmin": "Ota yhteyttä palvelimen ylläpitäjään",
+	"contactServerSecurity": "Ota yhteyttä palvelimen tietoturvasta vastaaviin",
+	"supportPage": "Tukisivu",
+	"serverInformation": "Palvelimen tiedot:",
+	"name": "Nimi",
+	"version": "Versio",
+	"website": "Verkkosivusto",
+	"compress": "Pakkaa",
+	"boldText": "Lihavoitu teksti",
+	"italicText": "Kursivoitu teksti",
+	"strikeThrough": "Yliviivattu",
+	"pleaseFillOut": "Täytä",
+	"invalidUrl": "Virheellinen URL",
+	"addLink": "Lisää linkki",
+	"addTag": "Lisää tunniste",
+	"unableToJoinChat": "Keskusteluun ei voi liittyä. Toinen osapuoli on ehkä jo sulkenut keskustelun.",
+	"previous": "Edellinen",
+	"otherPartyNotLoggedIn": "Toinen osapuoli ei ole tällä hetkellä kirjautuneena sisään, joten hän ei voi vastaanottaa viestejä!",
+	"appWantsToUseForLogin": "Käytä palvelinta '{server}' kirjautuaksesi sisään",
+	"appWantsToUseForLoginDescription": "Täten sallit sovelluksen ja verkkosivuston jakaa tietoja sinusta.",
+	"open": "Avaa",
+	"waitingForServer": "Odotetaan palvelinta...",
+	"welcome": "Tervetuloa!",
+	"logInToYourAccount": "Kirjaudu Matrix-tilillesi aloittaaksesi keskustelun.",
+	"appIntroduction": "Extera on Matrix-verkon asiakasohjelma. Lue lisää osoitteessa https://matrix.org tai napauta *Jatka*.",
+	"newChatRequest": "📩 Uusi keskustelupyyntö",
+	"contentNotificationSettings": "Sisältöilmoitusten asetukset",
+	"generalNotificationSettings": "Yleiset ilmoitusasetukset",
+	"roomNotificationSettings": "Huoneen ilmoitusasetukset",
+	"userSpecificNotificationSettings": "Käyttäjäkohtaiset ilmoitusasetukset",
+	"otherNotificationSettings": "Muut ilmoitusasetukset",
+	"notificationRuleContainsUserName": "Sisältää käyttäjänimen",
+	"notificationRuleContainsUserNameDescription": "Ilmoittaa käyttäjälle, kun viesti sisältää hänen käyttäjänimensä.",
+	"notificationRuleMaster": "Mykistä kaikki ilmoitukset",
+	"notificationRuleMasterDescription": "Ohittaa kaikki muut säännöt ja poistaa kaikki ilmoitukset käytöstä.",
+	"notificationRuleSuppressNotices": "Vaienna automaattiset viestit",
+	"notificationRuleSuppressNoticesDescription": "Vaientaa automaattisten asiakkaiden, kuten bottien, ilmoitukset.",
+	"notificationRuleInviteForMe": "Kutsu minulle",
+	"notificationRuleInviteForMeDescription": "Ilmoittaa käyttäjälle, kun hänet kutsutaan huoneeseen.",
+	"notificationRuleMemberEvent": "Jäsentapahtuma",
+	"notificationRuleMemberEventDescription": "Vaientaa jäsenyystapahtumien ilmoitukset.",
+	"notificationRuleIsUserMention": "Käyttäjän maininta",
+	"notificationRuleIsUserMentionDescription": "Ilmoittaa käyttäjälle, kun hänet mainitaan suoraan viestissä.",
+	"notificationRuleContainsDisplayName": "Sisältää näyttönimen",
+	"notificationRuleContainsDisplayNameDescription": "Ilmoittaa käyttäjälle, kun viesti sisältää hänen näyttönimensä.",
+	"notificationRuleIsRoomMention": "Huoneen maininta",
+	"notificationRuleIsRoomMentionDescription": "Ilmoittaa käyttäjälle, kun viestissä on huoneen maininta.",
+	"notificationRuleRoomnotif": "Huoneilmoitus",
+	"notificationRuleRoomnotifDescription": "Ilmoittaa käyttäjälle, kun viesti sisältää '@room'.",
+	"notificationRuleTombstone": "Huoneen poisto",
+	"notificationRuleTombstoneDescription": "Ilmoittaa käyttäjälle huoneen poistamiseen liittyvistä viesteistä.",
+	"notificationRuleReaction": "Reaktio",
+	"notificationRuleReactionDescription": "Vaientaa reaktioiden ilmoitukset.",
+	"notificationRuleRoomServerAcl": "Huonepalvelimen ACL",
+	"notificationRuleRoomServerAclDescription": "Vaientaa huonepalvelimen käyttöoikeusluetteloiden (ACL) ilmoitukset.",
+	"notificationRuleSuppressEdits": "Vaienna muokkaukset",
+	"notificationRuleSuppressEditsDescription": "Vaientaa muokattujen viestien ilmoitukset.",
+	"notificationRuleCall": "Puhelu",
+	"notificationRuleCallDescription": "Ilmoittaa käyttäjälle puheluista.",
+	"notificationRuleEncryptedRoomOneToOne": "Salattu kahdenkeskinen huone",
+	"notificationRuleEncryptedRoomOneToOneDescription": "Ilmoittaa käyttäjälle salattujen kahdenkeskisten huoneiden viesteistä.",
+	"notificationRuleRoomOneToOne": "Kahdenkeskinen huone",
+	"notificationRuleRoomOneToOneDescription": "Ilmoittaa käyttäjälle kahdenkeskisten huoneiden viesteistä.",
+	"notificationRuleMessage": "Viesti",
+	"notificationRuleMessageDescription": "Ilmoittaa käyttäjälle yleisistä viesteistä.",
+	"notificationRuleEncrypted": "Salattu",
+	"notificationRuleEncryptedDescription": "Ilmoittaa käyttäjälle salattujen huoneiden viesteistä.",
+	"notificationRuleJitsi": "Jitsi",
+	"notificationRuleJitsiDescription": "Ilmoittaa käyttäjälle Jitsi-widgettien tapahtumista.",
+	"notificationRuleServerAcl": "Vaienna palvelimen ACL-tapahtumat",
+	"notificationRuleServerAclDescription": "Vaientaa palvelimen ACL-tapahtumien ilmoitukset.",
+	"unknownPushRule": "Tuntematon push-sääntö '{rule}'",
+	"deletePushRuleCanNotBeUndone": "Jos poistat tämän ilmoitusasetuksen, sitä ei voi kumota.",
+	"more": "Lisää",
+	"shareKeysWith": "Jaa avaimet...",
+	"shareKeysWithDescription": "Mille laitteille annetaan luottamus, jotta ne voivat lukea viestejäsi salatuissa keskusteluissa?",
+	"allDevices": "Kaikki laitteet",
+	"crossVerifiedDevicesIfEnabled": "Ristiin vahvistetut laitteet, jos käytössä",
+	"crossVerifiedDevices": "Ristiin vahvistetut laitteet",
+	"verifiedDevicesOnly": "Vain vahvistetut laitteet",
+	"tagName": "Tunnisteen nimi",
+	"takeAPhoto": "Ota kuva",
+	"recordAVideo": "Tallenna video",
+	"optionalMessage": "(Valinnainen) viesti...",
+	"notSupportedOnThisDevice": "Ei tueta tällä laitteella",
+	"enterNewChat": "Siirry uuteen keskusteluun",
+	"approve": "Hyväksy",
+	"youHaveKnocked": "Olet koputtanut",
+	"pleaseWaitUntilInvited": "Odota, kunnes joku kutsuu sinut.",
+	"backToMainChat": "Takaisin pääkeskusteluun",
+	"saveChanges": "Tallenna muutokset",
+	"createSticker": "Luo tarra tai emoji",
+	"newStickerPack": "Uusi tarrapaketti",
+	"stickerPackNameAlreadyExists": "Samanniminen tarrapaketti on jo olemassa",
+	"stickerPackName": "Tarrapaketin nimi",
+	"attribution": "Tekijätiedot",
+	"useAsSticker": "Tarra",
+	"useAsEmoji": "Emoji",
+	"mutualRooms": "Yhteiset huoneet",
+	"matrixId": "Matrix-tunnus",
+	"copyLink": "Kopioi linkki",
+	"aboutUser": "Tietoja",
+	"editAbout": "Muokkaa tietoja",
+	"editAboutDescription": "Voit kertoa itsestäsi jotain. Tämä näkyy kaikille.",
+	"aboutExample": "Hei! Olen Tokiosta",
+	"notSet": "Ei asetettu",
+	"settingsStyleMessage1": "Tiesitkö, että pikaramenin mustekala on joskus oikeasti kalmari?",
+	"settingsStyleMessage2": "Mistä sinä puhut?",
+	"settingsStyleMessage3": "Tulin vain uteliaaksi ja tarkistin asian.",
+	"incomingCall": "Saapuva puhelu",
+	"outgoingCall": "Lähtevä puhelu",
+	"heldTheCall": "{user} asetti puhelun pitoon.",
+	"youHeldTheCall": "Asetit puhelun pitoon.",
+	"callConnected": "Yhdistetty",
+	"callConnecting": "Yhdistetään",
+	"callEnded": "Puhelu päättyi",
+	"callEnding": "Päätetään",
+	"callRinging": "Soi",
+	"callInviteSent": "Kutsu lähetetty",
+	"readReceipts": "Lukukuittaukset",
+	"translate": "Käännä",
+	"nViews": "{count, plural, =1{1 katselukerta} other{{count} katselukertaa}}",
+	"nEdits": "{count, plural, =1{1 muokkaus} other{{count} muokkausta}}",
+	"backToCall": "Takaisin puheluun",
+	"switchCamera": "Vaihda kameraa",
+	"switchSpeaker": "Vaihda kaiutinta",
+	"hangUp": "Lopeta puhelu",
+	"answerCall": "Vastaa",
+	"muteMic": "Mykistä mikrofoni",
+	"screenSharing": "Näytön jakaminen",
+	"holdCall": "Aseta pitoon",
+	"muteCam": "Sammuta kamera",
+	"ringtone": "Soittoääni",
+	"ringtoneDescription": "Valitse soittoääni, joka toistetaan, kun vastaanotat puhelun.",
+	"systemRingtone": "Järjestelmän soittoääni",
+	"chooseRingtone": "Valitse soittoääni",
+	"ongoingCall": "Käynnissä oleva puhelu",
+	"ongoingCallDetail": "Puhut käyttäjän {name} kanssa",
+	"chatPrivacy": "Tietosuoja-asetukset",
+	"chatPrivacyDescription": "Tämän keskustelun yksilölliset tietosuoja-asetukset",
+	"chatPrivacyTitle": "Keskustelun tietosuoja",
+	"skipChatBackup": "Ohita avainten varmuuskopiointi",
+	"skipChatBackupWarning": "Haluatko jatkaa ilman avainten varmuuskopiointia? Voit menettää pääsyn salattuihin viesteihisi, jos vaihdat laitetta.",
+	"loadingMessages": "Ladataan viestejä",
+	"setupChatBackup": "Määritä avainten varmuuskopiointi",
+	"individualChatPrivacySettings": "Keskustelujen asetukset",
+	"individualChatPrivacySettingsDescription": "Aseta erilliset yksityisyysasetukset jokaiselle keskustelulle.",
+	"updateAvailableTitle": "Päivitys on saatavilla",
+	"updateAvailable": "Extera {version} on valmis ladattavaksi! Uudet versiot sisältävät lisäominaisuuksia, korjauksia ja paljon muuta.",
+	"updateReleasesBehind": "{count, plural, one{Olet # julkaisun verran jäljessä uusimmasta versiosta.} other{Olet # julkaisun verran jäljessä uusimmasta versiosta.}}",
+	"downloadUpdateButton": "Lataa päivitys",
+	"changelogButton": "Muutosloki",
+	"updateCheckTitle": "Tarkista päivitykset",
+	"updateCheckSubtitle": "Tarkista jokaisella käynnistyskerralla, onko Exterasta uusi versio.",
+	"useNotoEmoji": "Ota Noto Emoji käyttöön",
+	"callAction": "Soita",
+	"resetPrivacy": "Palauta oletusasetukset",
+	"widgets": "Widgetit",
+	"widgetsDescription": "Lisää mukautettuja widgettejä tähän huoneeseen",
+	"widgetCreatorUser": "Lisännyt",
+	"deleteWidget": "Poista widget",
+	"widgetType": "Widgetin tyyppi",
+	"widget": "Widget",
+	"incomingCallsOnLockScreenTitle": "Puhelut lukitusnäytöllä",
+	"incomingCallsOnLockScreenSubtitle": "Näytä saapuvat puhelut lukitusnäytöllä",
+	"pushToTalkHotkey": "Paina ja puhu",
+	"pushToTalkHotkeyDescription": "Paina Alt+X vaihtaaksesi mikrofonin tilaa",
+	"roomAddress": "Huoneen osoite",
+	"imageEditFailed": "Kuvan muokkaaminen epäonnistui",
+	"autoMarkUnavailable": "Aseta tilaksi Ei saatavilla, kun olet poissa",
+	"autoMarkUnavailableDescription": "Aseta Ei saatavilla -tila automaattisesti, kun sovellus ei ole aktiivisena",
+	"colorPalette": "Väripaletti",
+	"palette_tonalSpot": "Tonaalinen sävy",
+	"palette_fidelity": "Uskollinen",
+	"palette_monochrome": "Yksivärinen",
+	"palette_neutral": "Neutraali",
+	"palette_vibrant": "Eloisa",
+	"palette_expressive": "Ilmeikäs",
+	"palette_content": "Sisältö",
+	"palette_rainbow": "Sateenkaari",
+	"palette_fruitSalad": "Hedelmäsalaatti",
+	"listeningTo": "Kuuntelee: {mediaPlayer}",
+	"listeningToSomeTunes": "Kuuntelee musiikkia",
+	"playing": "Pelaa",
+	"richPresenceElapsed": "{duration} kulunut",
+	"richPresenceRemaining": "{duration} jäljellä",
+	"richPresenceOpenIdWarning": "Tämä painike pyytää kotipalvelimeltasi OpenID-tunnisteen ja jakaa sen kohdesivuston kanssa. Tämä voi paljastaa IP-osoitteesi ja selaimen metatietoja, ja antaa sivuston yhdistää tämän käynnin Matrix-tiliisi. Tämä ei anna kolmansille osapuolille pääsyä Matrix-tiliisi.",
+	"editedAt": "muokattu {when}",
+	"showSpaceRoomsInGlobalList": "Näytä tilojen huoneet muiden huoneiden joukossa",
+	"newInvitation": "Uusi kutsu",
+	"featureSwitches": "Kokeelliset",
+	"useLegacyAppBar": "Vanha hakupalkki",
+	"useLegacyNavBar": "Vanha navigointipalkki",
+	"appIntro": "Tervetuloa Exteraan. Tämä on hajautettu keskustelusovellus [matrix]-protokollalle. Lue lisää osoitteesta https://matrix.org/",
+	"signIn": "Kirjaudu sisään",
+	"createNewAccount": "Rekisteröidy",
+	"signUpGreeting": "Extera on hajautettu. Aloita valitsemalla palvelin.",
+	"signInGreeting": "Onko sinulla jo Matrix-tili? Tervetuloa takaisin!",
+	"theProcessWasCanceled": "Prosessi peruutettiin.",
+	"searchOrEnterHomeserverAddress": "Hae tai syötä kotipalvelimen osoite",
+	"downloadFailed": "Lataus epäonnistui",
+	"downloadSuccess": "Tiedosto tallennettu onnistuneesti",
+	"audioMessage": "Ääniviesti",
+	"noCustomPrivacySettings": "Ei mukautettuja yksityisyysasetuksia",
+	"noCustomPrivacySettingsDetails": "Huoneet, joilla on mukautetut yksityisyysasetukset, näkyvät tässä. Voit asettaa huonekohtaiset yksityisyysasetukset huoneen tietosivulta.",
+	"selectPushDistributor": "Valitse push-palveluntarjoaja",
+	"joinRoomByLinkConfirmation": "Liity huoneeseen {room}?",
+	"translating": "Käännetään...",
+	"messageTranslations": "Viestien käännökset",
+	"latexMath": "LaTeX-kaavat",
+	"setLowPriority": "Matala prioriteetti",
+	"unsetLowPriority": "Poista matala prioriteetti",
+	"setBanner": "Lataa banneri",
+	"clearBanner": "Poista banneri",
+	"changeYourBanner": "Vaihda bannerisi",
+	"removeYourBanner": "Poista bannerisi",
+	"totalVotes": "Ääniä yhteensä: {count}",
+	"voteCount": "{count, plural, one{{count} ääni} other{{count} ääntä}}",
+	"peopleOnline": "Verkossa - {count}",
+	"peopleUnavailable": "Ei saatavilla - {count}",
+	"pollResults": "Kyselyn tulokset",
+	"systemFont": "Käytä järjestelmän fonttia",
+	"jitsiFeatureFlag": "Jitsi-ryhmäpuhelut",
+	"removeCallFromChat": "Poista puhelu keskustelusta",
+	"removeCallFromChatDescription": "Haluatko poistaa puhelun keskustelusta kaikilta jäseniltä?",
+	"removeCallForEveryone": "Poista puhelu kaikilta",
+	"startVoiceCall": "Aloita äänipuhelu",
+	"startVideoCall": "Aloita videopuhelu",
+	"joinVoiceCall": "Liity äänipuheluun",
+	"joinVideoCall": "Liity videopuheluun",
+	"live": "Live",
+	"noThreadsYet": "Ei vielä ketjuja",
+	"noThreadsYetLong": "Täällä ei ole vielä yhtään ketjua katsottavana.",
+	"stickerScale": "Tarrojen koko",
+	"videoNote": "Videomuistiinpano",
+	"videoNotes": "Videomuistiinpanot",
+	"enableVideoNotes": "Ota videomuistiinpanot käyttöön",
+	"longPressToRecordVideoNote": "Pidä painettuna nauhoittaaksesi videomuistiinpanon.",
+	"tapToSwitchToVoice": "Napauta vaihtaaksesi ääniviestiin",
+	"tapToSwitchToVideo": "Napauta vaihtaaksesi videomuistiinpanoon",
+	"sendVideoNote": "Lähetä videomuistiinpano",
+	"enableAppBarCenterTitle": "Keskitä huoneen otsikko",
+	"enableChatFrostedGlass": "Läpikuultavuustehoste",
+	"recentStickers": "Viimeisimmät",
+	"removeFromFavourites": "Poista suosikeista",
+	"addToFavourites": "Lisää suosikkeihin",
+	"removeFromRecents": "Poista viimeisimmistä",
+	"favouriteStickers": "Suosikit",
+	"showCameraButton": "Ota kuva/video",
+	"showCameraButtonDesc": "Näytä painike kuvan/videon ottamiseen viestikentässä",
+	"loadImageNoSize": "Lataa kuva",
+	"loadImage": "Lataa kuva ({size})",
+	"downloadVideoNoSize": "Lataa video",
+	"downloadVideo": "Lataa video ({size})",
+	"playVideoNoSize": "Toista video",
+	"playVideo": "Toista video ({size})",
+	"autoLoadMedia": "Esikatsele mediaa",
+	"autoLoadMediaLong": "Jos pois käytöstä, mediaa ei ladata automaattisesti ennen kuin napsautat sitä.",
+	"enablePeopleTab": "Ota \"Ihmiset\"-välilehti käyttöön",
+	"noDownloadsYet": "Ei vielä latauksia.",
+	"joinRoomShort": "Liity",
+	"includeAttribution": "Sisällytä tekijätiedot",
+	"usernameAlreadyTaken": "Käyttäjänimi on jo käytössä.",
+	"pleaseEnterUsername": "Anna käyttäjänimi.",
+	"pleaseEnterPassword": "Anna salasana.",
+	"passwordMinLengthMessage": "Salasanan on oltava vähintään 8 merkkiä pitkä.",
+	"registrationFailed": "Rekisteröinti epäonnistui. {message}",
+	"invalidUsername": "Virheellinen käyttäjänimi",
+	"invalidEmail": "Virheellinen sähköpostiosoite",
+	"emailAlreadyUsed": "Tämä sähköpostiosoite on jo käytössä.",
+	"emailNotAllowed": "Tätä sähköpostiosoitetta ei sallita.",
+	"captchaFailed": "CAPTCHA-vahvistus epäonnistui. Yritä uudelleen.",
+	"requestAVerificationEmailFirst": "Pyydä ensin vahvistussähköposti.",
+	"phoneNumberAlreadyUsed": "Tämä puhelinnumero on jo käytössä.",
+	"requestAVerificationCodeFirst": "Pyydä ensin vahvistuskoodi.",
+	"setupProfile": "Määritä profiili",
+	"captcha": "Oletko ihminen?",
+	"termsOfService": "Käyttöehdot",
+	"verifyEmail": "Vahvista sähköposti",
+	"verifyPhone": "Vahvista puhelin",
+	"pleaseWait": "Odota hetki...",
+	"verification": "Vahvistus",
+	"pleaseReviewAndAcceptPolicies": "Tarkista ja hyväksy seuraavat käytännöt jatkaaksesi:",
+	"noPolicies": "Ei hyväksyttäviä käytäntöjä.",
+	"readPolicy": "Lue käytäntö",
+	"acceptAndContinue": "Hyväksy ja jatka",
+	"pleaseEnterEmailAddress": "Syötä sähköpostiosoite.",
+	"emailVerification": "Sähköpostin vahvistus",
+	"verificationEmailSent": "Vahvistussähköposti on lähetetty. Tarkista saapuneet-kansiosi, napsauta linkkiä ja paina alla olevaa painiketta jatkaaksesi.",
+	"emailAddress": "Sähköpostiosoite",
+	"sendVerificationEmail": "Lähetä vahvistussähköposti",
+	"iHaveVerifiedMyEmail": "Olen vahvistanut sähköpostini",
+	"useDifferentEmail": "Käytä toista sähköpostia",
+	"registerOn": "Rekisteröidy palvelimelle {homeserver}",
+	"yourAccountWasCreated": "Tilisi on luotu. Määritä profiilisi aloittaaksesi.",
+	"displayname": "Nimi",
+	"displaynameHint": "Näin muut näkevät sinut",
+	"completeSetup": "Viimeistele asetukset",
+	"additionalVerificationRequired": "Lisävahvistus vaaditaan",
+	"additionalVerificationText": "Tämä palvelin vaatii lisävahvistusvaiheen ({stageType}). Suorita se selaimessasi.",
+	"phoneNumber": "Puhelinnumero",
+	"sendVerificationCode": "Lähetä vahvistuskoodi",
+	"verificationCodeSent": "Lähetimme vahvistusviestin. Tarkista puhelimesi ja napauta alla olevaa painiketta.",
+	"useDifferentNumber": "Käytä toista numeroa",
+	"phoneVerification": "Puhelimen vahvistus",
+	"pleaseEnterPhoneNumber": "Syötä puhelinnumero.",
+	"pleaseEnterCountryCode": "Syötä maakoodi.",
+	"invalidPhoneNumber": "Virheellinen puhelinnumero. Sisällytä maakoodi (esim. +44 7911 123456).",
+	"invalidVerificationCode": "Virheellinen vahvistuskoodi.",
+	"verificationCode": "Vahvistuskoodi",
+	"enterVerificationCode": "Syötä puhelimeesi lähetetty 6-numeroinen koodi.",
+	"resendCode": "Lähetä koodi uudelleen",
+	"country": "Maa",
+	"serverRequiresPhone": "Tämä palvelin vaatii puhelinnumeron rekisteröitymistä varten.",
+	"verificationCodeSent2": "Vahvistuskoodi on lähetetty puhelinnumeroosi. Syötä se alle.",
+	"captchaLoadFailed": "CAPTCHAa ei voitu ladata. {message}",
+	"pleaseCompleteCaptcha": "Suorita CAPTCHA jatkaaksesi.",
+	"completeCaptchaInBrowser": "CAPTCHA-vahvistus vaaditaan, mutta sitä ei voi näyttää sovelluksessa tällä alustalla. Suorita se selaimessasi.",
+	"howWouldYouLikeToSignUp": "Miten haluat rekisteröityä?",
+	"continueOIDC": "Jatka kertakirjautumisella",
+	"continueSSO": "Jatka SSO:lla",
+	"registerWithPassword": "Rekisteröidy salasanalla",
+	"translatedWith": "Käännetty palvelulla {engine}. Vain viitteeksi.",
+	"discardEdits": "Haluatko hylätä muutokset?",
+	"owner": "Omistaja",
+	"checkList": "Tarkistuslista",
+	"interactiveVerification": "Interaktiivinen vahvistus",
+	"interactiveVerificationDescription": "Jos olette vierekkäin tai kommunikoitte turvallisen kanavan kautta, voitte vahvistaa kaikki laitteet kerralla.",
+	"messageLayout": "Viestien asettelu",
+	"bubblesLayout": "Kuplat",
+	"modernLayout": "Moderni",
+	"sendStickers": "Lähetä tarroja",
+	"sendReactions": "Lähetä reaktioita",
+	"pinMessages": "Kiinnitä viestejä",
+	"otherMessageEvents": "Muut viestitapahtumat",
+	"startOrJoinCalls": "Aloita tai liity puheluihin",
+	"moderation": "Moderointi",
+	"kickUsers": "Poista käyttäjiä",
+	"banUsers": "Estä käyttäjiä",
+	"redactMessages": "Poistaa viestejä",
+	"redactOwnMessages": "Poistaa omia viestejä",
+	"roomMetadata": "Huoneen metatiedot",
+	"editRoomName": "Muokkaa huoneen nimeä",
+	"editRoomTopic": "Muokkaa huoneen aihetta",
+	"roomSettings": "Huoneen asetukset",
+	"editWidgets": "Muokkaa widgettejä",
+	"editRoomEmotes": "Muokkaa emojipaketteja",
+	"editPermissions": "Muokkaa käyttöoikeuksia",
+	"editJoinRules": "Muokkaa liittymisääntöjä",
+	"upgradeRoom": "Päivitä huone",
+	"editOtherRoomSettings": "Muokkaa muita asetuksia",
+	"other": "Muu",
+	"powerLevelMustBeANumber": "Arvon on oltava numero",
+	"cannotExceedPowerLevel": "Ei voi ylittää valtuustasoasi ({powerLevel})",
+	"maxPowerLevel": "Enintään: {powerLevel}",
+	"member": "Jäsen",
+	"powerLevel": "Valtuustaso",
+	"apply": "Käytä",
+	"showSeconds": "Näytä sekunnit",
+	"fonts": "Fontit",
+	"uiFont": "Käyttöliittymän fontti",
+	"monospaceFont": "Tasalevyinen fontti",
+	"uiFontFallback": "Käyttöliittymän varafontit",
+	"monospaceFontFallback": "Tasalevyisten fonttien varafontit",
+	"chatFont": "Keskustelun fontti",
+	"chatFontFallback": "Keskustelun varafontit",
+	"openMessageSource": "Alkuperäinen viesti",
+	"showProfileSource": "Profiilin tiedot",
+	"restoreBootstrapEmptyDevicesDescription": "Syötä salalause tai palautusavain vahvistaaksesi tämän laitteen ja päästäksesi käsiksi salattuun viestivarmuuskopioosi.",
+	"restoreBootstrapDevicesDescription": "Valitse jokin muu laitteistasi tämän istunnon vahvistamiseksi:",
+	"resetAccount": "Nollaa tili",
+	"restoreCryptoIdentity": "Palauta salausidentiteetti",
+	"resetCryptoIdentity": "Nollaa salausidentiteetti",
+	"setUpCryptoIdentity": "Määritä salausidentiteetti",
+	"waitingForKeys": "Odotetaan avaimia... Pidä toinen laite aktiivisena.",
+	"noKeysTransmitted": "Avaimia ei siirretty. Yritä uudelleen.",
+	"unlock": "Avaa lukitus",
+	"openFile": "Avaa tiedosto",
+	"resetAccountWarning": "Kun nollaat tilisi, menetät pysyvästi pääsyn vanhoihin viesteihisi. Sinun on vahvistettava kaikki nykyiset laitteesi uudelleen. Suorita tämä toiminto vain, jos sinulla ei ole muita laitteita istuntosi vahvistamiseen ja olet menettänyt palautusavaimesi ja salalauseesi!",
+	"newPassphraseDescription": "Extera käyttää päästä-päähän salausta. Säilyttääksesi viestisi valitse vahva salalause turvaamaan salausidentiteettisi ja salatun viestivarmuuskopiosi.",
+	"newPassphrase": "Uusi salalause",
+	"repeatPassphrase": "Toista salalause",
+	"passphrasesMatch": "Salalauseet täsmäävät",
+	"passphraseLengthRequirement": "Vähintään 12 merkkiä pitkä",
+	"passphraseUpperAndLowerCaseRequirement": "Sisältää sekä isoja että pieniä kirjaimia",
+	"passphraseSpecialCharactersRequirement": "Sisältää erikoismerkin",
+	"passphraseNumberRequirement": "Sisältää numeron",
+	"storeRecoveryKeyDescription": "Kirjoita palautusavaimesi muistiin, jotta voit myöhemmin palauttaa salatut viestisi ja salausidentiteettisi.",
+	"saveAsFile": "Tallenna tiedostona",
+	"youAreReadyToStart": "Olet valmis aloittamaan!",
+	"noUserKeyFound": "Käyttäjäavainta ei löytynyt",
+	"knownSince": "Tunnettu alkaen: {date}",
+	"unsignedDevice": "Allekirjoittamaton laite",
+	"signedDevice": "Allekirjoitettu laite",
+	"noCurve25519KeyFound": "curve25519-avainta ei löytynyt",
+	"supportDevelopment": "Tue kehitystä",
+	"nDevices": "{count, plural, =1{1 laite} other{{count} laitetta}}",
+	"messageCanOnlyBeReadByUser": "Viestisi ovat salattuja, ja vain tämä käyttäjä voi lukea ne:",
+	"messageCanOnlyBeReadByUsers": "Viestisi ovat salattuja, ja vain nämä käyttäjät voivat lukea ne:",
+	"publicKey": "Julkinen avain: {key}",
+	"powerLevelReadOnly": "Vain luku",
+	"elementCallDescription": "Haluatko liittyä puheluun?",
+	"ongoingElementCall": "Käynnissä oleva puhelu",
+	"ongoingElementCallDetail": "Olet puhelussa: {name}",
+	"elementCallLiveKit": "Kokeelliset puhelut",
+	"camera": "Kamera",
+	"connectingToCall": "Yhdistetään puheluun",
+	"waitingForParticipants": "Odotetaan osallistujia",
+	"callSettings": "Puhelun asetukset",
+	"microphone": "Mikrofoni",
+	"speaker": "Kaiutin",
+	"audioProcessing": "Äänenkäsittely",
+	"echoCancellation": "Kaiunpoisto",
+	"noiseSuppression": "Kohinanvaimennus",
+	"autoGainControl": "Automaattinen vahvistuksen säätö",
+	"noScreensAvailable": "Ei näyttöjä saatavilla",
+	"allLiveKitUnavailable": "Puhelupalvelin ei ole käytettävissä",
+	"shareCallLink": "Jaa puhelulinkki",
+	"couldNotFindCallServer": "Kotipalvelimesi ei tue MatrixRTC-puheluita. (Onko LiveKit määritetty?)",
+	"errorWithMessage": "Virhe: {error}",
+	"screenShareErrorWithMessage": "Näytönjaon virhe: {error}",
+	"isScreenSharing": "{name} jakaa näyttöä",
+	"microphoneN": "Mikrofoni {n}",
+	"speakerN": "Kaiutin {n}",
+	"cameraN": "Kamera {n}",
+	"screenShare": "Näytönjako",
+	"timezone": "Aikavyöhyke",
+	"publishTimezone": "Julkaise aikavyöhyke",
+	"removeTimezone": "Poista aikavyöhyke",
+	"publishTimezoneConfirmation": "Havaittu aikavyöhykkeesi on {timezone}. Haluatko julkaista sen profiiliisi?",
+	"navigationAndLayout": "Navigointi ja asettelu",
+	"userNote": "Muistiinpano",
+	"userNoteHint": "Lisää henkilökohtainen muistiinpano tästä käyttäjästä...",
+	"roomServerAcl": "Palvelimien ACL",
+	"roomServerAclDescription": "Mitkä palvelimet saavat osallistua",
+	"allowIpLiterals": "Salli IP-literaalit",
+	"allowedServers": "Sallitut palvelimet",
+	"bannedServers": "Estetyt palvelimet",
+	"aclUserAtRiskWarning": "Näiden muutosten tallentaminen voi estää sinua pääsemästä tähän huoneeseen. Jatketaanko?",
+	"addAllowedServer": "Lisää sallittu palvelin",
+	"addBannedServer": "Lisää estetty palvelin",
+	"startPolls": "Aloittaa äänestykset",
+	"voteInPolls": "Äänestää äänestyksissä",
+	"endPolls": "Päättää äänestykset",
+	"contentWarning": "Sisältövaroitus",
+	"contentWarningSpoiler": "Juonipaljastus",
+	"contentWarningNsfw": "NSFW",
+	"contentWarningGraphic": "Graafinen tai järkyttävä",
+	"contentWarningMedical": "Terveysvaara",
+	"revealSpoiler": "Näytä juonipaljastus",
+	"revealMedia": "Näytä media",
+	"contentWarningReason": "{reason}",
+	"loadAudio": "Lataa ääni",
+	"quickAction": "Pikatoiminto",
+	"quickActionDescription": "Suorita toiminto kaksoisnapauttamalla viestiä.",
+	"react": "Reagoi",
+	"hideIgnoredUsers": "Piilota huomiotta jätetyt käyttäjät",
+	"showIgnoredUsers": "Näytä huomiotta jätetyt käyttäjät",
+	"callVideocam": "Video",
+	"callMic": "Mikki",
+	"callScreenShare": "Näyttö",
+	"lkCallSettings": "Asetukset",
+	"stopWatching": "Lopeta katselu",
+	"chooseStreamToWatch": "Valitse katsottava näytönjako",
+	"appearance": "Ulkoasu",
+	"floatingInputBar": "Kelluva syöttöpalkki",
+	"appBarAppearance": "Sovelluspalkki",
+	"appBarAppName": "Sovelluksen nimi",
+	"appBarAccountName": "Tilin nimi",
+	"sendMedia": "Lähetä mediaa",
+	"incomingCallFromRoom": "Huoneesta {room}",
+	"reactionUiTipReply": "Vastaa napauttamalla.",
+	"reactionUiTipRedact": "Poista reaktio pitämällä painettuna.",
+	"bubblesAppearance": "Kuplien tyyli",
+	"bubbleSide": "Kuplien puoli",
+	"bubbleSingleSided": "Aina yhdellä puolella",
+	"bubbleAdaptiveSide": "Mukautuva",
+	"bubbleBothSided": "Molemmilla puolilla",
+	"pollResultsAreHidden": "Äänestyksen tulokset ovat piilossa, kunnes äänestys päättyy",
+	"repliesInThread": "{replyCount, plural, =1{1 vastaus} other{{replyCount} vastausta}}",
+	"useExperimentalGalleries": "Käytä kokeellisia gallerioita",
+	"useExperimentalGalleriesDescription": "Lähetä useita kuvia yhtenä galleriaviestinä (MSC4274)",
+	"today": "Tänään",
+	"yesterday": "Eilen",
+	"locationPublicRoomWarningTitle": "Tämä on julkinen huone",
+	"locationPublicRoomWarningText": "Sijaintisi jää huoneen viestihistoriaan, ja muut jäsenet voivat tallentaa sen. Haluatko varmasti jatkaa?",
+	"locationLargeRoomWarningTitle": "Tämä vaikuttaa suurelta huoneelta",
+	"locationLargeRoomWarningText": "Tässä huoneessa on paljon jäseniä. Sijaintisi jää huoneen viestihistoriaan, ja muut jäsenet voivat tallentaa sen. Haluatko varmasti jatkaa?",
+	"incomingCallFrom": "Saapuva puhelu käyttäjältä {sender}",
+	"theme": "Teema",
+	"thisChatWillBeCreatedIn": "Tämä keskustelu lisätään tilaan \"{parentSpace}\".",
+	"thisSpaceWillBeCreatedIn": "Tämä tila lisätään tilaan \"{parentSpace}\".",
+	"@choicesSelected": {
+		"type": "String",
+		"placeholders": {
+			"selected": {
+				"type": "int"
+			},
+			"max": {
+				"type": "int"
+			}
+		}
+	},
+	"@noSendPermission": {},
+	"@alwaysUse24HourFormat": {
+		"description": "Set to true to always display time of day in 24 hour format."
+	},
+	"@cleanExif": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@cleanExifDescription": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@repeatPassword": {},
+	"@notAnImage": {},
+	"@remove": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@importNow": {},
+	"@importEmojis": {},
+	"@importFromZipFile": {},
+	"@exportEmotePack": {},
+	"@replace": {},
+	"@aboutHomeserver": {
+		"type": "String",
+		"placeholders": {
+			"homeserver": {
+				"type": "String"
+			}
+		}
+	},
+	"@accept": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@acceptedTheInvitation": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@account": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@activatedEndToEndEncryption": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@addEmail": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@confirmMatrixId": {},
+	"@supposedMxid": {
+		"type": "String",
+		"placeholders": {
+			"mxid": {
+				"type": "String"
+			}
+		}
+	},
+	"@addChatDescription": {},
+	"@addToSpace": {},
+	"@admin": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@alias": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@all": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@allChats": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@commandHint_googly": {},
+	"@commandHint_cuddle": {},
+	"@commandHint_hug": {},
+	"@googlyEyesContent": {
+		"type": "String",
+		"placeholders": {
+			"senderName": {
+				"type": "String"
+			}
+		}
+	},
+	"@cuddleContent": {
+		"type": "String",
+		"placeholders": {
+			"senderName": {
+				"type": "String"
+			}
+		}
+	},
+	"@hugContent": {
+		"type": "String",
+		"placeholders": {
+			"senderName": {
+				"type": "String"
+			}
+		}
+	},
+	"@answeredTheCall": {
+		"type": "String",
+		"placeholders": {
+			"senderName": {
+				"type": "String"
+			}
+		}
+	},
+	"@anyoneCanJoin": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@appLock": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@appLockDescription": {},
+	"@archive": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@areGuestsAllowedToJoin": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@areYouSure": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@areYouSureYouWantToLogout": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@askSSSSSign": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@askVerificationRequest": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@autoplayImages": {
+		"type": "String",
+		"placeholder": {}
+	},
+	"@badServerLoginTypesException": {
+		"type": "String",
+		"placeholders": {
+			"serverVersions": {
+				"type": "String"
+			},
+			"supportedVersions": {
+				"type": "String"
+			}
+		}
+	},
+	"@sendTypingNotifications": {},
+	"@swipeRightToLeftToReply": {},
+	"@sendOnEnter": {},
+	"@badServerVersionsException": {
+		"type": "String",
+		"placeholders": {
+			"serverVersions": {
+				"type": "String"
+			},
+			"supportedVersions": {
+				"type": "String"
+			}
+		}
+	},
+	"@countChatsAndCountParticipants": {
+		"type": "String",
+		"placeholders": {
+			"chats": {
+				"type": "int"
+			},
+			"participants": {
+				"type": "int"
+			}
+		}
+	},
+	"@banFromChat": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@banned": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@bannedUser": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"targetName": {
+				"type": "String"
+			}
+		}
+	},
+	"@blockDevice": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@blocked": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@botMessages": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@cancel": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@cantOpenUri": {
+		"type": "String",
+		"placeholders": {
+			"uri": {
+				"type": "String"
+			}
+		}
+	},
+	"@changeDeviceName": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@changedTheChatAvatar": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@changedTheChatDescriptionTo": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"description": {
+				"type": "String"
+			}
+		}
+	},
+	"@changedTheChatNameTo": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"chatname": {
+				"type": "String"
+			}
+		}
+	},
+	"@changedTheChatPermissions": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@changedTheDisplaynameTo": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"displayname": {
+				"type": "String"
+			}
+		}
+	},
+	"@changedTheGuestAccessRules": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@changedTheGuestAccessRulesTo": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"rules": {
+				"type": "String"
+			}
+		}
+	},
+	"@changedTheHistoryVisibility": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@changedTheHistoryVisibilityTo": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"rules": {
+				"type": "String"
+			}
+		}
+	},
+	"@changedTheJoinRules": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@changedTheJoinRulesTo": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"joinRules": {
+				"type": "String"
+			}
+		}
+	},
+	"@changedTheProfileAvatar": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@changedTheRoomAliases": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@changedTheRoomInvitationLink": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@changePassword": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@changeTheHomeserver": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@changeTheme": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@changeTheNameOfTheGroup": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@changeYourAvatar": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@channelCorruptedDecryptError": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@chat": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@yourChatBackupHasBeenSetUp": {},
+	"@chatBackup": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@chatBackupDescription": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@chatDetails": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@chatHasBeenAddedToThisSpace": {},
+	"@chats": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@chooseAStrongPassword": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@clearArchive": {},
+	"@close": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@commandHint_markasdm": {},
+	"@commandHint_markasgroup": {},
+	"@commandHint_ban": {
+		"type": "String",
+		"description": "Usage hint for the command /ban"
+	},
+	"@commandHint_clearcache": {
+		"type": "String",
+		"description": "Usage hint for the command /clearcache"
+	},
+	"@commandHint_create": {
+		"type": "String",
+		"description": "Usage hint for the command /create"
+	},
+	"@commandHint_discardsession": {
+		"type": "String",
+		"description": "Usage hint for the command /discardsession"
+	},
+	"@commandHint_dm": {
+		"type": "String",
+		"description": "Usage hint for the command /dm"
+	},
+	"@commandHint_html": {
+		"type": "String",
+		"description": "Usage hint for the command /html"
+	},
+	"@commandHint_invite": {
+		"type": "String",
+		"description": "Usage hint for the command /invite"
+	},
+	"@commandHint_join": {
+		"type": "String",
+		"description": "Usage hint for the command /join"
+	},
+	"@commandHint_kick": {
+		"type": "String",
+		"description": "Usage hint for the command /kick"
+	},
+	"@commandHint_leave": {
+		"type": "String",
+		"description": "Usage hint for the command /leave"
+	},
+	"@commandHint_me": {
+		"type": "String",
+		"description": "Usage hint for the command /me"
+	},
+	"@commandHint_myroomavatar": {
+		"type": "String",
+		"description": "Usage hint for the command /myroomavatar"
+	},
+	"@commandHint_myroomnick": {
+		"type": "String",
+		"description": "Usage hint for the command /myroomnick"
+	},
+	"@commandHint_op": {
+		"type": "String",
+		"description": "Usage hint for the command /op"
+	},
+	"@commandHint_plain": {
+		"type": "String",
+		"description": "Usage hint for the command /plain"
+	},
+	"@commandHint_react": {
+		"type": "String",
+		"description": "Usage hint for the command /react"
+	},
+	"@commandHint_send": {
+		"type": "String",
+		"description": "Usage hint for the command /send"
+	},
+	"@commandHint_unban": {
+		"type": "String",
+		"description": "Usage hint for the command /unban"
+	},
+	"@commandInvalid": {
+		"type": "String"
+	},
+	"@commandMissing": {
+		"type": "String",
+		"placeholders": {
+			"command": {
+				"type": "String"
+			}
+		},
+		"description": "State that {command} is not a valid /command."
+	},
+	"@compareEmojiMatch": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@compareNumbersMatch": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@configureChat": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@confirm": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@connect": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@contactHasBeenInvitedToTheGroup": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@containsDisplayName": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@containsUserName": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@contentHasBeenReported": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@copiedToClipboard": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@copy": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@copyToClipboard": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@couldNotDecryptMessage": {
+		"type": "String",
+		"placeholders": {
+			"error": {
+				"type": "String"
+			}
+		}
+	},
+	"@countParticipants": {
+		"type": "String",
+		"placeholders": {
+			"count": {
+				"type": "int"
+			}
+		}
+	},
+	"@create": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@createdTheChat": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@createGroup": {},
+	"@createNewSpace": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@createNewTag": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@currentlyActive": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@darkTheme": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@dateAndTimeOfDay": {
+		"type": "String",
+		"placeholders": {
+			"date": {
+				"type": "String"
+			},
+			"timeOfDay": {
+				"type": "String"
+			}
+		}
+	},
+	"@dateWithoutYear": {
+		"type": "String",
+		"placeholders": {
+			"month": {
+				"type": "String"
+			},
+			"day": {
+				"type": "String"
+			}
+		}
+	},
+	"@dateWithYear": {
+		"type": "String",
+		"placeholders": {
+			"year": {
+				"type": "String"
+			},
+			"month": {
+				"type": "String"
+			},
+			"day": {
+				"type": "String"
+			}
+		}
+	},
+	"@deactivateAccountWarning": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@defaultPermissionLevel": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@delete": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@deleteAccount": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@deleteMessage": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@device": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@deviceId": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@devices": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@directChats": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@allRooms": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@displaynameHasBeenChanged": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@downloadFile": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@edit": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@editBlockedServers": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@chatPermissions": {},
+	"@chatThreads": {},
+	"@editDisplayname": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@editRoomAliases": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@editRoomAvatar": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@emoteExists": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@emoteInvalid": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@emoteKeyboardNoRecents": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@emotePacks": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@emoteSettings": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@globalChatId": {},
+	"@accessAndVisibility": {},
+	"@accessAndVisibilityDescription": {},
+	"@calls": {},
+	"@customEmojisAndStickers": {},
+	"@customEmojisAndStickersBody": {},
+	"@emoteShortcode": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@emoteWarnNeedToPick": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@emptyChat": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@enableEmotesGlobally": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@enableEncryption": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@enableEncryptionWarning": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@encrypted": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@encryption": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@encryptionNotEnabled": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@endedTheCall": {
+		"type": "String",
+		"placeholders": {
+			"senderName": {
+				"type": "String"
+			}
+		}
+	},
+	"@enterAnEmailAddress": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@homeserver": {},
+	"@enterYourHomeserver": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@errorObtainingLocation": {
+		"type": "String",
+		"placeholders": {
+			"error": {
+				"type": "String"
+			}
+		}
+	},
+	"@everythingReady": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@extremeOffensive": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@fileName": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@fluffychat": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@fontSize": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@messageFontSize": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@forward": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@forwardedFrom": {
+		"type": "String",
+		"placeholders": {
+			"sender": {
+				"type": "String"
+			}
+		}
+	},
+	"@forwardedMessage": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@fromJoining": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@fromTheInvitation": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@goToTheNewRoom": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@group": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@chatDescription": {},
+	"@chatDescriptionHasBeenChanged": {},
+	"@groupIsPublic": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@groups": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@groupWith": {
+		"type": "String",
+		"placeholders": {
+			"displayname": {
+				"type": "String"
+			}
+		}
+	},
+	"@guestsAreForbidden": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@guestsCanJoin": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@hasWithdrawnTheInvitationFor": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"targetName": {
+				"type": "String"
+			}
+		}
+	},
+	"@help": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@hideRedactedEvents": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@hideRedactedMessages": {},
+	"@hideRedactedMessagesBody": {},
+	"@hideInvalidOrUnknownMessageFormats": {},
+	"@howOffensiveIsThisContent": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@id": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@identity": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@block": {},
+	"@blockedUsers": {},
+	"@blockListDescription": {},
+	"@blockUsername": {},
+	"@iHaveClickedOnLink": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@incorrectPassphraseOrKey": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@inoffensive": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@inviteContact": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@inviteContactToGroupQuestion": {},
+	"@inviteContactToGroup": {
+		"type": "String",
+		"placeholders": {
+			"groupName": {
+				"type": "String"
+			}
+		}
+	},
+	"@noChatDescriptionYet": {},
+	"@tryAgain": {},
+	"@invalidServerName": {},
+	"@invited": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@redactMessageDescription": {},
+	"@optionalRedactReason": {},
+	"@invitedUser": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"targetName": {
+				"type": "String"
+			}
+		}
+	},
+	"@invitedUsersOnly": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@inviteForMe": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@inviteText": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"link": {
+				"type": "String"
+			}
+		}
+	},
+	"@isTyping": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@joinedTheChat": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@joinRoom": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@kicked": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"targetName": {
+				"type": "String"
+			}
+		}
+	},
+	"@kickedAndBanned": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"targetName": {
+				"type": "String"
+			}
+		}
+	},
+	"@kickFromChat": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@lastActiveAgo": {
+		"type": "String",
+		"placeholders": {
+			"localizedTimeShort": {
+				"type": "String"
+			}
+		}
+	},
+	"@leave": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@leftTheChat": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@license": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@lightTheme": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@loadCountMoreParticipants": {
+		"type": "String",
+		"placeholders": {
+			"count": {
+				"type": "int"
+			}
+		}
+	},
+	"@dehydrate": {},
+	"@dehydrateWarning": {},
+	"@dehydrateTor": {},
+	"@dehydrateTorLong": {},
+	"@hydrateTor": {},
+	"@hydrateTorLong": {},
+	"@hydrate": {},
+	"@loadingPleaseWait": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@loadMore": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@locationDisabledNotice": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@locationPermissionDeniedNotice": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@login": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@logInTo": {
+		"type": "String",
+		"placeholders": {
+			"homeserver": {
+				"type": "String"
+			}
+		}
+	},
+	"@logout": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@memberChanges": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@mention": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@messages": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@messagesStyle": {},
+	"@moderator": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@muteChat": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@needPantalaimonWarning": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@newChat": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@newMessageInFluffyChat": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@newVerificationRequest": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@next": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@no": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@noConnectionToTheServer": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@noEmotesFound": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@noEncryptionForPublicRooms": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@noGoogleServicesWarning": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@noMatrixServer": {
+		"type": "String",
+		"placeholders": {
+			"server1": {
+				"type": "String"
+			},
+			"server2": {
+				"type": "String"
+			}
+		}
+	},
+	"@shareInviteLink": {},
+	"@scanQrCode": {},
+	"@none": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@noPasswordRecoveryDescription": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@noPermission": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@noRoomsFound": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@notifications": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@notificationsEnabledForThisAccount": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@numUsersTyping": {
+		"type": "String",
+		"placeholders": {
+			"count": {
+				"type": "int"
+			}
+		}
+	},
+	"@obtainingLocation": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@offensive": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@offline": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@ok": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@online": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@onlineKeyBackupEnabled": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@oopsPushError": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@oopsSomethingWentWrong": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@openAppToReadMessages": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@openCamera": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@openVideoCamera": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@oneClientLoggedOut": {},
+	"@addAccount": {},
+	"@editBundlesForAccount": {},
+	"@addToBundle": {},
+	"@removeFromBundle": {},
+	"@bundleName": {},
+	"@enableMultiAccounts": {},
+	"@openInMaps": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@link": {},
+	"@serverRequiresEmail": {},
+	"@or": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@participant": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@passphraseOrKey": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@password": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@downloads": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@passwordForgotten": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@passwordHasBeenChanged": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@hideMemberChangesInPublicChats": {},
+	"@hideMemberChangesInPublicChatsBody": {},
+	"@overview": {},
+	"@notifyMeFor": {},
+	"@passwordRecoverySettings": {},
+	"@passwordRecovery": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@people": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@pickImage": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@pin": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@play": {
+		"type": "String",
+		"placeholders": {
+			"fileName": {
+				"type": "String"
+			}
+		}
+	},
+	"@pleaseChoose": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@pleaseChooseAPasscode": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@pleaseClickOnLink": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@pleaseEnter4Digits": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@pleaseEnterRecoveryKey": {},
+	"@pleaseEnterYourPassword": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@pleaseEnterYourPin": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@pleaseEnterYourUsername": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@pleaseFollowInstructionsOnWeb": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@privacy": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@publicRooms": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@pushRules": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@reason": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@recording": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@redactedBy": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@directChat": {},
+	"@redactedByBecause": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"reason": {
+				"type": "String"
+			}
+		}
+	},
+	"@redactedAnEvent": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@redactMessage": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@register": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@reject": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@rejectedTheInvitation": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@rejoin": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@removeAllOtherDevices": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@removedBy": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@removeDevice": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@unbanFromChat": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@removeYourAvatar": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@replaceRoomWithNewerVersion": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@reply": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@reportMessage": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@translateMessage": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@translatedMessage": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@errorTranslatingMessage": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@recoverMessage": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@recoveredMessage": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@errorRecoveringMessage": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@errorRecoveringMessageNoAdmin": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@requestPermission": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@roomHasBeenUpgraded": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@roomVersion": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@saveFile": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@retry": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@search": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@security": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@recoveryKey": {},
+	"@recoveryKeyLost": {},
+	"@seenByUser": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@send": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@sendAMessage": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@sendAsText": {
+		"type": "String"
+	},
+	"@sendAudio": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@sendFile": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@sendImage": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@sendImages": {
+		"type": "String",
+		"placeholders": {
+			"count": {
+				"type": "int"
+			}
+		}
+	},
+	"@sendMessages": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@sendOriginal": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@sendSticker": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@sendVideo": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@sentAFile": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@sentAnAudio": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@sentAPicture": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@sentASticker": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@sentAVideo": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@sentCallInformations": {
+		"type": "String",
+		"placeholders": {
+			"senderName": {
+				"type": "String"
+			}
+		}
+	},
+	"@separateChatTypes": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@setAsCanonicalAlias": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@setCustomEmotes": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@setChatDescription": {},
+	"@setInvitationLink": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@setPermissionsLevel": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@setStatus": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@settings": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@share": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@sharedTheLocation": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@shareLocation": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@showPassword": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@presenceStyle": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@hideAvatarsInInvites": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@hideAvatarsInInvitesDescription": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@presencesToggle": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@pureBlackToggle": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@singlesignon": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@skip": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@sourceCode": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@spaceIsPublic": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@spaceName": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@startedAPoll": {
+		"type": "String",
+		"placeholders": {
+			"senderName": {
+				"type": "String"
+			}
+		}
+	},
+	"@startedACall": {
+		"type": "String",
+		"placeholders": {
+			"senderName": {
+				"type": "String"
+			}
+		}
+	},
+	"@startFirstChat": {},
+	"@status": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@statusExampleMessage": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@submit": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@synchronizingPleaseWait": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@synchronizingPleaseWaitCounter": {
+		"type": "String",
+		"placeholders": {
+			"percentage": {
+				"type": "String"
+			}
+		}
+	},
+	"@systemTheme": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@theyDontMatch": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@theyMatch": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@title": {
+		"description": "Title for the application",
+		"type": "String",
+		"placeholders": {}
+	},
+	"@toggleFavorite": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@toggleMuted": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@toggleUnread": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@tooManyRequestsWarning": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@transferFromAnotherDevice": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@tryToSendAgain": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@unavailable": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@unbannedUser": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"targetName": {
+				"type": "String"
+			}
+		}
+	},
+	"@unblockDevice": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@unknownDevice": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@unknownEncryptionAlgorithm": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@unknownEvent": {
+		"type": "String",
+		"placeholders": {
+			"type": {
+				"type": "String"
+			}
+		}
+	},
+	"@unmuteChat": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@unpin": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@unreadChats": {
+		"type": "String",
+		"placeholders": {
+			"unreadCount": {
+				"type": "int"
+			}
+		}
+	},
+	"@userAndOthersAreTyping": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"count": {
+				"type": "int"
+			}
+		}
+	},
+	"@userAndUserAreTyping": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"username2": {
+				"type": "String"
+			}
+		}
+	},
+	"@userIsTyping": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@userLeftTheChat": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			}
+		}
+	},
+	"@username": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@userSentUnknownEvent": {
+		"type": "String",
+		"placeholders": {
+			"username": {
+				"type": "String"
+			},
+			"type": {
+				"type": "String"
+			}
+		}
+	},
+	"@unverified": {},
+	"@verified": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@verify": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@verifyStart": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@verifySuccess": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@verifyTitle": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@videoCall": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@visibilityOfTheChatHistory": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@visibleForAllParticipants": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@visibleForEveryone": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@voiceMessage": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@waitingPartnerAcceptRequest": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@waitingPartnerEmoji": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@waitingPartnerNumbers": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@wallpaper": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@warning": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@weSentYouAnEmail": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@whoCanPerformWhichAction": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@whoIsAllowedToJoinThisGroup": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@whyDoYouWantToReportThis": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@wipeChatBackup": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@withTheseAddressesRecoveryDescription": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@writeAMessage": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@yes": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@you": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@youAreNoLongerParticipatingInThisChat": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@youHaveBeenBannedFromThisChat": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@yourPublicKey": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@messageInfo": {},
+	"@time": {},
+	"@messageType": {},
+	"@sender": {},
+	"@openGallery": {},
+	"@removeFromSpace": {},
+	"@addToSpaceDescription": {},
+	"@start": {},
+	"@pleaseEnterRecoveryKeyDescription": {},
+	"@publish": {},
+	"@videoWithSize": {
+		"type": "String",
+		"placeholders": {
+			"size": {
+				"type": "String"
+			}
+		}
+	},
+	"@openChat": {},
+	"@markAsRead": {},
+	"@reportUser": {},
+	"@dismiss": {},
+	"@reactedWith": {
+		"type": "String",
+		"placeholders": {
+			"sender": {
+				"type": "String"
+			},
+			"reaction": {
+				"type": "String"
+			}
+		}
+	},
+	"@pinMessage": {},
+	"@confirmEventUnpin": {},
+	"@emojis": {},
+	"@placeCall": {},
+	"@voiceCall": {},
+	"@unsupportedAndroidVersion": {},
+	"@unsupportedAndroidVersionLong": {},
+	"@videoCallsBetaWarning": {},
+	"@experimentalVideoCalls": {},
+	"@emailOrUsername": {},
+	"@indexedDbErrorTitle": {},
+	"@indexedDbErrorLong": {},
+	"@switchToAccount": {
+		"type": "number",
+		"placeholders": {
+			"number": {
+				"type": "String"
+			}
+		}
+	},
+	"@nextAccount": {},
+	"@previousAccount": {},
+	"@addWidget": {},
+	"@widgetVideo": {},
+	"@widgetEtherpad": {},
+	"@widgetJitsi": {},
+	"@widgetCustom": {},
+	"@widgetName": {},
+	"@widgetUrlError": {},
+	"@widgetNameError": {},
+	"@errorAddingWidget": {},
+	"@youRejectedTheInvitation": {},
+	"@youJoinedTheChat": {},
+	"@youAcceptedTheInvitation": {},
+	"@youBannedUser": {
+		"placeholders": {
+			"user": {
+				"type": "String"
+			}
+		}
+	},
+	"@youHaveWithdrawnTheInvitationFor": {
+		"placeholders": {
+			"user": {
+				"type": "String"
+			}
+		}
+	},
+	"@youInvitedToBy": {
+		"placeholders": {
+			"alias": {
+				"type": "String"
+			}
+		}
+	},
+	"@youInvitedBy": {
+		"placeholders": {
+			"user": {
+				"type": "String"
+			}
+		}
+	},
+	"@invitedBy": {
+		"placeholders": {
+			"user": {
+				"type": "String"
+			}
+		}
+	},
+	"@youInvitedUser": {
+		"placeholders": {
+			"user": {
+				"type": "String"
+			}
+		}
+	},
+	"@youKicked": {
+		"placeholders": {
+			"user": {
+				"type": "String"
+			}
+		}
+	},
+	"@youKickedAndBanned": {
+		"placeholders": {
+			"user": {
+				"type": "String"
+			}
+		}
+	},
+	"@youUnbannedUser": {
+		"placeholders": {
+			"user": {
+				"type": "String"
+			}
+		}
+	},
+	"@hasKnocked": {
+		"placeholders": {
+			"user": {
+				"type": "String"
+			}
+		}
+	},
+	"@usersMustKnock": {},
+	"@noOneCanJoin": {},
+	"@userWouldLikeToChangeTheChat": {
+		"placeholders": {
+			"user": {
+				"type": "String"
+			}
+		}
+	},
+	"@noPublicLinkHasBeenCreatedYet": {},
+	"@knock": {},
+	"@users": {},
+	"@unlockOldMessages": {},
+	"@storeInSecureStorageDescription": {},
+	"@saveKeyManuallyDescription": {},
+	"@storeInAndroidKeystore": {},
+	"@storeInAppleKeyChain": {},
+	"@storeSecurlyOnThisDevice": {},
+	"@countFiles": {
+		"placeholders": {
+			"count": {
+				"type": "int"
+			}
+		}
+	},
+	"@user": {},
+	"@custom": {},
+	"@foregroundServiceRunning": {},
+	"@screenSharingTitle": {},
+	"@screenSharingDetail": {
+		"placeholders": {
+			"name": {
+				"type": "String"
+			}
+		}
+	},
+	"@callingPermissions": {},
+	"@callingAccount": {},
+	"@callingAccountDetails": {},
+	"@appearOnTop": {},
+	"@appearOnTopDetails": {},
+	"@otherCallingPermissions": {},
+	"@whyIsThisMessageEncrypted": {},
+	"@noKeyForThisMessage": {},
+	"@newGroup": {},
+	"@newSpace": {},
+	"@enterSpace": {},
+	"@enterRoom": {},
+	"@allSpaces": {},
+	"@numChats": {
+		"type": "number",
+		"placeholders": {
+			"number": {
+				"type": "String"
+			}
+		}
+	},
+	"@hideUnimportantStateEvents": {},
+	"@hidePresences": {},
+	"@doNotShowAgain": {},
+	"@wasDirectChatDisplayName": {
+		"type": "String",
+		"placeholders": {
+			"oldDisplayName": {
+				"type": "String"
+			}
+		}
+	},
+	"@newSpaceDescription": {},
+	"@encryptThisChat": {},
+	"@disableEncryptionWarning": {},
+	"@sorryThatsNotPossible": {},
+	"@deviceKeys": {},
+	"@reopenChat": {},
+	"@noBackupWarning": {},
+	"@noOtherDevicesFound": {},
+	"@fileIsTooBigForServer": {
+		"type": "String",
+		"placeholders": {
+			"max": {
+				"type": "String"
+			}
+		}
+	},
+	"@fileHasBeenSavedAt": {
+		"type": "String",
+		"placeholders": {
+			"path": {
+				"type": "String"
+			}
+		}
+	},
+	"@jumpToLastReadMessage": {},
+	"@newMessages": {},
+	"@jump": {},
+	"@openLinkInBrowser": {},
+	"@reportErrorDescription": {},
+	"@report": {},
+	"@signInWithPassword": {},
+	"@pleaseTryAgainLaterOrChooseDifferentServer": {},
+	"@signInWith": {
+		"type": "String",
+		"placeholders": {
+			"provider": {
+				"type": "String"
+			}
+		}
+	},
+	"@profileNotFound": {},
+	"@setTheme": {},
+	"@setColorTheme": {},
+	"@invite": {},
+	"@inviteGroupChat": {},
+	"@invitePrivateChat": {},
+	"@invalidInput": {},
+	"@wrongPinEntered": {
+		"type": "String",
+		"placeholders": {
+			"seconds": {
+				"type": "int"
+			}
+		}
+	},
+	"@pleaseEnterANumber": {},
+	"@archiveRoomDescription": {},
+	"@roomUpgradeDescription": {},
+	"@removeDevicesDescription": {},
+	"@removeTag": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@banUserDescription": {},
+	"@unbanUserDescription": {},
+	"@doYouWantToKick": {
+		"type": "String",
+		"placeholders": {
+			"user": {
+				"type": "String"
+			}
+		}
+	},
+	"@doYouWantToBan": {
+		"type": "String",
+		"placeholders": {
+			"user": {
+				"type": "String"
+			}
+		}
+	},
+	"@kickUserDescription": {},
+	"@makeAdminDescription": {},
+	"@pushNotificationsNotAvailable": {},
+	"@learnMore": {},
+	"@yourGlobalUserIdIs": {},
+	"@noUsersFoundWithQuery": {
+		"type": "String",
+		"placeholders": {
+			"query": {
+				"type": "String"
+			}
+		}
+	},
+	"@knocking": {},
+	"@chatCanBeDiscoveredViaSearchOnServer": {
+		"type": "String",
+		"placeholders": {
+			"server": {
+				"type": "String"
+			}
+		}
+	},
+	"@searchChatsRooms": {},
+	"@nothingFound": {},
+	"@groupName": {},
+	"@createGroupAndInviteUsers": {},
+	"@groupCanBeFoundViaSearch": {},
+	"@wrongRecoveryKey": {},
+	"@startConversation": {},
+	"@commandHint_sendraw": {},
+	"@databaseMigrationTitle": {},
+	"@databaseMigrationBody": {},
+	"@leaveEmptyToClearStatus": {},
+	"@select": {},
+	"@searchForUsers": {},
+	"@pleaseEnterYourCurrentPassword": {},
+	"@newPassword": {},
+	"@pleaseChooseAStrongPassword": {},
+	"@passwordsDoNotMatch": {},
+	"@passwordIsWrong": {},
+	"@publicLink": {},
+	"@publicChatAddresses": {},
+	"@createNewAddress": {},
+	"@joinSpace": {},
+	"@publicSpaces": {},
+	"@addChatOrSubSpace": {},
+	"@subspace": {},
+	"@decline": {},
+	"@thisDevice": {},
+	"@initAppError": {},
+	"@userRole": {},
+	"@minimumPowerLevel": {
+		"type": "String",
+		"placeholders": {
+			"level": {
+				"type": "String"
+			}
+		}
+	},
+	"@searchIn": {
+		"type": "String",
+		"placeholders": {
+			"chat": {
+				"type": "String"
+			}
+		}
+	},
+	"@searchMore": {},
+	"@gallery": {},
+	"@files": {},
+	"@databaseBuildErrorBody": {
+		"type": "String",
+		"placeholders": {
+			"url": {
+				"type": "String"
+			},
+			"error": {
+				"type": "String"
+			}
+		}
+	},
+	"@sessionLostBody": {
+		"type": "String",
+		"placeholders": {
+			"url": {
+				"type": "String"
+			},
+			"error": {
+				"type": "String"
+			}
+		}
+	},
+	"@restoreSessionBody": {
+		"type": "String",
+		"placeholders": {
+			"url": {
+				"type": "String"
+			},
+			"error": {
+				"type": "String"
+			}
+		}
+	},
+	"@forwardMessageTo": {
+		"type": "String",
+		"placeholders": {
+			"roomName": {
+				"type": "String"
+			}
+		}
+	},
+	"@sendReadReceipts": {},
+	"@sendTypingNotificationsDescription": {},
+	"@sendReadReceiptsDescription": {},
+	"@formattedMessages": {},
+	"@formattedMessagesDescription": {},
+	"@verifyOtherUser": {},
+	"@verifyOtherUserDescription": {},
+	"@verifyOtherDevice": {},
+	"@verifyOtherDeviceDescription": {},
+	"@acceptedKeyVerification": {
+		"type": "String",
+		"placeholders": {
+			"sender": {
+				"type": "String"
+			}
+		}
+	},
+	"@canceledKeyVerification": {
+		"type": "String",
+		"placeholders": {
+			"sender": {
+				"type": "String"
+			}
+		}
+	},
+	"@completedKeyVerification": {
+		"type": "String",
+		"placeholders": {
+			"sender": {
+				"type": "String"
+			}
+		}
+	},
+	"@isReadyForKeyVerification": {
+		"type": "String",
+		"placeholders": {
+			"sender": {
+				"type": "String"
+			}
+		}
+	},
+	"@requestedKeyVerification": {
+		"type": "String",
+		"placeholders": {
+			"sender": {
+				"type": "String"
+			}
+		}
+	},
+	"@startedKeyVerification": {
+		"type": "String",
+		"placeholders": {
+			"sender": {
+				"type": "String"
+			}
+		}
+	},
+	"@transparent": {},
+	"@incomingMessages": {},
+	"@stickers": {},
+	"@discover": {},
+	"@commandHint_ignore": {},
+	"@commandHint_unignore": {},
+	"@unreadChatsInApp": {
+		"type": "String",
+		"placeholders": {
+			"appname": {
+				"type": "String"
+			},
+			"unread": {
+				"type": "String"
+			}
+		}
+	},
+	"@noDatabaseEncryption": {},
+	"@thereAreCountUsersBlocked": {
+		"type": "String",
+		"count": {}
+	},
+	"@restricted": {},
+	"@spaceMemberOf": {
+		"type": "String",
+		"placeholders": {
+			"spaces": {
+				"type": "String"
+			}
+		}
+	},
+	"@spaceMemberOfCanKnock": {
+		"type": "String",
+		"placeholders": {
+			"spaces": {
+				"type": "String"
+			}
+		}
+	},
+	"@knockRestricted": {},
+	"@goToSpace": {
+		"type": "String",
+		"space": {}
+	},
+	"@userLevel": {
+		"type": "String",
+		"placeholders": {
+			"level": {
+				"type": "int"
+			}
+		}
+	},
+	"@moderatorLevel": {
+		"type": "String",
+		"placeholders": {
+			"level": {
+				"type": "int"
+			}
+		}
+	},
+	"@adminLevel": {
+		"type": "String",
+		"placeholders": {
+			"level": {
+				"type": "int"
+			}
+		}
+	},
+	"@updateInstalled": {
+		"type": "String",
+		"placeholders": {
+			"version": {
+				"type": "String"
+			}
+		}
+	},
+	"@sendingAttachmentCountOfCount": {
+		"type": "integer",
+		"placeholders": {
+			"index": {
+				"type": "int"
+			},
+			"length": {
+				"type": "int"
+			}
+		}
+	},
+	"@serverLimitReached": {
+		"type": "integer",
+		"placeholders": {
+			"seconds": {
+				"type": "int"
+			}
+		}
+	},
+	"@addTag": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@appWantsToUseForLogin": {
+		"type": "String",
+		"placeholders": {
+			"server": {
+				"type": "String"
+			}
+		}
+	},
+	"@unknownPushRule": {
+		"type": "String",
+		"placeholders": {
+			"rule": {
+				"type": "String"
+			}
+		}
+	},
+	"@tagName": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@heldTheCall": {
+		"type": "String",
+		"placeholders": {
+			"user": {
+				"type": "String"
+			}
+		}
+	},
+	"@nViews": {
+		"type": "text",
+		"placeholders": {
+			"count": {
+				"type": "int",
+				"example": "1"
+			}
+		}
+	},
+	"@nEdits": {
+		"type": "text",
+		"placeholders": {
+			"count": {
+				"type": "int",
+				"example": "1"
+			}
+		}
+	},
+	"@ongoingCall": {},
+	"@ongoingCallDetail": {
+		"placeholders": {
+			"name": {
+				"type": "String"
+			}
+		}
+	},
+	"@updateAvailable": {
+		"placeholders": {
+			"version": {
+				"type": "String"
+			}
+		}
+	},
+	"@updateReleasesBehind": {
+		"placeholders": {
+			"count": {
+				"type": "int",
+				"example": "1"
+			}
+		}
+	},
+	"@listeningTo": {
+		"placeholders": {
+			"mediaPlayer": {
+				"type": "String"
+			}
+		}
+	},
+	"@richPresenceElapsed": {
+		"placeholders": {
+			"duration": {
+				"type": "String"
+			}
+		}
+	},
+	"@richPresenceRemaining": {
+		"placeholders": {
+			"duration": {
+				"type": "String"
+			}
+		}
+	},
+	"@richPresenceOpenIdWarning": {},
+	"@editedAt": {
+		"type": "text",
+		"placeholders": {
+			"when": {
+				"type": "String"
+			}
+		}
+	},
+	"@selectPushDistributor": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@joinRoomByLinkConfirmation": {
+		"type": "String",
+		"placeholders": {
+			"room": {
+				"type": "String"
+			}
+		}
+	},
+	"@totalVotes": {
+		"type": "String",
+		"placeholders": {
+			"count": {
+				"type": "int",
+				"example": "1"
+			}
+		}
+	},
+	"@voteCount": {
+		"placeholders": {
+			"count": {
+				"type": "int",
+				"example": "1"
+			}
+		}
+	},
+	"@peopleOnline": {
+		"placeholders": {
+			"count": {
+				"type": "int",
+				"example": "1"
+			}
+		}
+	},
+	"@peopleUnavailable": {
+		"placeholders": {
+			"count": {
+				"type": "int",
+				"example": "1"
+			}
+		}
+	},
+	"@loadImage": {
+		"placeholders": {
+			"size": {
+				"type": "String"
+			}
+		}
+	},
+	"@downloadVideo": {
+		"placeholders": {
+			"size": {
+				"type": "String"
+			}
+		}
+	},
+	"@playVideo": {
+		"placeholders": {
+			"size": {
+				"type": "String"
+			}
+		}
+	},
+	"@registrationFailed": {
+		"placeholders": {
+			"message": {
+				"type": "String"
+			}
+		}
+	},
+	"@registerOn": {
+		"placeholders": {
+			"homeserver": {
+				"type": "String"
+			}
+		}
+	},
+	"@additionalVerificationText": {
+		"placeholders": {
+			"stageType": {
+				"type": "String"
+			}
+		}
+	},
+	"@captchaLoadFailed": {
+		"placeholders": {
+			"message": {
+				"type": "String"
+			}
+		}
+	},
+	"@translatedWith": {
+		"placeholder": {
+			"engine": {
+				"type": "String"
+			}
+		}
+	},
+	"@cannotExceedPowerLevel": {
+		"placeholders": {
+			"powerLevel": {
+				"type": "int",
+				"example": "100"
+			}
+		}
+	},
+	"@maxPowerLevel": {
+		"placeholders": {
+			"powerLevel": {
+				"type": "int",
+				"example": "100"
+			}
+		}
+	},
+	"@restoreBootstrapEmptyDevicesDescription": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@restoreBootstrapDevicesDescription": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@resetAccount": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@restoreCryptoIdentity": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@resetCryptoIdentity": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@setUpCryptoIdentity": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@waitingForKeys": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@noKeysTransmitted": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@unlock": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@openFile": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@resetAccountWarning": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@newPassphraseDescription": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@newPassphrase": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@repeatPassphrase": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@passphrasesMatch": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@passphraseLengthRequirement": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@passphraseUpperAndLowerCaseRequirement": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@passphraseSpecialCharactersRequirement": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@passphraseNumberRequirement": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@storeRecoveryKeyDescription": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@saveAsFile": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@noUserKeyFound": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@knownSince": {
+		"type": "String",
+		"placeholders": {
+			"date": {
+				"type": "String"
+			}
+		}
+	},
+	"@unsignedDevice": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@signedDevice": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@noCurve25519KeyFound": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@nDevices": {
+		"type": "String",
+		"placeholders": {
+			"count": {
+				"type": "int",
+				"example": "1"
+			}
+		}
+	},
+	"@publicKey": {
+		"type": "String",
+		"placeholders": {
+			"key": {
+				"type": "String"
+			}
+		}
+	},
+	"@elementCallDescription": {},
+	"@ongoingElementCall": {},
+	"@ongoingElementCallDetail": {
+		"placeholders": {
+			"name": {
+				"type": "String"
+			}
+		}
+	},
+	"@elementCallLiveKit": {},
+	"@camera": {},
+	"@connectingToCall": {},
+	"@waitingForParticipants": {},
+	"@callSettings": {},
+	"@microphone": {},
+	"@speaker": {},
+	"@audioProcessing": {},
+	"@echoCancellation": {},
+	"@noiseSuppression": {},
+	"@autoGainControl": {},
+	"@noScreensAvailable": {},
+	"@allLiveKitUnavailable": {},
+	"@shareCallLink": {},
+	"@couldNotFindCallServer": {},
+	"@errorWithMessage": {
+		"placeholders": {
+			"error": {
+				"type": "String"
+			}
+		}
+	},
+	"@screenShareErrorWithMessage": {
+		"placeholders": {
+			"error": {
+				"type": "String"
+			}
+		}
+	},
+	"@isScreenSharing": {
+		"placeholders": {
+			"name": {
+				"type": "String"
+			}
+		}
+	},
+	"@microphoneN": {
+		"placeholders": {
+			"n": {
+				"type": "int"
+			}
+		}
+	},
+	"@speakerN": {
+		"placeholders": {
+			"n": {
+				"type": "int"
+			}
+		}
+	},
+	"@cameraN": {
+		"placeholders": {
+			"n": {
+				"type": "int"
+			}
+		}
+	},
+	"@screenShare": {},
+	"@publishTimezoneConfirmation": {
+		"placeholders": {
+			"timezone": {
+				"type": "String"
+			}
+		}
+	},
+	"@navigationAndLayout": {},
+	"@contentWarningReason": {
+		"placeholders": {
+			"reason": {
+				"type": "String"
+			}
+		}
+	},
+	"@incomingCallFromRoom": {
+		"placeholders": {
+			"room": {
+				"type": "String"
+			}
+		}
+	},
+	"@repliesInThread": {
+		"type": "String",
+		"placeholders": {
+			"replyCount": {
+				"type": "int"
+			}
+		}
+	},
+	"@today": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@yesterday": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@incomingCallFrom": {
+		"placeholders": {
+			"sender": {
+				"type": "String"
+			}
+		}
+	},
+	"@thisChatWillBeCreatedIn": {
+		"placeholders": {
+			"parentSpace": {
+				"type": "String"
+			}
+		}
+	},
+	"@thisSpaceWillBeCreatedIn": {
+		"placeholders": {
+			"parentSpace": {
+				"type": "String"
+			}
+		}
+	}
 }

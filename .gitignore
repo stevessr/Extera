@@ -89,3 +89,5 @@ untranslated.json
 /web/native_executor.js.map
 
 /untranslated_messages.txt
+
+/scripts/translator_config.json

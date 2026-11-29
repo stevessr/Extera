@@ -14,6 +14,65 @@ import 'package:extera_next/widgets/avatar.dart';
 import 'package:extera_next/widgets/overflow_marquee.dart';
 import 'package:extera_next/widgets/presence_builder.dart';
 
+const _maxTopicPreviewCharacters = 65;
+
+Widget _subtitleMarquee(String text, TextStyle style) => OverflowMarquee(
+  text: text,
+  style: style,
+  velocity: 20.0,
+  height: (style.fontSize ?? 12) + 2,
+);
+
+String _roomTopicPreview(String topic) {
+  final firstLine = topic.split('\n').first.trim();
+  final characters = firstLine.characters;
+  if (characters.length <= _maxTopicPreviewCharacters) return firstLine;
+  return '${characters.take(_maxTopicPreviewCharacters)}…';
+}
+
+String _roomSubtitle(BuildContext context, Room room) {
+  final participantCount = room.summary.mJoinedMemberCount;
+  final topic = _roomTopicPreview(room.topic);
+  return [
+    if (participantCount != null)
+      L10n.of(context).countParticipants(participantCount),
+    if (topic.isNotEmpty) topic,
+  ].join(' | ');
+}
+
+Widget _presenceSubtitle(
+  BuildContext context,
+  CachedPresence? presence,
+  TextStyle style,
+) {
+  final statusMessage = presence?.statusMsg;
+  final statusSuffix = statusMessage != null ? " | $statusMessage" : "";
+  if (presence?.currentlyActive == true) {
+    return _subtitleMarquee(
+      "${L10n.of(context).currentlyActive}$statusSuffix",
+      style,
+    );
+  }
+  final lastActiveTimestamp = presence?.lastActiveTimestamp;
+  if (lastActiveTimestamp != null) {
+    final lastActive = L10n.of(
+      context,
+    ).lastActiveAgo(lastActiveTimestamp.localizedTimeShort(context));
+    return _subtitleMarquee("$lastActive$statusSuffix", style);
+  }
+  return const SizedBox.shrink();
+}
+
+Widget _roomSubtitleWidget(BuildContext context, Room room, TextStyle style) {
+  if (room.directChatMatrixID == null) {
+    return _subtitleMarquee(_roomSubtitle(context, room), style);
+  }
+  return PresenceBuilder(
+    userId: room.directChatMatrixID,
+    builder: (context, presence) => _presenceSubtitle(context, presence, style),
+  );
+}
+
 class ChatAppBarTitle extends StatelessWidget {
   final ChatController controller;
   const ChatAppBarTitle(this.controller, {super.key});
@@ -113,40 +172,12 @@ class ChatAppBarTitle extends StatelessWidget {
                     return AnimatedSize(
                       duration: FluffyThemes.effectiveAnimationDuration,
                       child: hide
-                          ? PresenceBuilder(
-                              userId: room.directChatMatrixID,
-                              builder: (context, presence) {
-                                final lastActiveTimestamp =
-                                    presence?.lastActiveTimestamp;
-                                final style = Theme.of(
-                                  context,
-                                ).textTheme.bodySmall?.copyWith(fontSize: 11);
-                                if (presence?.currentlyActive == true) {
-                                  return OverflowMarquee(
-                                    text:
-                                        "${L10n.of(context).currentlyActive}${presence?.statusMsg != null ? " | ${presence?.statusMsg}" : ""}",
-                                    style: style!,
-                                    velocity: 20.0,
-                                    height: (style.fontSize ?? 11) + 2,
-                                  );
-                                }
-                                if (lastActiveTimestamp != null) {
-                                  return OverflowMarquee(
-                                    text:
-                                        L10n.of(context).lastActiveAgo(
-                                          lastActiveTimestamp
-                                              .localizedTimeShort(context),
-                                        ) +
-                                        (presence?.statusMsg != null
-                                            ? " | ${presence?.statusMsg}"
-                                            : ""),
-                                    style: style!,
-                                    velocity: 20.0,
-                                    height: (style.fontSize ?? 11) + 2,
-                                  );
-                                }
-                                return const SizedBox.shrink();
-                              },
+                          ? _roomSubtitleWidget(
+                              context,
+                              room,
+                              Theme.of(
+                                context,
+                              ).textTheme.bodySmall!.copyWith(fontSize: 11),
                             )
                           : Row(
                               mainAxisSize: MainAxisSize.min,
@@ -238,46 +269,11 @@ class ChatAppBarTitle extends StatelessWidget {
                               (room.client.onSync.value != null &&
                                   status.status != SyncStatus.error &&
                                   room.client.prevBatch != null);
+                          final style = Theme.of(context).textTheme.bodySmall!;
                           return AnimatedSize(
                             duration: FluffyThemes.effectiveAnimationDuration,
                             child: hide
-                                ? PresenceBuilder(
-                                    userId: room.directChatMatrixID,
-                                    builder: (context, presence) {
-                                      final lastActiveTimestamp =
-                                          presence?.lastActiveTimestamp;
-                                      final style = Theme.of(
-                                        context,
-                                      ).textTheme.bodySmall;
-                                      if (presence?.currentlyActive == true) {
-                                        return OverflowMarquee(
-                                          text:
-                                              "${L10n.of(context).currentlyActive}${presence?.statusMsg != null ? " | ${presence?.statusMsg}" : ""}",
-                                          style: style!,
-                                          velocity: 20.0,
-                                          height: (style.fontSize ?? 12) + 2,
-                                        );
-                                      }
-                                      if (lastActiveTimestamp != null) {
-                                        return OverflowMarquee(
-                                          text:
-                                              L10n.of(context).lastActiveAgo(
-                                                lastActiveTimestamp
-                                                    .localizedTimeShort(
-                                                      context,
-                                                    ),
-                                              ) +
-                                              (presence?.statusMsg != null
-                                                  ? " | ${presence?.statusMsg}"
-                                                  : ""),
-                                          style: style!,
-                                          velocity: 20.0,
-                                          height: (style.fontSize ?? 12) + 2,
-                                        );
-                                      }
-                                      return const SizedBox.shrink();
-                                    },
-                                  )
+                                ? _roomSubtitleWidget(context, room, style)
                                 : Row(
                                     children: [
                                       SizedBox.square(

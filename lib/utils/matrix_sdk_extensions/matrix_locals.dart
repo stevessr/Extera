@@ -32,11 +32,6 @@ class MatrixLocals extends MatrixLocalizations {
   }
 
   @override
-  String incomingCallFrom(String senderName) {
-    return '${l10n.incomingCall}: $senderName';
-  }
-
-  @override
   String get anyoneCanJoin => l10n.anyoneCanJoin;
 
   @override
@@ -192,6 +187,7 @@ class MatrixLocals extends MatrixLocalizations {
     return l10n.kickedAndBanned(senderName, targetName);
   }
 
+  // Still abstract in the pinned matrix SDK; drop once the SDK moves past it.
   @override
   String get needPantalaimonWarning => l10n.oopsSomethingWentWrong;
 
@@ -374,6 +370,10 @@ class MatrixLocals extends MatrixLocalizations {
 
   @override
   String startedAPoll(String senderName) => l10n.startedAPoll(senderName);
+
+  @override
+  String incomingCallFrom(String senderName) =>
+      l10n.incomingCallFrom(senderName);
 
   // This is currently not used, just to keep up with matrix-dart-sdk upstream.
   // I will reimplement polls to match fluffychat's, I don't know when...

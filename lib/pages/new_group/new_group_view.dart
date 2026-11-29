@@ -7,6 +7,7 @@ import 'package:extera_next/pages/new_group/new_group.dart';
 import 'package:extera_next/utils/localized_exception_extension.dart';
 import 'package:extera_next/widgets/avatar.dart';
 import 'package:extera_next/widgets/layouts/max_width_body.dart';
+import 'package:extera_next/widgets/segmented_button/segmented_button.dart';
 
 class NewGroupView extends StatelessWidget {
   final NewGroupController controller;
@@ -41,15 +42,15 @@ class NewGroupView extends StatelessWidget {
             children: <Widget>[
               Padding(
                 padding: const EdgeInsets.all(16.0),
-                child: SegmentedButton<CreateGroupType>(
-                  selected: {controller.createGroupType},
+                child: ExpressiveSegmentedButton<CreateGroupType>(
+                  selected: controller.createGroupType,
                   onSelectionChanged: controller.setCreateGroupType,
                   segments: [
-                    ButtonSegment(
+                    ExpressiveButtonSegment(
                       value: CreateGroupType.group,
                       label: Text(L10n.of(context).group),
                     ),
-                    ButtonSegment(
+                    ExpressiveButtonSegment(
                       value: CreateGroupType.space,
                       label: Text(L10n.of(context).space),
                     ),
@@ -82,7 +83,24 @@ class NewGroupView extends StatelessWidget {
                 borderRadius: borderRadius,
                 child: Column(
                   children: [
-                    const SizedBox(height: 32),
+                    const SizedBox(height: 24),
+                    if (controller.parentSpace != null)
+                      Padding(
+                        padding: const .only(bottom: 12, left: 24, right: 24),
+                        child: Align(
+                          // TODO: account for RTL locales
+                          alignment: .centerLeft,
+                          child: Text(
+                            controller.createGroupType == .group
+                                ? L10n.of(context).thisChatWillBeCreatedIn(
+                                    controller.parentSpace!.name,
+                                  )
+                                : L10n.of(context).thisSpaceWillBeCreatedIn(
+                                    controller.parentSpace!.name,
+                                  ),
+                          ),
+                        ),
+                      ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 24.0),
                       child: TextField(

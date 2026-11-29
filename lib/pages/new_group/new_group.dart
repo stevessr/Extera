@@ -15,7 +15,12 @@ import 'package:extera_next/widgets/matrix.dart';
 
 class NewGroup extends StatefulWidget {
   final CreateGroupType createGroupType;
-  const NewGroup({this.createGroupType = CreateGroupType.group, super.key});
+  final String? parentSpaceId;
+  const NewGroup({
+    this.createGroupType = CreateGroupType.group,
+    this.parentSpaceId,
+    super.key,
+  });
 
   @override
   NewGroupController createState() => NewGroupController();
@@ -27,6 +32,14 @@ class NewGroupController extends State<NewGroup> {
   bool publicGroup = false;
   bool groupCanBeFound = false;
   bool enableEncryption = false;
+
+  Room? get parentSpace {
+    final client = Matrix.of(context).client;
+    if (widget.parentSpaceId == null) {
+      return null;
+    }
+    return client.getRoomById(widget.parentSpaceId!);
+  }
 
   Uint8List? avatar;
 
@@ -41,8 +54,8 @@ class NewGroupController extends State<NewGroup> {
 
   CreateGroupType? _createGroupType;
 
-  void setCreateGroupType(Set<CreateGroupType> b) =>
-      setState(() => _createGroupType = b.single);
+  void setCreateGroupType(CreateGroupType b) =>
+      setState(() => _createGroupType = b);
 
   void setPublicGroup(bool b) =>
       setState(() => publicGroup = groupCanBeFound = b);
@@ -86,6 +99,7 @@ class NewGroupController extends State<NewGroup> {
       ],
     );
     Matrix.of(context).client.getRoomById(roomId);
+    await parentSpace?.setSpaceChild(roomId);
     if (!mounted) return;
     context.go('/rooms/$roomId/invite');
   }
@@ -111,6 +125,7 @@ class NewGroupController extends State<NewGroup> {
           ),
       ],
     );
+    await parentSpace?.setSpaceChild(spaceId);
     if (!mounted) return;
     context.pop<String>(spaceId);
   }

@@ -39,7 +39,7 @@ A FluffyChat fork on steroids, aimed at adding more features.
 
 - Built-in message translation (toggleable)
 - Built-in image editor
-- More expressive profiles: "About", banner, Rich Presence (MSC4320)
+- More expressive profiles: "About", banner, Rich Presence (MSC4544)
 
 ## Supported languages
 
@@ -53,6 +53,10 @@ A FluffyChat fork on steroids, aimed at adding more features.
 - Spanish
 - Korean
 - Dutch
+- Ukrainian
+- Finnish
+- Polish
+- Turkish
 
 Other locales are not updated.
 
@@ -84,7 +88,7 @@ Make sure that `pubspec.yaml` has a Git reference like this:
 matrix:
   git:
     url: https://source.extera.xyz/Extera/matrix-dart-sdk.git
-    ref: main
+    ref: dev
 ```
 
 ### Build Commands
