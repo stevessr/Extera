@@ -39,8 +39,8 @@ String _flagKey(
     '$plaintextBody$removeMarkdown';
 
 extension CachedLocalizedBody on Event {
-  /// [calcLocalizedBodyFallback] memoized per event instance, locale and
-  /// flag combination.
+  /// Plain localized body memoized per event instance, locale and flag
+  /// combination.
   String calcLocalizedBodyFallbackCached(
     MatrixLocalizations i18n, {
     bool withSenderNamePrefix = false,

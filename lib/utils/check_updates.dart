@@ -169,6 +169,7 @@ void checkForUpdates(BuildContext context) async {
                 child: SingleChildScrollView(
                   padding: const .symmetric(horizontal: 8),
                   // WORKAROUND --- https://github.com/foresightmobile/flutter_markdown_plus/issues/144
+                  // ignore: deprecated_member_use
                   child: MaterialUiCompatibilityBridge(
                     child: MarkdownBody(
                       data: latest.body,
