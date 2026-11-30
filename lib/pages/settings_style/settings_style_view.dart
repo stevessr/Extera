@@ -595,7 +595,9 @@ class SettingsStyleView extends StatelessWidget {
                               ),
                               ExpressiveButtonSegment(
                                 value: MessageLayout.bubblesLegacy,
-                                label: Text(L10n.of(context).legacyBubblesLayout),
+                                label: Text(
+                                  L10n.of(context).legacyBubblesLayout,
+                                ),
                               ),
                               ExpressiveButtonSegment(
                                 value: MessageLayout.modern,

@@ -91,9 +91,7 @@ class MessageContent extends StatelessWidget {
     final l10n = L10n.of(context);
     if (event.content['can_request_session'] != true) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(event.calcLocalizedBody(MatrixLocals(l10n))),
-        ),
+        SnackBar(content: Text(event.calcLocalizedBody(MatrixLocals(l10n)))),
       );
       return;
     }
