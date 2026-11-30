@@ -35,11 +35,13 @@ Room _room(Client client) {
       'm.joined_member_count': 2,
     });
   // Named room so the hero-user FutureBuilder path stays dormant.
-  (room.states[EventTypes.RoomName] ??= {})[''] = StrippedStateEvent(
-    type: EventTypes.RoomName,
-    stateKey: '',
-    senderId: '@alice:example.invalid',
-    content: {'name': 'Test Room'},
+  room.setState(
+    StrippedStateEvent(
+      type: EventTypes.RoomName,
+      stateKey: '',
+      senderId: '@alice:example.invalid',
+      content: {'name': 'Test Room'},
+    ),
   );
   return room;
 }
@@ -105,11 +107,13 @@ void main() {
     expect(find.text('Test Room'), findsOneWidget);
     final tileBefore = tester.widget<ListTile>(find.byType(ListTile));
 
-    (room.states[EventTypes.RoomName] ??= {})[''] = StrippedStateEvent(
-      type: EventTypes.RoomName,
-      stateKey: '',
-      senderId: '@alice:example.invalid',
-      content: {'name': 'Renamed Room'},
+    room.setState(
+      StrippedStateEvent(
+        type: EventTypes.RoomName,
+        stateKey: '',
+        senderId: '@alice:example.invalid',
+        content: {'name': 'Renamed Room'},
+      ),
     );
     await _pumpItem(tester, client, room);
     final tileAfter = tester.widget<ListTile>(find.byType(ListTile));

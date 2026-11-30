@@ -58,7 +58,7 @@ extension CachedLocalizedBody on Event {
       removeMarkdown: removeMarkdown,
     );
     final cache = _fallbackBodyCache[this] ??= {};
-    return cache[key] ??= calcLocalizedBodyFallback(
+    return cache[key] ??= calcLocalizedBody(
       i18n,
       withSenderNamePrefix: withSenderNamePrefix,
       hideReply: hideReply,
@@ -92,7 +92,7 @@ extension CachedLocalizedBody on Event {
       _asyncBodyCache,
       this,
       key,
-      () => calcLocalizedBody(
+      () async => calcLocalizedBody(
         i18n,
         withSenderNamePrefix: withSenderNamePrefix,
         hideReply: hideReply,

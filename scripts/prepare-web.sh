@@ -14,9 +14,17 @@ if [ -z "$frb_codegen_version" ] || [ "$frb_codegen_version" = "null" ]; then
   exit 1
 fi
 
+# Famedly renamed the release tags from 0.x.y to v0.x.y with 0.9.0, so accept
+# both spellings and fall back to the bare version if the lookup fails offline.
+vodozemac_tag=$(git ls-remote --tags --refs \
+  https://github.com/famedly/dart-vodozemac.git \
+  "refs/tags/$vodozemac_version" "refs/tags/v$vodozemac_version" 2>/dev/null |
+  sed -n 's#.*refs/tags/##p' | head -n 1) || true
+[ -n "$vodozemac_tag" ] || vodozemac_tag="$vodozemac_version"
+
 rm -rf .vodozemac
 git clone --depth 1 https://github.com/famedly/dart-vodozemac.git \
-  --branch "$vodozemac_version" .vodozemac
+  --branch "$vodozemac_tag" .vodozemac
 cd .vodozemac
 
 # Cached in CI via ~/.cargo/bin. Reinstall only when the cached binary does

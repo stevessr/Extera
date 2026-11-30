@@ -1630,13 +1630,13 @@ class ChatController extends State<ChatPageWithRoom>
     if (selectedEvents.length == 1) {
       return selectedEvents.first
           .getDisplayEvent(timeline!)
-          .calcLocalizedBodyFallback(MatrixLocals(L10n.of(context)));
+          .calcLocalizedBody(MatrixLocals(L10n.of(context)));
     }
     for (final event in selectedEvents) {
       if (copyString.isNotEmpty) copyString += '\n\n';
       copyString += event
           .getDisplayEvent(timeline!)
-          .calcLocalizedBodyFallback(
+          .calcLocalizedBody(
             MatrixLocals(L10n.of(context)),
             withSenderNamePrefix: true,
           );
@@ -2456,7 +2456,7 @@ class ChatController extends State<ChatPageWithRoom>
   Future<void> cancelEditWithConfirmation() async {
     final originalText = editEvent!
         .getDisplayEvent(timeline!)
-        .calcLocalizedBodyFallback(
+        .calcLocalizedBody(
           MatrixLocals(L10n.of(context)),
           withSenderNamePrefix: false,
           hideReply: true,

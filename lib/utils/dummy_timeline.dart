@@ -70,4 +70,10 @@ class DummyTimeline extends Timeline {
   }) {
     return Stream.empty();
   }
+
+  @override
+  void addAggregatedEvent(Event event) {}
+
+  @override
+  void removeAggregatedEvent(Event event) {}
 }

@@ -636,7 +636,7 @@ class _MessageContextMenuState extends State<MessageContextMenu> {
                                     ClipboardData(
                                       text: event
                                           .getDisplayEvent(timeline!)
-                                          .calcLocalizedBodyFallback(
+                                          .calcLocalizedBody(
                                             MatrixLocals(L10n.of(context)),
                                           ),
                                     ),

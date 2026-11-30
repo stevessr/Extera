@@ -187,10 +187,6 @@ class MatrixLocals extends MatrixLocalizations {
     return l10n.kickedAndBanned(senderName, targetName);
   }
 
-  // Still abstract in the pinned matrix SDK; drop once the SDK moves past it.
-  @override
-  String get needPantalaimonWarning => l10n.oopsSomethingWentWrong;
-
   @override
   String get noPermission => l10n.noKeyForThisMessage;
 

@@ -22,11 +22,13 @@ Client _client() => Client(
 void _addMember(Room room, String mxid, String displayname) {
   // Seed the member into memory so the SDK's unknown-sender background
   // lookup (which would hit the failing fake database) never runs.
-  (room.states[EventTypes.RoomMember] ??= {})[mxid] = StrippedStateEvent(
-    type: EventTypes.RoomMember,
-    stateKey: mxid,
-    senderId: mxid,
-    content: {'membership': Membership.join.name, 'displayname': displayname},
+  room.setState(
+    StrippedStateEvent(
+      type: EventTypes.RoomMember,
+      stateKey: mxid,
+      senderId: mxid,
+      content: {'membership': Membership.join.name, 'displayname': displayname},
+    ),
   );
 }
 
@@ -80,9 +82,9 @@ void main() {
       await expectLater(plain, completion(isA<String>()));
     });
 
-    test('evicts failed sender lookups so they are retried', () async {
-      // Rooms start as partial, so the lookup touches the database which
-      // fails in this harness: a deterministic failed lookup.
+    test('memoizes sender lookups per event instance', () async {
+      // Rooms start as partial, so the lookup hits the fake database, which
+      // fails here; Event.fetchSenderUser ignores that and resolves to null.
       final room = Room(id: '!room:example.invalid', client: _client());
       final event = _event(room);
 
@@ -92,7 +94,7 @@ void main() {
 
       await first.then<void>((_) {}, onError: (Object _) {});
 
-      expect(identical(event.fetchSenderUserCached(), second), isFalse);
+      expect(identical(event.fetchSenderUserCached(), first), isTrue);
     });
   });
 }

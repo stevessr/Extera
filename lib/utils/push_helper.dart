@@ -228,7 +228,7 @@ class PushHelper {
       // Calculate the body
       final body = event.type == EventTypes.Encrypted
           ? l10n!.newMessageInFluffyChat
-          : await event.calcLocalizedBody(
+          : event.calcLocalizedBody(
               matrixLocals,
               plaintextBody: true,
               withSenderNamePrefix: false,
@@ -360,7 +360,7 @@ class PushHelper {
             groupConversation: !event.room.isDirectChat,
             messages: [newMessage],
           ),
-      ticker: event.calcLocalizedBodyFallback(
+      ticker: event.calcLocalizedBody(
         matrixLocals,
         plaintextBody: true,
         withSenderNamePrefix: !event.room.isDirectChat,

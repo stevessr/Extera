@@ -59,7 +59,7 @@ dependencies:
     git:
       url: https://github.com/famedly/flutter_typeahead.git
       ref: main
-  flutter_vodozemac: ^0.8.1
+  flutter_vodozemac: ^0.10.0
   flutter_web_auth_2: ^5.0.1
   flutter_webrtc: ^1.6.2+hotfix.4
   geolocator: ^14.0.2
@@ -87,7 +87,7 @@ dependencies:
     # using an older SDK commit from pubspec.lock.
     git:
       url: https://github.com/stevessr/matrix-dart-sdk.git
-      ref: 1f99d07fd6aa3a388b5b9a48edf5754512a64717
+      ref: cd2a24887001efff64ed12a78aaaae892b81ed22
   mime: ^2.0.0
   native_imaging: ^1.0.0
   open_file: ^4.0.0

@@ -92,7 +92,7 @@ class MessageContent extends StatelessWidget {
     if (event.content['can_request_session'] != true) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(event.calcLocalizedBodyFallback(MatrixLocals(l10n))),
+          content: Text(event.calcLocalizedBody(MatrixLocals(l10n))),
         ),
       );
       return;
@@ -131,7 +131,7 @@ class MessageContent extends StatelessWidget {
                 trailing: const Icon(Icons.lock_outlined),
               ),
               const Divider(),
-              Text(event.calcLocalizedBodyFallback(MatrixLocals(l10n))),
+              Text(event.calcLocalizedBody(MatrixLocals(l10n))),
             ],
           ),
         ),
@@ -422,7 +422,7 @@ class MessageContent extends StatelessWidget {
                 fontSize: fontSize,
               );
             }
-            final messageText = event.calcLocalizedBodyFallback(
+            final messageText = event.calcLocalizedBody(
               MatrixLocals(L10n.of(context)),
               hideReply: true,
             );
