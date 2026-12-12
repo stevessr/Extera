@@ -12,9 +12,9 @@ import 'package:extera_next/utils/platform_infos.dart';
 class SessionBackup {
   final String? olmAccount;
   final String accessToken;
-  final String userId;
+  final UserId userId;
   final String homeserver;
-  final String? deviceId;
+  final DeviceId? deviceId;
   final String? deviceName;
 
   const SessionBackup({

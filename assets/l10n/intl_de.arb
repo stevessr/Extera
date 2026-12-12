@@ -1,6 +1,6 @@
 {
 	"@@locale": "de",
-	"@@last_modified": "2026-11-05T13:20:55.482Z",
+	"@@last_modified": "2026-12-04T14:01:30.170Z",
 	"alwaysUse24HourFormat": "true",
 	"@alwaysUse24HourFormat": {
 		"description": "Set to true to always display time of day in 24 hour format."
@@ -4402,5 +4402,51 @@
 				"type": "String"
 			}
 		}
-	}
+	},
+	"both": "Beide",
+	"continueAs": "Fortfahren als...",
+	"readReceiptsStyle": "Stil der Lesebestätigungen",
+	"readReceiptsCheckmarks": "Häkchen",
+	"readReceiptsAvatars": "Avatare",
+	"packUsage": "Nutzung",
+	"useSoftIgnores": "Soft-Ignorieren verwenden",
+	"useSoftIgnoresDescription": "Verwendet standardmäßig Soft-Ignorieren (MSC4584). Es erfordert keine erneute Synchronisierung, kann aber mit anderen Clients inkompatibel sein.",
+	"softIgnoredUsers": "Soft-ignorierte Benutzer",
+	"softIgnoreListDescription": "Du kannst Benutzer soft-ignorieren, die dich stören. Ihre Nachrichten werden auf diesem Gerät ausgeblendet, ohne sie kontoweit zu blockieren. Andere Clients unterstützen diese Funktion möglicherweise noch nicht.",
+	"softIgnoreUsername": "Benutzernamen soft-ignorieren",
+	"thereAreCountUsersSoftIgnored": "Derzeit gibt es {count} soft-ignorierte Benutzer.",
+	"unignoreUser": "Benutzer nicht mehr ignorieren",
+	"activityPrivacy": "Aktivitätsprivatsphäre",
+	"activityPrivacyDescription": "Lege fest, welche Apps deine aktuelle Aktivität (Spiele, Musik usw.) mit anderen teilen dürfen",
+	"shareActivity": "Aktivität teilen",
+	"shareActivityDescription": "Lokalen Apps (Spielen, Musikplayern) erlauben, deinen öffentlichen Status mit deiner aktuellen Beschäftigung zu aktualisieren",
+	"richPresenceDefaultAllowNew": "Neue Apps standardmäßig zulassen",
+	"richPresenceDefaultAllowDescription": "Wenn deaktiviert, können neu verbundene Apps keine Aktivität teilen, bis du sie zulässt",
+	"richPresenceApps": "Apps mit Zugriff",
+	"richPresenceNoApps": "Noch keine Apps verbunden",
+	"richPresenceServerPort": "Empfange Apps auf Port {port}",
+	"hiddenMessage": "Versteckte Nachricht",
+	"@both": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@useSoftIgnores": {},
+	"@useSoftIgnoresDescription": {},
+	"@softIgnoredUsers": {},
+	"@softIgnoreListDescription": {},
+	"@softIgnoreUsername": {},
+	"@thereAreCountUsersSoftIgnored": {
+		"type": "String",
+		"count": {}
+	},
+	"@unignoreUser": {},
+	"@richPresenceServerPort": {
+		"type": "String",
+		"placeholders": {
+			"port": {
+				"type": "int"
+			}
+		}
+	},
+	"@hiddenMessage": {}
 }

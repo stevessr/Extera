@@ -1,6 +1,6 @@
 {
 	"@@locale": "uk",
-	"@@last_modified": "2026-11-05T13:36:20.477Z",
+	"@@last_modified": "2026-12-04T14:01:47.694Z",
 	"@choicesSelected": {
 		"type": "String",
 		"placeholders": {
@@ -4282,5 +4282,51 @@
 	"incomingCallFrom": "Вхідний дзвінок від {sender}",
 	"theme": "Тема",
 	"thisChatWillBeCreatedIn": "Цей чат буде додано до \"{parentSpace}\".",
-	"thisSpaceWillBeCreatedIn": "Цей простір буде додано до \"{parentSpace}\"."
+	"thisSpaceWillBeCreatedIn": "Цей простір буде додано до \"{parentSpace}\".",
+	"both": "Обидва",
+	"continueAs": "Продовжити як...",
+	"readReceiptsStyle": "Стиль прочитань",
+	"readReceiptsCheckmarks": "Галочки",
+	"readReceiptsAvatars": "Аватари",
+	"packUsage": "Використання",
+	"useSoftIgnores": "Використовувати м'яке ігнорування",
+	"useSoftIgnoresDescription": "Використовує м'яке ігнорування (MSC4584) за замовчуванням. Це не потребує повторної синхронізації, але може бути несумісним з іншими клієнтами.",
+	"softIgnoredUsers": "М'яко ігноровані користувачі",
+	"softIgnoreListDescription": "Ви можете м'яко ігнорувати користувачів, які вам заважають. Їхні повідомлення будуть приховані на цьому пристрої без блокування їхнього облікового запису в усіх клієнтах. Інші клієнти можуть ще не підтримувати цю функцію.",
+	"softIgnoreUsername": "М'яко ігнорувати користувача",
+	"thereAreCountUsersSoftIgnored": "Наразі кількість користувачів, яких м'яко ігнорують: {count}.",
+	"unignoreUser": "Припинити ігнорувати користувача",
+	"activityPrivacy": "Приватність активності",
+	"activityPrivacyDescription": "Керуйте, які застосунки можуть ділитися вашою поточною активністю (ігри, музика тощо) з іншими.",
+	"shareActivity": "Ділитися активністю",
+	"shareActivityDescription": "Дозволити локальним застосункам (іграм, музичним плеєрам) оновлювати ваш публічний статус інформацією про те, чим ви зараз займаєтеся.",
+	"richPresenceDefaultAllowNew": "Дозволяти нові застосунки за замовчуванням",
+	"richPresenceDefaultAllowDescription": "Якщо вимкнено, нові підключені застосунки не зможуть ділитися активністю, доки ви їх не дозволите.",
+	"richPresenceApps": "Застосунки з доступом",
+	"richPresenceNoApps": "Застосунки ще не підключалися",
+	"richPresenceServerPort": "Очікування застосунків на порту {port}",
+	"hiddenMessage": "Приховане повідомлення",
+	"@both": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@useSoftIgnores": {},
+	"@useSoftIgnoresDescription": {},
+	"@softIgnoredUsers": {},
+	"@softIgnoreListDescription": {},
+	"@softIgnoreUsername": {},
+	"@thereAreCountUsersSoftIgnored": {
+		"type": "String",
+		"count": {}
+	},
+	"@unignoreUser": {},
+	"@richPresenceServerPort": {
+		"type": "String",
+		"placeholders": {
+			"port": {
+				"type": "int"
+			}
+		}
+	},
+	"@hiddenMessage": {}
 }

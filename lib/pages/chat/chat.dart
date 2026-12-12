@@ -44,6 +44,7 @@ import 'package:extera_next/utils/loading_snackbar_extension.dart';
 import 'package:extera_next/utils/matrix_sdk_extensions/event_extension.dart';
 import 'package:extera_next/utils/matrix_sdk_extensions/filtered_timeline_extension.dart';
 import 'package:extera_next/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:extera_next/utils/matrix_sdk_extensions/msc4584_soft_ignore.dart';
 import 'package:extera_next/utils/matrix_sdk_extensions/synapse_admin_extension.dart';
 import 'package:extera_next/utils/neurogate.dart';
 import 'package:extera_next/utils/other_party_can_receive.dart';
@@ -132,7 +133,7 @@ class ChatPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final room = Matrix.of(context).client.getRoomById(roomId);
+    final room = Matrix.of(context).client.getRoomById(RoomId(roomId));
     if (room == null) {
       return Scaffold(
         appBar: AppBar(title: Text(L10n.of(context).oopsSomethingWentWrong)),
@@ -184,7 +185,7 @@ class ChatController extends State<ChatPageWithRoom>
       widget.room.threads[threadRootEventId] ??
       widget.thread;
 
-  String? get threadLastEventId {
+  EventId? get threadLastEventId {
     final currentThread = thread;
     if (currentThread == null) return null;
     final lastEvent = currentThread.lastEvent;
@@ -204,8 +205,8 @@ class ChatController extends State<ChatPageWithRoom>
 
   late final String readMarkerEventId;
 
-  String get roomId => widget.room.id;
-  String? get threadRootEventId => widget.thread?.rootEvent.eventId;
+  RoomId get roomId => widget.room.id;
+  EventId? get threadRootEventId => widget.thread?.rootEvent.eventId;
 
   final AutoScrollController scrollController = AutoScrollController();
 
@@ -513,9 +514,16 @@ class ChatController extends State<ChatPageWithRoom>
       return;
     }
 
-    final events = timeline!.events
+    var events = timeline!.events
         .filterByThreaded(thread != null)
         .filterByVisibleInGui(threadId: thread?.rootEvent.eventId);
+
+    if (AppSettings.useSoftIgnores.value) {
+      final softIgnoreClient = room.client;
+      events = events
+          .where((event) => !softIgnoreClient.isSoftIgnoredUser(event.senderId))
+          .toList();
+    }
 
     _cachedFilteredEvents = events;
 
@@ -966,7 +974,7 @@ class ChatController extends State<ChatPageWithRoom>
       timeline?.cancelSubscriptions();
       timeline = await room.getTimeline(
         onUpdate: updateView,
-        eventContextId: eventContextId,
+        eventContextId: eventContextId == null ? null : EventId(eventContextId),
       );
     } catch (e, s) {
       Logs().w('Unable to load timeline on event ID $eventContextId', e, s);
@@ -1122,7 +1130,7 @@ class ChatController extends State<ChatPageWithRoom>
     // ignore: unawaited_futures
     timeline
         .setReadMarker(
-          eventId: eventId,
+          eventId: EventId(eventId),
           public: shouldSendPublicReadReceipts(sendingClient, roomId),
         )
         .whenComplete(() {
@@ -1831,10 +1839,11 @@ class ChatController extends State<ChatPageWithRoom>
     if (client == null) return;
     if (event.senderId != client.userID) return;
     await room.sendEvent({
-      'org.matrix.msc1767.text': 'Ended poll',
       'm.relates_to': {'rel_type': 'm.reference', 'event_id': event.eventId},
-      'body': 'Ended poll',
-    }, type: 'org.matrix.msc3381.poll.end');
+      PollEventContent.mTextJsonKey: [
+        {'body': 'Ended poll'},
+      ],
+    }, type: PollEventContent.endType);
   }
 
   void redactEventsAction({Event? event}) async {
@@ -2029,7 +2038,7 @@ class ChatController extends State<ChatPageWithRoom>
   /// current timeline and therefore has to be fetched first.
   Future<bool> _goToRemoteEventTimeline(String eventId) async {
     try {
-      final event = await room.getEventById(eventId);
+      final event = await room.getEventById(EventId(eventId));
       if (event == null) return false;
       return _goToEventTimeline(event);
     } catch (e, s) {

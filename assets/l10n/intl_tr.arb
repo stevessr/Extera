@@ -1,6 +1,6 @@
 {
 	"@@locale": "tr",
-	"@@last_modified": "2026-11-05T13:42:20.524Z",
+	"@@last_modified": "2026-12-04T14:02:07.612Z",
 	"@choicesSelected": {
 		"type": "String",
 		"placeholders": {
@@ -4282,5 +4282,51 @@
 	"incomingCallFrom": "{sender} kişisinden gelen arama",
 	"theme": "Tema",
 	"thisChatWillBeCreatedIn": "Bu sohbet \"{parentSpace}\" alanına eklenecek.",
-	"thisSpaceWillBeCreatedIn": "Bu alan \"{parentSpace}\" alanına eklenecek."
+	"thisSpaceWillBeCreatedIn": "Bu alan \"{parentSpace}\" alanına eklenecek.",
+	"both": "Her ikisi",
+	"continueAs": "Olarak devam et...",
+	"readReceiptsStyle": "Okundu bilgisi stili",
+	"readReceiptsCheckmarks": "Tik işaretleri",
+	"readReceiptsAvatars": "Avatarlar",
+	"packUsage": "Kullanım",
+	"useSoftIgnores": "Yumuşak yoksaymayı kullan",
+	"useSoftIgnoresDescription": "Varsayılan olarak yumuşak yoksaymayı (MSC4584) kullanır. Yeniden senkronizasyon gerektirmez, ancak diğer istemcilerle uyumsuz olabilir.",
+	"softIgnoredUsers": "Yumuşak yoksayılan kullanıcılar",
+	"softIgnoreListDescription": "Sizi rahatsız eden kullanıcıları yumuşak yoksayabilirsiniz. Mesajları, hesap genelinde onları engellemeden bu cihazda gizlenir. Diğer istemciler bu özelliği henüz desteklemeyebilir.",
+	"softIgnoreUsername": "Kullanıcı adını yumuşak yoksay",
+	"thereAreCountUsersSoftIgnored": "Şu anda {count} kullanıcı yumuşak yoksayılıyor.",
+	"unignoreUser": "Kullanıcıyı yoksaymayı bırak",
+	"activityPrivacy": "Etkinlik gizliliği",
+	"activityPrivacyDescription": "Hangi uygulamaların mevcut etkinliğinizi (oyunlar, müzik vb.) diğer kişilerle paylaşabileceğini kontrol edin",
+	"shareActivity": "Etkinliğini paylaş",
+	"shareActivityDescription": "Yerel uygulamaların (oyunlar, müzik çalarlar) genel durumunuzu şu anda ne yaptığınızla güncellemesine izin verin",
+	"richPresenceDefaultAllowNew": "Yeni uygulamalara varsayılan olarak izin ver",
+	"richPresenceDefaultAllowDescription": "Kapalıyken, yeni bağlanan uygulamalar siz izin verene kadar etkinlik paylaşamaz",
+	"richPresenceApps": "Erişimi olan uygulamalar",
+	"richPresenceNoApps": "Henüz hiçbir uygulama bağlanmadı",
+	"richPresenceServerPort": "Uygulamalar {port} portunda dinleniyor",
+	"hiddenMessage": "Gizlenmiş mesaj",
+	"@both": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@useSoftIgnores": {},
+	"@useSoftIgnoresDescription": {},
+	"@softIgnoredUsers": {},
+	"@softIgnoreListDescription": {},
+	"@softIgnoreUsername": {},
+	"@thereAreCountUsersSoftIgnored": {
+		"type": "String",
+		"count": {}
+	},
+	"@unignoreUser": {},
+	"@richPresenceServerPort": {
+		"type": "String",
+		"placeholders": {
+			"port": {
+				"type": "int"
+			}
+		}
+	},
+	"@hiddenMessage": {}
 }

@@ -75,7 +75,7 @@ class EmotesSettingsController extends State<EmotesSettings> {
   void initState() {
     super.initState();
     room = widget.roomId != null
-        ? Matrix.of(context).client.getRoomById(widget.roomId!)
+        ? Matrix.of(context).client.getRoomById(RoomId(widget.roomId!))
         : null;
     setStateKey(packKeys?.firstOrNull, reset: false);
   }
@@ -222,16 +222,33 @@ class EmotesSettingsController extends State<EmotesSettings> {
     showSave = true;
   });
 
-  void togglePackUsage(ImagePackUsage usage) {
+  Set<ImagePackUsage> get usages {
+    final pack = this.pack;
+    if (pack == null) return {};
+    final usages = <ImagePackUsage>{};
+    for (final image in pack.images.values) {
+      final usage = image.usage ?? pack.pack.usage;
+      usages.addAll(
+        usage == null || usage.isEmpty ? ImagePackUsage.values : usage,
+      );
+    }
+    return usages;
+  }
+
+  void setPackUsage(Set<ImagePackUsage> usages) {
+    final pack = this.pack;
+    if (pack == null || readonly) return;
     setState(() {
-      final usages = pack!.pack.usage ??= List.from(ImagePackUsage.values);
-      if (!usages.remove(usage)) usages.add(usage);
+      pack.pack.usage = usages.length == ImagePackUsage.values.length
+          ? null
+          : usages.toList();
+      // Legacy per-image overrides take precedence over stable pack usage.
+      for (final image in pack.images.values) {
+        image.usage = null;
+      }
       showSave = true;
     });
   }
-
-  bool packUses(ImagePackUsage usage) =>
-      pack!.pack.usage?.contains(usage) ?? true;
 
   void submitDisplaynameAction() {
     if (readonly) return;

@@ -28,7 +28,7 @@ class PublicRoomDialog extends StatelessWidget {
     final client = Matrix.of(context).client;
     final chunk = this.chunk;
     final knock = chunk?.joinRule == 'knock';
-    final result = await showFutureLoadingDialog<String>(
+    final result = await showFutureLoadingDialog<RoomId>(
       context: context,
       future: () async {
         if (chunk != null &&
@@ -61,8 +61,7 @@ class PublicRoomDialog extends StatelessWidget {
     if (!context.mounted) return;
     Navigator.of(context).pop<bool>(true);
     // don't open the room if the joined room is a space
-    if (chunk?.roomType != 'm.space' &&
-        !client.getRoomById(result.result!)!.isSpace) {
+    if (chunk?.roomType != 'm.space' && !client.getRoomById(roomId)!.isSpace) {
       context.go('/rooms/$roomId');
     }
     return;
@@ -193,6 +192,7 @@ class PublicRoomDialog extends StatelessWidget {
                       ).scale(1),
                       textAlign: TextAlign.center,
                       options: const LinkifyOptions(humanize: false),
+                      style: theme.textTheme.bodyMedium,
                       linkStyle: TextStyle(
                         color: theme.colorScheme.primary,
                         decoration: TextDecoration.underline,

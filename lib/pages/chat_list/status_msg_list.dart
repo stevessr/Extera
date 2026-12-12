@@ -55,8 +55,10 @@ class _StatusMessageListState extends State<StatusMessageList> {
     _presenceKey = Set<String>.of(users);
     return _presenceFuture = Future.wait(
       users.map(
-        (userId) =>
-            client.fetchCurrentPresence(userId, fetchOnlyFromCached: true),
+        (userId) => client.fetchCurrentPresence(
+          UserId(userId),
+          fetchOnlyFromCached: true,
+        ),
       ),
     );
   }
@@ -130,7 +132,9 @@ final Map<String, Future<Profile>> _presenceProfileCache = {};
 Future<Profile> _getProfileCached(Client client, String userId) {
   final cached = _presenceProfileCache[userId];
   if (cached != null) return cached;
-  final future = client.getProfileFromUserId(userId).catchError((Object error) {
+  final future = client.getProfileFromUserId(UserId(userId)).catchError((
+    Object error,
+  ) {
     _presenceProfileCache.remove(userId);
     throw error;
   });
@@ -162,10 +166,7 @@ class PresenceAvatar extends StatelessWidget {
         final theme = Theme.of(context);
 
         final profile = snapshot.data;
-        final displayName =
-            profile?.displayName ??
-            presence.userid.localpart ??
-            presence.userid;
+        final displayName = profile?.displayName ?? presence.userid.localpart;
         final statusMsg = presence.statusMsg;
 
         const statusMsgBubbleElevation = 6.0;

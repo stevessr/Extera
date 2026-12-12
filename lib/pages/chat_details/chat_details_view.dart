@@ -9,6 +9,7 @@ import 'package:extera_next/pages/chat_details/chat_details.dart';
 import 'package:extera_next/pages/chat_details/participant_list_item.dart';
 import 'package:extera_next/utils/fluffy_share.dart';
 import 'package:extera_next/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:extera_next/utils/matrix_sdk_extensions/msc4584_soft_ignore.dart';
 import 'package:extera_next/widgets/avatar.dart';
 import 'package:extera_next/widgets/chat_settings_popup_menu.dart';
 import 'package:extera_next/widgets/layouts/max_width_body.dart';
@@ -28,7 +29,7 @@ class ChatDetailsView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    final room = Matrix.of(context).client.getRoomById(controller.roomId!);
+    final room = Matrix.of(context).client.getRoomById(controller.roomId);
     if (room == null) {
       return Scaffold(
         appBar: AppBar(title: Text(L10n.of(context).oopsSomethingWentWrong)),
@@ -52,7 +53,9 @@ class ChatDetailsView extends StatelessWidget {
           ..sort((b, a) => a.powerLevel.level.compareTo(b.powerLevel.level));
         members = members.take(10).toList();
         members.removeWhere(
-          (user) => room.client.ignoredUsers.contains(user.id),
+          (user) =>
+              room.client.ignoredUsers.contains(user.id) ||
+              room.client.shouldHideSoftIgnoredUser(user.id),
         );
         final actualMembersCount =
             (room.summary.mInvitedMemberCount ?? 0) +
@@ -458,7 +461,7 @@ class ChatDetailsView extends StatelessWidget {
                                     ),
                                   ),
                                   onTap: () => context.push(
-                                    '/rooms/${controller.roomId!}/details/members',
+                                    '/rooms/${controller.roomId}/details/members',
                                   ),
                                   trailing: const Icon(
                                     Icons.chevron_right_outlined,
@@ -491,7 +494,7 @@ class _OwnRoomProfileCard extends StatelessWidget {
     final ownUser = room.getState(EventTypes.RoomMember, userId)?.asUser(room);
     final ownDisplayName = ownUser?.displayName?.isNotEmpty == true
         ? ownUser!.displayName!
-        : userId.localpart ?? userId;
+        : userId.localpart;
 
     return Material(
       clipBehavior: Clip.hardEdge,

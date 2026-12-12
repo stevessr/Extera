@@ -454,7 +454,9 @@ class PushHelper {
 }
 
 class NotificationPushPayload {
-  final String? clientName, roomId, eventId;
+  final String? clientName;
+  final RoomId? roomId;
+  final EventId? eventId;
 
   NotificationPushPayload(this.clientName, this.roomId, this.eventId);
 
@@ -463,7 +465,11 @@ class NotificationPushPayload {
     if (parts.length != 3) {
       return NotificationPushPayload(null, null, null);
     }
-    return NotificationPushPayload(parts[0], parts[1], parts[2]);
+    return NotificationPushPayload(
+      parts[0],
+      RoomId(parts[1]),
+      EventId(parts[2]),
+    );
   }
 
   @override

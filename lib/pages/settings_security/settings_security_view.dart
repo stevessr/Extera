@@ -9,6 +9,7 @@ import 'package:extera_next/generated/l10n/l10n.dart';
 import 'package:extera_next/pages/settings_security/chat_privacy_list.dart';
 import 'package:extera_next/utils/adaptive_bottom_sheet.dart';
 import 'package:extera_next/utils/beautify_string_extension.dart';
+import 'package:extera_next/utils/matrix_sdk_extensions/msc4584_soft_ignore.dart';
 import 'package:extera_next/utils/platform_infos.dart';
 import 'package:extera_next/widgets/layouts/max_width_body.dart';
 import 'package:extera_next/widgets/list_divider.dart';
@@ -87,6 +88,29 @@ class SettingsSecurityView extends StatelessWidget {
                               '/rooms/settings/security/ignorelist',
                             ),
                           ),
+                          const ListDivider(),
+                          SettingsSwitchListTile.adaptive(
+                            title: L10n.of(context).useSoftIgnores,
+                            subtitle: L10n.of(
+                              context,
+                            ).useSoftIgnoresDescription,
+                            setting: AppSettings.useSoftIgnores,
+                          ),
+                          const ListDivider(),
+                          ListTile(
+                            trailing: const Icon(Icons.chevron_right_outlined),
+                            title: Text(L10n.of(context).softIgnoredUsers),
+                            subtitle: Text(
+                              L10n.of(context).thereAreCountUsersSoftIgnored(
+                                Matrix.of(
+                                  context,
+                                ).client.softIgnoredUsers.length,
+                              ),
+                            ),
+                            onTap: () => context.push(
+                              '/rooms/settings/security/softignorelist',
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -162,6 +186,17 @@ class SettingsSecurityView extends StatelessWidget {
                               context,
                             ).autoMarkUnavailableDescription,
                             setting: AppSettings.autoMarkUnavailable,
+                          ),
+                          const ListDivider(),
+                          ListTile(
+                            trailing: const Icon(Icons.chevron_right_outlined),
+                            title: Text(L10n.of(context).activityPrivacy),
+                            subtitle: Text(
+                              L10n.of(context).activityPrivacyDescription,
+                            ),
+                            onTap: () => context.push(
+                              '/rooms/settings/security/activity',
+                            ),
                           ),
                           const ListDivider(),
                           ListTile(

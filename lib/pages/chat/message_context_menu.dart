@@ -15,6 +15,7 @@ import 'package:extera_next/utils/adaptive_bottom_sheet.dart';
 import 'package:extera_next/utils/matrix_sdk_extensions/event_extension.dart';
 import 'package:extera_next/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:extera_next/utils/platform_infos.dart';
+import 'package:extera_next/utils/poll_events.dart';
 import 'package:extera_next/utils/room_status_extension.dart';
 import 'package:extera_next/utils/url_launcher.dart';
 import 'package:extera_next/widgets/emoji_picker.dart';
@@ -556,8 +557,7 @@ class _MessageContextMenuState extends State<MessageContextMenu> {
                               ),
                               const ListDivider(),
                             ],
-                            if (event.type ==
-                                'org.matrix.msc3381.poll.start') ...[
+                            if (PollEvents.isPollStart(event.type)) ...[
                               _buildMenuItem(
                                 event: event,
                                 icon: Icons.info_outline,
@@ -569,7 +569,7 @@ class _MessageContextMenuState extends State<MessageContextMenu> {
                               ),
                               const ListDivider(),
                             ],
-                            if (event.type == 'org.matrix.msc3381.poll.start' &&
+                            if (PollEvents.isPollStart(event.type) &&
                                 event.senderId ==
                                     Matrix.of(context).client.userID)
                               _buildMenuItem(

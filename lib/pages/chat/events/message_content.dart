@@ -158,6 +158,7 @@ class MessageContent extends StatelessWidget {
       case EventTypes.Encrypted:
       case EventTypes.Sticker:
       case PollEvents.pollStart:
+      case PollEvents.pollStartUnstable:
         // temporary solution
         switch (event.messageType) {
           case 'm.gallery':

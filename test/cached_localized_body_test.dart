@@ -22,11 +22,12 @@ Client _client() => Client(
 void _addMember(Room room, String mxid, String displayname) {
   // Seed the member into memory so the SDK's unknown-sender background
   // lookup (which would hit the failing fake database) never runs.
+  // ignore: invalid_use_of_internal_member
   room.setState(
     StrippedStateEvent(
       type: EventTypes.RoomMember,
       stateKey: mxid,
-      senderId: mxid,
+      senderId: UserId(mxid),
       content: {'membership': Membership.join.name, 'displayname': displayname},
     ),
   );
@@ -35,16 +36,16 @@ void _addMember(Room room, String mxid, String displayname) {
 Event _event(Room room, {String body = 'hello'}) => Event(
   type: EventTypes.Message,
   content: {'msgtype': 'm.text', 'body': body},
-  senderId: '@alice:example.invalid',
+  senderId: UserId('@alice:example.invalid'),
   originServerTs: DateTime.fromMillisecondsSinceEpoch(0),
-  eventId: '\$evt1',
+  eventId: EventId('\$evt1'),
   room: room,
 );
 
 void main() {
   group('CachedLocalizedBody', () {
     test('memoizes the sync fallback per event instance', () {
-      final room = Room(id: '!room:example.invalid', client: _client());
+      final room = Room(id: RoomId('!room:example.invalid'), client: _client());
       final first = _event(room);
       _addMember(room, '@alice:example.invalid', 'Alice');
       final replaced = _event(room, body: 'changed');
@@ -66,7 +67,7 @@ void main() {
     });
 
     test('reuses one future per instance and flag combination', () async {
-      final room = Room(id: '!room:example.invalid', client: _client());
+      final room = Room(id: RoomId('!room:example.invalid'), client: _client());
       final event = _event(room);
       _addMember(room, '@alice:example.invalid', 'Alice');
 
@@ -85,7 +86,7 @@ void main() {
     test('memoizes sender lookups per event instance', () async {
       // Rooms start as partial, so the lookup hits the fake database, which
       // fails here; Event.fetchSenderUser ignores that and resolves to null.
-      final room = Room(id: '!room:example.invalid', client: _client());
+      final room = Room(id: RoomId('!room:example.invalid'), client: _client());
       final event = _event(room);
 
       final first = event.fetchSenderUserCached();

@@ -32,7 +32,7 @@ void main() {
       sqfliteFactory: databaseFactoryFfi,
     );
     room = Room(
-      id: '!send-file-dialog-test:example.org',
+      id: RoomId('!send-file-dialog-test:example.org'),
       client: Client('send_file_dialog_test', database: database),
     );
   });

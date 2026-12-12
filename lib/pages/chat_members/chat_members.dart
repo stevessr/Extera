@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:extera_next/utils/matrix_sdk_extensions/msc4584_soft_ignore.dart';
+
 import '../../widgets/matrix.dart';
 import 'chat_members_view.dart';
 
@@ -87,7 +89,12 @@ class ChatMembersController extends State<ChatMembersPage> {
     setState(() {
       filteredMembers = members
           ?.where((member) => member.membership == membershipFilter)
-          .where((user) => showIgnoredUsers || !ignoredUsers.contains(user.id))
+          .where(
+            (user) =>
+                showIgnoredUsers ||
+                (!ignoredUsers.contains(user.id) &&
+                    !client.shouldHideSoftIgnoredUser(user.id)),
+          )
           .where(
             (user) =>
                 filter.isEmpty ||
@@ -105,7 +112,7 @@ class ChatMembersController extends State<ChatMembersPage> {
         error = null;
       });
       final participants = await Matrix.of(context).client
-          .getRoomById(widget.roomId)
+          .getRoomById(RoomId(widget.roomId))
           ?.requestParticipants(
             [...Membership.values]..remove(Membership.leave),
           );

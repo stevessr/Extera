@@ -26,6 +26,8 @@ import 'package:extera_next/widgets/member_actions_popup_menu_button.dart';
 import '../../../config/app_config.dart';
 import 'message_content.dart';
 import 'message_reactions.dart';
+import 'read_receipt_avatars.dart';
+import 'read_receipt_style.dart';
 import 'reply_content.dart';
 import 'state_message.dart';
 
@@ -238,6 +240,7 @@ class _MessageBubbleLegacyState extends State<MessageBubbleLegacy> {
       EventTypes.Encrypted,
       EventTypes.CallInvite,
       PollEvents.pollStart,
+      PollEvents.pollStartUnstable,
     }.contains(event.type)) {
       if (event.type.startsWith('m.call.')) {
         return const SizedBox.shrink();
@@ -265,6 +268,10 @@ class _MessageBubbleLegacyState extends State<MessageBubbleLegacy> {
     final ownMessage = event.senderId == client.userID;
     final alignment = ownMessage ? Alignment.topRight : Alignment.topLeft;
     final hasBeenRead = widget.hasBeenRead;
+    final showAvatars = currentReadReceiptStyle == ReadReceiptStyle.avatars;
+    final readReceipts = showAvatars
+        ? ReadReceiptAvatars.receiptsFor(event)
+        : const <Receipt>[];
 
     var color = theme.colorScheme.surfaceContainerHigh;
     final displayTime =
@@ -281,6 +288,7 @@ class _MessageBubbleLegacyState extends State<MessageBubbleLegacy> {
           EventTypes.Sticker,
           EventTypes.Encrypted,
           PollEvents.pollStart,
+          PollEvents.pollStartUnstable,
         }.contains(widget.nextEvent!.type) &&
         widget.nextEvent!.senderId == event.senderId &&
         !displayTime;
@@ -292,6 +300,7 @@ class _MessageBubbleLegacyState extends State<MessageBubbleLegacy> {
           EventTypes.Sticker,
           EventTypes.Encrypted,
           PollEvents.pollStart,
+          PollEvents.pollStartUnstable,
         }.contains(widget.previousEvent!.type) &&
         widget.previousEvent!.senderId == event.senderId &&
         widget.previousEvent!.originServerTs.sameEnvironment(
@@ -380,6 +389,10 @@ class _MessageBubbleLegacyState extends State<MessageBubbleLegacy> {
                     color: color,
                     size: 13,
                   )
+                : showAvatars &&
+                      event.status != .sending &&
+                      event.status != EventStatus.error
+                ? const SizedBox.shrink()
                 : Icon(
                     event.status == .sending
                         ? Icons.watch_later_outlined
@@ -636,7 +649,9 @@ class _MessageBubbleLegacyState extends State<MessageBubbleLegacy> {
                                                           eventId:
                                                               event
                                                                   .inReplyToEventId() ??
-                                                              '\$fake_event_id',
+                                                              EventId(
+                                                                '\$fake_event_id',
+                                                              ),
                                                           content: {
                                                             'msgtype': 'm.text',
                                                             'body': '...',
@@ -876,6 +891,7 @@ class _MessageBubbleLegacyState extends State<MessageBubbleLegacy> {
 
     Widget container;
     if (showReactionsRow ||
+        readReceipts.isNotEmpty ||
         displayTime ||
         widget.selected ||
         widget.displayReadMarker) {
@@ -917,6 +933,7 @@ class _MessageBubbleLegacyState extends State<MessageBubbleLegacy> {
               ),
             ),
           row,
+          if (readReceipts.isNotEmpty) ReadReceiptAvatars(readReceipts),
           if (showReactionsRow)
             Padding(
               padding: EdgeInsets.only(

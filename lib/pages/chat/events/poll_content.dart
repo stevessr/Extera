@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:extera_next/generated/l10n/l10n.dart';
-import 'package:extera_next/utils/poll_events.dart';
 import 'package:extera_next/utils/stream_extension.dart';
 import 'package:extera_next/widgets/matrix.dart';
 
@@ -58,7 +57,7 @@ class PollWidgetState extends State<PollWidget> {
     late final StreamSubscription<Event> sub;
     sub = Matrix.of(context).client.onTimelineEvent.stream.listen((event) {
       if (event.relationshipEventId != widget.event.eventId ||
-          event.type != PollEventContent.responseType) {
+          !PollEventContent.isPollResponseType(event.type)) {
         return;
       }
       _applyExistingVote(currentUserId);
@@ -113,9 +112,8 @@ class PollWidgetState extends State<PollWidget> {
   }
 
   void _onAnswerSelected(String answerId, bool selected) {
-    final content =
-        widget.event.content[PollEvents.pollStart] as Map<String, dynamic>;
-    final maxSelections = content['max_selections'] as int? ?? 1;
+    final maxSelections =
+        widget.event.parsedPollEventContent.pollStartContent.maxSelections;
 
     setState(() {
       if (maxSelections == 1) {
@@ -137,10 +135,8 @@ class PollWidgetState extends State<PollWidget> {
   bool _isPollEnded() => widget.event.getPollHasBeenEnded(widget.timeline);
 
   bool _shouldShowResults() {
-    final content =
-        widget.event.content[PollEvents.pollStart] as Map<String, dynamic>;
-    final kind = content['kind'] as String?;
-    final isDisclosed = kind == 'org.matrix.msc3381.poll.disclosed';
+    final kind = widget.event.parsedPollEventContent.pollStartContent.kind;
+    final isDisclosed = kind == PollKind.disclosed;
     final isEnded = _isPollEnded();
 
     return isDisclosed || isEnded;
@@ -181,15 +177,12 @@ class PollWidgetState extends State<PollWidget> {
     final theme = Theme.of(context);
     final client = Matrix.of(context).client;
     final event = widget.event;
-    final content = event.content[PollEvents.pollStart] as Map<String, dynamic>;
-    final question =
-        content['question']?['m.text'] as String? ??
-        content['question']?['org.matrix.msc1767.text'] as String? ??
-        content['question']?['body'] as String? ??
-        'Poll';
-    final List<dynamic> answers = content['answers'] ?? [];
-    final maxSelections = content['max_selections'] as int? ?? 1;
-    final kind = content['kind'] as String?;
+    final pollContent = event.parsedPollEventContent.pollStartContent;
+    final question = pollContent.question.mText.isEmpty
+        ? 'Poll'
+        : pollContent.question.mText;
+    final maxSelections = pollContent.maxSelections;
+    final kind = pollContent.kind;
 
     final shouldShowResults = _shouldShowResults();
     final responses = event.getPollResponses(widget.timeline);
@@ -230,7 +223,7 @@ class PollWidgetState extends State<PollWidget> {
             stream: client.onTimelineEvent.stream
                 .where(
                   (s) =>
-                      s.type == "org.matrix.msc3381.poll.response" &&
+                      PollEventContent.isPollResponseType(s.type) &&
                       s.relationshipEventId == event.eventId,
                 )
                 .rateLimit(const Duration(seconds: 1)),
@@ -249,14 +242,13 @@ class PollWidgetState extends State<PollWidget> {
               }
               return Column(
                 children: [
-                  ...answers.asMap().entries.map((entry) {
+                  ...pollContent.answers.asMap().entries.map((entry) {
                     final index = entry.key;
-                    final answer = entry.value as Map<String, dynamic>;
-                    final answerId = answer['id'] as String;
-                    final answerText =
-                        answer['m.text'] as String? ??
-                        answer['org.matrix.msc1767.text'] as String? ??
-                        'Answer ${index + 1}';
+                    final answer = entry.value;
+                    final answerId = answer.id;
+                    final answerText = answer.mText.isEmpty
+                        ? 'Answer ${index + 1}'
+                        : answer.mText;
                     final isSelected = selectedAnswers.contains(answerId);
                     final percentage = _getAnswerPercentage(
                       results,
@@ -457,10 +449,10 @@ class PollWidgetState extends State<PollWidget> {
               ),
 
               _PollInfoChip(
-                icon: kind == 'org.matrix.msc3381.poll.undisclosed'
+                icon: kind == PollKind.undisclosed
                     ? Icons.visibility_off
                     : Icons.visibility,
-                label: kind == 'org.matrix.msc3381.poll.undisclosed'
+                label: kind == PollKind.undisclosed
                     ? L10n.of(context).anonymousPoll
                     : L10n.of(context).publicPoll,
                 color: widget.color,

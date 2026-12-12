@@ -1,6 +1,6 @@
 {
 	"@@locale": "pl",
-	"@@last_modified": "2026-11-05T13:47:28.181Z",
+	"@@last_modified": "2026-12-04T14:02:23.672Z",
 	"@choicesSelected": {
 		"type": "String",
 		"placeholders": {
@@ -4282,5 +4282,51 @@
 	"incomingCallFrom": "Połączenie przychodzące od {sender}",
 	"theme": "Motyw",
 	"thisChatWillBeCreatedIn": "Ten czat zostanie dodany do \"{parentSpace}\".",
-	"thisSpaceWillBeCreatedIn": "Ta przestrzeń zostanie dodana do \"{parentSpace}\"."
+	"thisSpaceWillBeCreatedIn": "Ta przestrzeń zostanie dodana do \"{parentSpace}\".",
+	"both": "Oba",
+	"continueAs": "Kontynuuj jako...",
+	"readReceiptsStyle": "Styl potwierdzeń przeczytania",
+	"readReceiptsCheckmarks": "Ptaszki",
+	"readReceiptsAvatars": "Awatary",
+	"packUsage": "Użycie",
+	"useSoftIgnores": "Używaj miękkiego ignorowania",
+	"useSoftIgnoresDescription": "Domyślnie używa miękkiego ignorowania (MSC4584). Nie wymaga ponownej synchronizacji, ale może być niekompatybilne z innymi klientami.",
+	"softIgnoredUsers": "Miękko ignorowani użytkownicy",
+	"softIgnoreListDescription": "Możesz miękko ignorować użytkowników, którzy Ci przeszkadzają. Ich wiadomości będą ukryte na tym urządzeniu bez blokowania ich na poziomie całego konta. Inne klienty mogą jeszcze nie obsługiwać tej funkcji.",
+	"softIgnoreUsername": "Miękko ignoruj użytkownika",
+	"thereAreCountUsersSoftIgnored": "Liczba miękko ignorowanych użytkowników: {count}.",
+	"unignoreUser": "Przestań ignorować użytkownika",
+	"activityPrivacy": "Prywatność aktywności",
+	"activityPrivacyDescription": "Kontroluj, które aplikacje mogą udostępniać Twoją bieżącą aktywność (gry, muzykę itp.) innym osobom",
+	"shareActivity": "Udostępniaj swoją aktywność",
+	"shareActivityDescription": "Pozwól lokalnym aplikacjom (grom, odtwarzaczom muzyki) aktualizować Twój publiczny status informacją o tym, co obecnie robisz",
+	"richPresenceDefaultAllowNew": "Domyślnie zezwalaj nowym aplikacjom",
+	"richPresenceDefaultAllowDescription": "Gdy wyłączone, nowo podłączone aplikacje nie mogą udostępniać aktywności, dopóki ich nie zatwierdzisz",
+	"richPresenceApps": "Aplikacje z dostępem",
+	"richPresenceNoApps": "Nie podłączono jeszcze żadnych aplikacji",
+	"richPresenceServerPort": "Nasłuchiwanie aplikacji na porcie {port}",
+	"hiddenMessage": "Ukryta wiadomość",
+	"@both": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@useSoftIgnores": {},
+	"@useSoftIgnoresDescription": {},
+	"@softIgnoredUsers": {},
+	"@softIgnoreListDescription": {},
+	"@softIgnoreUsername": {},
+	"@thereAreCountUsersSoftIgnored": {
+		"type": "String",
+		"count": {}
+	},
+	"@unignoreUser": {},
+	"@richPresenceServerPort": {
+		"type": "String",
+		"placeholders": {
+			"port": {
+				"type": "int"
+			}
+		}
+	},
+	"@hiddenMessage": {}
 }

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:extera_next/config/themes.dart';
+import 'package:extera_next/pages/activity_privacy/activity_privacy.dart';
 import 'package:extera_next/pages/archive/archive.dart';
 import 'package:extera_next/pages/bootstrap/bootstrap_page.dart';
 import 'package:extera_next/pages/chat/chat.dart';
@@ -47,6 +48,7 @@ import 'package:extera_next/pages/settings_notifications/settings_notifications.
 import 'package:extera_next/pages/settings_password/settings_password.dart';
 import 'package:extera_next/pages/settings_ringtone/settings_ringtone.dart';
 import 'package:extera_next/pages/settings_security/settings_security.dart';
+import 'package:extera_next/pages/settings_soft_ignore_list/settings_soft_ignore_list.dart';
 import 'package:extera_next/pages/settings_style/settings_style.dart';
 import 'package:extera_next/pages/sign_in/sign_in_page.dart';
 import 'package:extera_next/widgets/config_viewer.dart';
@@ -211,7 +213,7 @@ abstract class AppRoutes {
                 state,
                 ProfilePage(
                   Profile(
-                    userId: state.pathParameters['user_id']!,
+                    userId: UserId(state.pathParameters['user_id']!),
                     displayName: state.uri.queryParameters['display_name'],
                     avatarUrl:
                         state.uri.queryParameters.containsKey('avatar_uri')
@@ -475,11 +477,33 @@ abstract class AppRoutes {
                           redirect: loggedOutRedirect,
                         ),
                         GoRoute(
+                          path: 'softignorelist',
+                          pageBuilder: (context, state) {
+                            return defaultPageBuilder(
+                              context,
+                              state,
+                              SettingsSoftIgnoreList(
+                                initialUserId: state.extra?.toString(),
+                              ),
+                            );
+                          },
+                          redirect: loggedOutRedirect,
+                        ),
+                        GoRoute(
                           path: '3pid',
                           pageBuilder: (context, state) => defaultPageBuilder(
                             context,
                             state,
                             const Settings3Pid(),
+                          ),
+                          redirect: loggedOutRedirect,
+                        ),
+                        GoRoute(
+                          path: 'activity',
+                          pageBuilder: (context, state) => defaultPageBuilder(
+                            context,
+                            state,
+                            const ActivityPrivacy(),
                           ),
                           redirect: loggedOutRedirect,
                         ),

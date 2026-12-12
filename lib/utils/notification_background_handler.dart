@@ -276,7 +276,7 @@ Future<void> notificationTap(
               payload: NotificationPushPayload(
                 client.clientName,
                 room.id,
-                eventId,
+                eventId == null ? null : EventId(eventId),
               ).toString(),
             );
           }

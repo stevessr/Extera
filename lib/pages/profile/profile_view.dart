@@ -9,10 +9,12 @@ import 'package:matrix/matrix.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import 'package:extera_next/config/app_config.dart';
+import 'package:extera_next/config/app_settings.dart';
 import 'package:extera_next/generated/l10n/l10n.dart';
 import 'package:extera_next/pages/chat_list/chat_list_item.dart';
 import 'package:extera_next/pages/profile/profile.dart';
 import 'package:extera_next/utils/date_time_extension.dart';
+import 'package:extera_next/utils/matrix_sdk_extensions/msc4584_soft_ignore.dart';
 import 'package:extera_next/utils/platform_infos.dart';
 import 'package:extera_next/utils/timezone_init.dart';
 import 'package:extera_next/utils/url_launcher.dart';
@@ -113,11 +115,10 @@ class ProfileView extends StatelessWidget {
   Widget build(BuildContext context) {
     final profile = controller.widget.profile;
     final client = Matrix.of(context).client;
+    final useSoftIgnores = AppSettings.useSoftIgnores.value;
+    final isSoftIgnored = client.softIgnoredUsers.contains(profile.userId);
     final borderRadius = BorderRadius.circular(AppConfig.borderRadius);
-    final displayname =
-        profile.displayName ??
-        profile.userId.localpart ??
-        L10n.of(context).user;
+    final displayname = profile.displayName ?? profile.userId.localpart;
     final theme = Theme.of(context);
     final avatar = profile.avatarUrl;
 
@@ -344,22 +345,56 @@ class ProfileView extends StatelessWidget {
                                           controller.onCallTap();
                                         },
                                       ),
-                                    _buildActionButton(
-                                      context: context,
-                                      icon: Icons.block,
-                                      label: L10n.of(context).ignoreUser,
-                                      destructive: true,
-                                      onPressed: () async {
-                                        final router = GoRouter.of(context);
-                                        if (context.mounted) {
-                                          Navigator.of(context).pop();
-                                        }
-                                        router.go(
-                                          '/rooms/settings/security/ignorelist',
-                                          extra: profile.userId,
-                                        );
-                                      },
-                                    ),
+                                    if (useSoftIgnores)
+                                      _buildActionButton(
+                                        context: context,
+                                        icon: isSoftIgnored
+                                            ? Icons.check_circle_outlined
+                                            : Icons.block,
+                                        label: isSoftIgnored
+                                            ? L10n.of(context).unignoreUser
+                                            : L10n.of(context).ignoreUser,
+                                        destructive: true,
+                                        onPressed: () async {
+                                          if (isSoftIgnored) {
+                                            await showFutureLoadingDialog(
+                                              context: context,
+                                              future: () =>
+                                                  client.removeSoftIgnoreUser(
+                                                    profile.userId,
+                                                  ),
+                                            );
+                                          } else {
+                                            await showFutureLoadingDialog(
+                                              context: context,
+                                              future: () =>
+                                                  client.addSoftIgnoreUser(
+                                                    profile.userId,
+                                                  ),
+                                            );
+                                          }
+                                          if (context.mounted) {
+                                            Navigator.of(context).pop();
+                                          }
+                                        },
+                                      )
+                                    else
+                                      _buildActionButton(
+                                        context: context,
+                                        icon: Icons.block,
+                                        label: L10n.of(context).ignoreUser,
+                                        destructive: true,
+                                        onPressed: () async {
+                                          final router = GoRouter.of(context);
+                                          if (context.mounted) {
+                                            Navigator.of(context).pop();
+                                          }
+                                          router.go(
+                                            '/rooms/settings/security/ignorelist',
+                                            extra: profile.userId,
+                                          );
+                                        },
+                                      ),
                                   ],
                                 ],
                               ),

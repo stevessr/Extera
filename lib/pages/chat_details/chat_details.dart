@@ -45,10 +45,10 @@ class ChatDetailsController extends State<ChatDetails> {
   void toggleDisplaySettings() =>
       setState(() => displaySettings = !displaySettings);
 
-  String? get roomId => widget.roomId;
+  RoomId get roomId => RoomId(widget.roomId);
 
   void setDisplaynameAction() async {
-    final room = Matrix.of(context).client.getRoomById(roomId!)!;
+    final room = Matrix.of(context).client.getRoomById(roomId)!;
     final input = await showTextInputDialog(
       context: context,
       title: L10n.of(context).changeTheNameOfTheGroup,
@@ -69,7 +69,7 @@ class ChatDetailsController extends State<ChatDetails> {
   }
 
   Future<void> setOwnDisplaynameAction() async {
-    final room = Matrix.of(context).client.getRoomById(roomId!)!;
+    final room = Matrix.of(context).client.getRoomById(roomId)!;
     final userId = room.client.userID;
     if (userId == null) return;
 
@@ -101,7 +101,7 @@ class ChatDetailsController extends State<ChatDetails> {
   }
 
   void setTopicAction() async {
-    final room = Matrix.of(context).client.getRoomById(roomId!)!;
+    final room = Matrix.of(context).client.getRoomById(roomId)!;
     final input = await showTextInputDialog(
       context: context,
       title: L10n.of(context).setChatDescription,
@@ -130,7 +130,7 @@ class ChatDetailsController extends State<ChatDetails> {
 
   /// Whether this room overrides the global wallpaper, shown as the subtitle
   /// of the wallpaper tile.
-  bool get hasCustomWallpaper => roomId != null && hasRoomWallpaper(roomId!);
+  bool get hasCustomWallpaper => hasRoomWallpaper(roomId);
 
   void goToWallpaperSettings() async {
     await context.push('/rooms/$roomId/details/wallpaper');
@@ -138,7 +138,7 @@ class ChatDetailsController extends State<ChatDetails> {
   }
 
   void setAvatarAction() async {
-    final room = Matrix.of(context).client.getRoomById(roomId!);
+    final room = Matrix.of(context).client.getRoomById(roomId);
     if (room == null) return;
     final actions = [
       if (PlatformInfos.isMobile)
@@ -241,7 +241,7 @@ class ChatDetailsController extends State<ChatDetails> {
   }
 
   Future<void> setOwnAvatarAction() async {
-    final room = Matrix.of(context).client.getRoomById(roomId!);
+    final room = Matrix.of(context).client.getRoomById(roomId);
     final userId = room?.client.userID;
     if (room == null || userId == null) return;
 
@@ -391,22 +391,7 @@ class ChatDetailsController extends State<ChatDetails> {
       content['avatar_url'] = avatarUrl;
     }
 
-    await room.client.setRoomStateWithKey(
-      room.id,
-      EventTypes.RoomMember,
-      userId,
-      content,
-    );
-    // Local echo so the UI updates instantly instead of waiting for the
-    // sync round trip to deliver our own state change back.
-    room.setState(
-      StrippedStateEvent(
-        type: EventTypes.RoomMember,
-        senderId: userId,
-        stateKey: userId,
-        content: content,
-      ),
-    );
+    await room.setOwnMemberContent(content);
   }
 
   static const fixedWidth = 360.0;

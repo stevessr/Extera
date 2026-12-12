@@ -7,21 +7,21 @@ class _RecordingRoom implements Room {
   final calls = <({Map<String, dynamic> content, String type, String? txid})>[];
 
   @override
-  String get id => '!test:example.org';
+  RoomId get id => const RoomId('!test:example.org');
 
   @override
-  Future<String?> sendEvent(
+  Future<EventId?> sendEvent(
     Map<String, dynamic> content, {
     String type = EventTypes.Message,
     String? txid,
     Event? inReplyTo,
-    String? editEventId,
-    String? threadRootEventId,
-    String? threadLastEventId,
+    EventId? editEventId,
+    EventId? threadRootEventId,
+    EventId? threadLastEventId,
     bool displayPendingEvent = true,
   }) async {
     calls.add((content: Map.of(content), type: type, txid: txid));
-    return r'$sent';
+    return const EventId(r'$sent');
   }
 
   @override
@@ -37,8 +37,8 @@ Event _failedEvent(
   EventStatus status = EventStatus.error,
 }) => Event(
   room: room,
-  eventId: eventId,
-  senderId: '@sender:example.org',
+  eventId: EventId(eventId),
+  senderId: UserId('@sender:example.org'),
   type: type,
   content: content,
   originServerTs: DateTime.utc(2026, 10, 24),

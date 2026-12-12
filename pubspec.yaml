@@ -2,7 +2,7 @@ name: extera_next
 description: Chat with your friends.
 publish_to: none
 # Version schema: <YEAR>.<MAJOR UPDATE>.<MINOR>-<PATCH>
-version: 26.5.9
+version: 26.6.0
 
 environment:
   sdk: ">=3.11.1 <4.0.0"
@@ -83,11 +83,10 @@ dependencies:
   marquee: ^2.3.0
   material_ui: ^1.2.0
   matrix:
-    # Pin the merged stable-MSC snapshot so `pub get` cannot silently keep
-    # using an older SDK commit from pubspec.lock.
+    # Pin the Extera branch revision that includes both SDK upstreams.
     git:
       url: https://github.com/stevessr/matrix-dart-sdk.git
-      ref: cd2a24887001efff64ed12a78aaaae892b81ed22
+      ref: "8588e67eda3c808ecf6265068b47eb1274baa675"
   mime: ^2.0.0
   native_imaging: ^1.0.0
   open_file: ^4.0.0

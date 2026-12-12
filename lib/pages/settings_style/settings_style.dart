@@ -7,6 +7,7 @@ import 'package:extera_next/config/app_config.dart';
 import 'package:extera_next/config/app_settings.dart';
 import 'package:extera_next/generated/l10n/l10n.dart';
 import 'package:extera_next/pages/chat/events/message.dart';
+import 'package:extera_next/pages/chat/events/read_receipt_style.dart';
 import 'package:extera_next/utils/adaptive_bottom_sheet.dart';
 import 'package:extera_next/utils/file_selector.dart';
 import 'package:extera_next/utils/noto_emoji_font.dart';
@@ -245,6 +246,20 @@ class SettingsStyleController extends State<SettingsStyle> {
   void setBubbleSide(String value) {
     AppSettings.bubbleSide.setItem(value);
     setState(() {});
+  }
+
+  ReadReceiptStyle get readReceiptStyle =>
+      AppSettings.readReceiptsStyle.value == 'avatars'
+      ? ReadReceiptStyle.avatars
+      : ReadReceiptStyle.checkmarks;
+
+  void setReadReceiptStyle(ReadReceiptStyle value) {
+    setState(() {
+      AppSettings.readReceiptsStyle.setItem(switch (value) {
+        .checkmarks => 'checkmarks',
+        .avatars => 'avatars',
+      });
+    });
   }
 
   void showBubbleSideSheet() async {

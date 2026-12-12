@@ -32,7 +32,7 @@
 	"cleanExif": "EXIFを削除",
 	"cleanExifDescription": "送信前に画像からEXIFメタデータ（カメラモデル、位置情報、時刻）を削除します。",
 	"@@locale": "ja",
-	"@@last_modified": "2026-11-05T13:20:32.896Z",
+	"@@last_modified": "2026-12-04T14:00:53.394Z",
 	"doNotSendIfCantClean": "クリーンできない画像を送信しない",
 	"doNotSendIfCantCleanDescription": "EXIFメタデータを削除できない場合、画像を送信しません",
 	"repeatPassword": "パスワードを再入力",
@@ -4283,5 +4283,51 @@
 				"type": "String"
 			}
 		}
-	}
+	},
+	"both": "両方",
+	"continueAs": "…として続行",
+	"readReceiptsStyle": "既読表示のスタイル",
+	"readReceiptsCheckmarks": "チェックマーク",
+	"readReceiptsAvatars": "アバター",
+	"packUsage": "使用状況",
+	"useSoftIgnores": "ソフト無視を使用する",
+	"useSoftIgnoresDescription": "デフォルトでソフト無視（MSC4584）を使用します。再同期は不要ですが、他のクライアントと互換性がない場合があります。",
+	"softIgnoredUsers": "ソフト無視したユーザー",
+	"softIgnoreListDescription": "迷惑なユーザーをソフト無視できます。そのユーザーのメッセージは、アカウント全体でブロックすることなくこのデバイスで非表示になります。他のクライアントはまだこの機能に対応していない場合があります。",
+	"softIgnoreUsername": "ユーザー名をソフト無視",
+	"thereAreCountUsersSoftIgnored": "現在、{count}人のユーザーがソフト無視されています。",
+	"unignoreUser": "ユーザーの無視を解除",
+	"activityPrivacy": "アクティビティのプライバシー",
+	"activityPrivacyDescription": "現在のアクティビティ（ゲーム、音楽など）を他の人と共有できるアプリを制御します",
+	"shareActivity": "アクティビティを共有",
+	"shareActivityDescription": "ローカルアプリ（ゲーム、音楽プレーヤー）が、現在何をしているかを公開ステータスに更新できるようにします",
+	"richPresenceDefaultAllowNew": "新しいアプリをデフォルトで許可",
+	"richPresenceDefaultAllowDescription": "オフの場合、新しく接続されたアプリは、許可するまでアクティビティを共有できません",
+	"richPresenceApps": "アクセス権のあるアプリ",
+	"richPresenceNoApps": "まだ接続されているアプリはありません",
+	"richPresenceServerPort": "ポート {port} でアプリからの接続を待機中",
+	"hiddenMessage": "非表示のメッセージ",
+	"@both": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@useSoftIgnores": {},
+	"@useSoftIgnoresDescription": {},
+	"@softIgnoredUsers": {},
+	"@softIgnoreListDescription": {},
+	"@softIgnoreUsername": {},
+	"@thereAreCountUsersSoftIgnored": {
+		"type": "String",
+		"count": {}
+	},
+	"@unignoreUser": {},
+	"@richPresenceServerPort": {
+		"type": "String",
+		"placeholders": {
+			"port": {
+				"type": "int"
+			}
+		}
+	},
+	"@hiddenMessage": {}
 }

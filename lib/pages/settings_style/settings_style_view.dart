@@ -8,6 +8,7 @@ import 'package:extera_next/config/app_settings.dart';
 import 'package:extera_next/config/themes.dart';
 import 'package:extera_next/generated/l10n/l10n.dart';
 import 'package:extera_next/pages/chat/events/message.dart';
+import 'package:extera_next/pages/chat/events/read_receipt_style.dart';
 import 'package:extera_next/pages/chat/events/state_message.dart';
 import 'package:extera_next/utils/color_value.dart';
 import 'package:extera_next/utils/dummy_timeline.dart';
@@ -427,9 +428,9 @@ class SettingsStyleView extends StatelessWidget {
                                       children: [
                                         StateMessage(
                                           Event(
-                                            eventId: 'style_dummy',
+                                            eventId: EventId('style_dummy'),
                                             room: Room(
-                                              id: '!style_dummy',
+                                              id: RoomId('!style_dummy'),
                                               client: client,
                                             ),
                                             content: {'membership': 'join'},
@@ -442,7 +443,7 @@ class SettingsStyleView extends StatelessWidget {
                                         ),
                                         Message(
                                           Event(
-                                            eventId: 'style_dummy_1',
+                                            eventId: EventId('style_dummy_1'),
                                             content: {
                                               'msgtype': 'm.text',
                                               'body': L10n.of(
@@ -459,7 +460,7 @@ class SettingsStyleView extends StatelessWidget {
                                             status: .sent,
                                             type: EventTypes.Message,
                                             room: Room(
-                                              id: '!style_dummy',
+                                              id: RoomId('!style_dummy'),
                                               client: client,
                                             ),
                                           ),
@@ -485,7 +486,7 @@ class SettingsStyleView extends StatelessWidget {
                                         ),
                                         Message(
                                           Event(
-                                            eventId: 'style_dummy_2',
+                                            eventId: EventId('style_dummy_2'),
                                             content: {
                                               'msgtype': 'm.text',
                                               'body': L10n.of(
@@ -498,11 +499,13 @@ class SettingsStyleView extends StatelessWidget {
                                               ).settingsStyleMessage2,
                                             },
                                             originServerTs: DateTime.now(),
-                                            senderId: '@yuki:example.com',
+                                            senderId: UserId(
+                                              '@yuki:example.com',
+                                            ),
                                             status: .sent,
                                             type: EventTypes.Message,
                                             room: Room(
-                                              id: '!style_dummy',
+                                              id: RoomId('!style_dummy'),
                                               client: client,
                                             ),
                                           ),
@@ -528,7 +531,7 @@ class SettingsStyleView extends StatelessWidget {
                                         ),
                                         Message(
                                           Event(
-                                            eventId: 'style_dummy_3',
+                                            eventId: EventId('style_dummy_3'),
                                             content: {
                                               'msgtype': 'm.text',
                                               'body': L10n.of(
@@ -545,7 +548,7 @@ class SettingsStyleView extends StatelessWidget {
                                             status: .sent,
                                             type: EventTypes.Message,
                                             room: Room(
-                                              id: '!style_dummy',
+                                              id: RoomId('!style_dummy'),
                                               client: client,
                                             ),
                                           ),
@@ -625,6 +628,32 @@ class SettingsStyleView extends StatelessWidget {
                               _ => L10n.of(context).bubbleBothSided,
                             }),
                             onTap: controller.showBubbleSideSheet,
+                          ),
+                        ],
+                        if (controller.messageStyle == .bubbles) ...[
+                          const ListDivider(),
+                          ListTile(
+                            title: Text(L10n.of(context).readReceiptsStyle),
+                            trailing:
+                                ExpressiveSegmentedButton<ReadReceiptStyle>(
+                                  selected: controller.readReceiptStyle,
+                                  onSelectionChanged:
+                                      controller.setReadReceiptStyle,
+                                  segments: [
+                                    ExpressiveButtonSegment(
+                                      value: ReadReceiptStyle.checkmarks,
+                                      label: Text(
+                                        L10n.of(context).readReceiptsCheckmarks,
+                                      ),
+                                    ),
+                                    ExpressiveButtonSegment(
+                                      value: ReadReceiptStyle.avatars,
+                                      label: Text(
+                                        L10n.of(context).readReceiptsAvatars,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                           ),
                         ],
                         // SettingsSwitchListTile.adaptive(

@@ -6,6 +6,7 @@ import 'package:extera_next/config/app_config.dart';
 import 'package:extera_next/config/themes.dart';
 import 'package:extera_next/pages/chat/chat.dart';
 import 'package:extera_next/pages/chat/events/message.dart';
+import 'package:extera_next/utils/matrix_sdk_extensions/msc4584_soft_ignore.dart';
 import 'package:extera_next/utils/power_save_mode.dart';
 import 'package:extera_next/widgets/avatar.dart';
 import 'package:extera_next/widgets/matrix.dart';
@@ -27,10 +28,9 @@ class TypingIndicators extends StatelessWidget {
         final typingUsers = controller.room.typingUsers
           ..removeWhere(
             (u) =>
-                u.stateKey == Matrix.of(context).client.userID ||
-                Matrix.of(context).client.ignoredUsers.contains(
-                  u.stateKey,
-                ), // I've noticed that I still see typing indicators from ignored users
+                u.id == Matrix.of(context).client.userID ||
+                Matrix.of(context).client.ignoredUsers.contains(u.id) ||
+                Matrix.of(context).client.shouldHideSoftIgnoredUser(u.id),
           );
 
         return Container(

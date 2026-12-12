@@ -29,7 +29,7 @@ void main() {
       sqfliteFactory: databaseFactoryFfi,
     );
     room = Room(
-      id: '!avatar-change-test:example.org',
+      id: RoomId('!avatar-change-test:example.org'),
       client: Client('avatar_change_test', database: database),
     );
   });
@@ -41,12 +41,12 @@ void main() {
     required Map<String, dynamic> content,
     required Map<String, dynamic> unsigned,
   }) => Event(
-    eventId: '\$avatar-change',
+    eventId: EventId('\$avatar-change'),
     type: type,
     content: content,
     unsigned: unsigned,
     stateKey: '@alice:example.org',
-    senderId: '@alice:example.org',
+    senderId: UserId('@alice:example.org'),
     originServerTs: DateTime.fromMillisecondsSinceEpoch(1650000000000),
     room: room,
   );

@@ -128,7 +128,7 @@
 	"chatBackup": "Copia de seguridad de claves",
 	"pinCode": "Código PIN",
 	"@@locale": "es",
-	"@@last_modified": "2026-11-05T13:20:39.556Z",
+	"@@last_modified": "2026-12-04T14:01:04.155Z",
 	"chatBackupDescription": "La copia de seguridad de las claves está protegida con una clave de recuperación. Guárdala en un lugar seguro.",
 	"chatDetails": "Configuración del chat",
 	"chatHasBeenAddedToThisSpace": "El chat ha sido añadido a este espacio",
@@ -4283,5 +4283,51 @@
 				"type": "String"
 			}
 		}
-	}
+	},
+	"both": "Ambos",
+	"continueAs": "Continuar como...",
+	"readReceiptsStyle": "Estilo de confirmaciones de lectura",
+	"readReceiptsCheckmarks": "Marcas de verificación",
+	"readReceiptsAvatars": "Avatares",
+	"packUsage": "Uso",
+	"useSoftIgnores": "Usar ignoración suave",
+	"useSoftIgnoresDescription": "Usa la ignoración suave (MSC4584) de forma predeterminada. No requiere volver a sincronizar, pero puede ser incompatible con otros clientes.",
+	"softIgnoredUsers": "Usuarios con ignoración suave",
+	"softIgnoreListDescription": "Puedes ignorar suavemente a los usuarios que te molestan. Sus mensajes se ocultarán en este dispositivo sin bloquearlos en toda la cuenta. Puede que otros clientes aún no admitan esta función.",
+	"softIgnoreUsername": "Ignorar usuario suavemente",
+	"thereAreCountUsersSoftIgnored": "Ahora mismo hay {count} usuarios ignorados suavemente.",
+	"unignoreUser": "Dejar de ignorar usuario",
+	"activityPrivacy": "Privacidad de la actividad",
+	"activityPrivacyDescription": "Controla qué aplicaciones pueden compartir tu actividad actual (juegos, música, etc.) con otras personas",
+	"shareActivity": "Compartir tu actividad",
+	"shareActivityDescription": "Permite que las aplicaciones locales (juegos, reproductores de música) actualicen tu estado público con lo que estás haciendo ahora",
+	"richPresenceDefaultAllowNew": "Permitir nuevas aplicaciones de forma predeterminada",
+	"richPresenceDefaultAllowDescription": "Cuando está desactivado, las aplicaciones recién conectadas no podrán compartir actividad hasta que las permitas",
+	"richPresenceApps": "Aplicaciones con acceso",
+	"richPresenceNoApps": "Aún no se ha conectado ninguna aplicación",
+	"richPresenceServerPort": "A la espera de aplicaciones en el puerto {port}",
+	"hiddenMessage": "Mensaje oculto",
+	"@both": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@useSoftIgnores": {},
+	"@useSoftIgnoresDescription": {},
+	"@softIgnoredUsers": {},
+	"@softIgnoreListDescription": {},
+	"@softIgnoreUsername": {},
+	"@thereAreCountUsersSoftIgnored": {
+		"type": "String",
+		"count": {}
+	},
+	"@unignoreUser": {},
+	"@richPresenceServerPort": {
+		"type": "String",
+		"placeholders": {
+			"port": {
+				"type": "int"
+			}
+		}
+	},
+	"@hiddenMessage": {}
 }

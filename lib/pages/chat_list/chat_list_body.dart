@@ -37,7 +37,7 @@ class ChatListViewBody extends StatelessWidget {
     if (activeSpace != null) {
       return SpaceView(
         key: ValueKey(activeSpace),
-        spaceId: activeSpace,
+        spaceId: RoomId(activeSpace),
         onBack: controller.clearActiveSpace,
         onChatTab: (room) => controller.onChatTap(room),
         onChatContext: (room, context) =>
@@ -143,8 +143,7 @@ class ChatListViewBody extends StatelessWidget {
                                       userSearchResult
                                           .results[i]
                                           .userId
-                                          .localpart ??
-                                      L10n.of(context).unknownDevice,
+                                          .localpart,
                                   avatar: userSearchResult.results[i].avatarUrl,
                                   onPressed: () => showProfile(
                                     context: context,

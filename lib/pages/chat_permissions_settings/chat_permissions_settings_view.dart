@@ -116,7 +116,7 @@ class ChatPermissionsSettingsView extends StatelessWidget {
           ),
           _PermissionEntry(
             title: l10n.endPolls,
-            permissionKey: 'org.matrix.msc3381.poll.end',
+            permissionKey: EventTypes.PollEnd,
             category: 'events',
             isStateEvent: false,
           ),
@@ -285,7 +285,7 @@ class ChatPermissionsSettingsView extends StatelessWidget {
               final roomId = controller.roomId;
               final room = roomId == null
                   ? null
-                  : Matrix.of(context).client.getRoomById(roomId);
+                  : Matrix.of(context).client.getRoomById(RoomId(roomId));
               if (room == null) {
                 return Center(child: Text(L10n.of(context).noRoomsFound));
               }

@@ -14,7 +14,6 @@ import 'package:extera_next/utils/room_status_extension.dart';
 import 'package:extera_next/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:extera_next/widgets/future_loading_dialog.dart';
 import 'package:extera_next/widgets/hover_builder.dart';
-import 'package:extera_next/widgets/matrix.dart';
 
 import '../../config/themes.dart';
 import '../../utils/date_time_extension.dart';
@@ -67,7 +66,7 @@ typedef ChatListItemDeps = ({
   String? lastEventId,
   EventStatus? lastEventStatus,
   bool lastEventRedacted,
-  int receiptsCount,
+  bool hasReadReceipt,
   int notificationCount,
   int highlightCount,
   bool markedUnread,
@@ -123,7 +122,9 @@ class ChatListItem extends StatelessWidget {
       return const SizedBox.shrink();
     }
     final space = this.space;
-    final lastEvent = room.lastEvent;
+    final lastEvent = room.previewLastEvent;
+
+    final hasReadReceipt = room.hasPreviewReadReceipt(lastEvent);
 
     final deps = (
       theme: Theme.of(context),
@@ -139,7 +140,7 @@ class ChatListItem extends StatelessWidget {
       lastEventId: lastEvent?.eventId,
       lastEventStatus: lastEvent?.status,
       lastEventRedacted: lastEvent?.redacted ?? false,
-      receiptsCount: lastEvent?.receipts.length ?? 0,
+      hasReadReceipt: hasReadReceipt,
       notificationCount: room.notificationCount,
       highlightCount: room.highlightCount,
       markedUnread: room.markedUnread,
@@ -162,16 +163,22 @@ class ChatListItem extends StatelessWidget {
       hasOnForget: onForget != null,
     );
 
-    return _chatListItemTiles.get(room.id, deps, () => _buildTile(context));
+    return _chatListItemTiles.get(
+      room.id,
+      deps,
+      () => _buildTile(context, lastEvent, hasReadReceipt),
+    );
   }
 
-  Widget _buildTile(BuildContext context) {
-    final client = Matrix.of(context).client;
+  Widget _buildTile(
+    BuildContext context,
+    Event? lastEvent,
+    bool hasReadReceipt,
+  ) {
     final theme = Theme.of(context);
 
     final isMuted = room.pushRuleState != PushRuleState.notify;
     final typingText = room.getLocalizedTypingText(context);
-    final lastEvent = room.lastEvent;
     final ownMessage = lastEvent?.senderId == room.client.userID;
     final unread = room.isUnread;
     final directChatMatrixId = room.directChatMatrixID;
@@ -356,7 +363,7 @@ class ChatListItem extends StatelessWidget {
                 children: <Widget>[
                   if (typingText.isEmpty &&
                       ownMessage &&
-                      room.lastEvent?.status.isSending == true) ...[
+                      lastEvent?.status.isSending == true) ...[
                     const SizedBox(
                       width: 16,
                       height: 16,
@@ -412,7 +419,7 @@ class ChatListItem extends StatelessWidget {
                                     withSenderNamePrefix:
                                         (!isDirectChat ||
                                         directChatMatrixId !=
-                                            room.lastEvent?.senderId),
+                                            lastEvent.senderId),
                                   )
                                 : null,
                             initialData: lastEvent
@@ -431,17 +438,9 @@ class ChatListItem extends StatelessWidget {
                                 if (room.membership == Membership.join &&
                                     ownMessage)
                                   Icon(
-                                    lastEvent!.receipts
-                                            .where(
-                                              (receipt) =>
-                                                  room.directChatMatrixID ==
-                                                      null
-                                                  ? receipt.user.id !=
-                                                        client.userID!
-                                                  : receipt.user.id ==
-                                                        room.directChatMatrixID,
-                                            )
-                                            .isNotEmpty
+                                    lastEvent!.status == EventStatus.error
+                                        ? Icons.close
+                                        : hasReadReceipt
                                         ? Icons.done_all
                                         : Icons.done,
                                     size: 16,
@@ -477,8 +476,7 @@ class ChatListItem extends StatelessWidget {
                                       color: unread || room.hasNewMessages
                                           ? theme.colorScheme.onSurface
                                           : theme.colorScheme.outline,
-                                      decoration:
-                                          room.lastEvent?.redacted == true
+                                      decoration: lastEvent?.redacted == true
                                           ? TextDecoration.lineThrough
                                           : null,
                                     ),
@@ -497,7 +495,7 @@ class ChatListItem extends StatelessWidget {
                   ? room.membership == Membership.invite
                         ? IconButton(
                             tooltip: L10n.of(context).decline,
-                            icon: const Icon(Icons.delete_forever_outlined),
+                            icon: const Icon(Icons.close),
                             color: theme.colorScheme.error,
                             onPressed: () async {
                               final consent = await showOkCancelAlertDialog(

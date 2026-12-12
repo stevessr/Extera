@@ -15,6 +15,8 @@ import 'settings_emotes.dart';
 
 enum PopupMenuEmojiActions { import, export, migrateToStable }
 
+enum PackUsageSelection { sticker, emoticon, both }
+
 class EmotesSettingsView extends StatelessWidget {
   final EmotesSettingsController controller;
 
@@ -38,6 +40,15 @@ class EmotesSettingsView extends StatelessWidget {
     if (packKeys != null && packKeys.isEmpty) {
       packKeys.add('');
     }
+
+    final usages = controller.usages;
+    final packUsage = usages.contains(ImagePackUsage.sticker)
+        ? (usages.contains(ImagePackUsage.emoticon)
+              ? PackUsageSelection.both
+              : PackUsageSelection.sticker)
+        : (usages.contains(ImagePackUsage.emoticon)
+              ? PackUsageSelection.emoticon
+              : null);
 
     return Scaffold(
       appBar: AppBar(
@@ -231,44 +242,52 @@ class EmotesSettingsView extends StatelessWidget {
                               ),
                               const SizedBox(height: 8),
                             ],
-                            if (!controller.readonly &&
-                                imageKeys.isNotEmpty) ...[
-                              SwitchListTile.adaptive(
-                                title: Text(L10n.of(context).useAsEmoji),
-                                value: controller.packUses(
-                                  ImagePackUsage.emoticon,
-                                ),
-                                onChanged:
-                                    controller.packUses(
-                                          ImagePackUsage.emoticon,
-                                        ) &&
-                                        !controller.packUses(
-                                          ImagePackUsage.sticker,
-                                        )
-                                    ? null
-                                    : (_) => controller.togglePackUsage(
-                                        ImagePackUsage.emoticon,
+                            if (imageKeys.isNotEmpty) ...[
+                              ListTile(
+                                title: Text(L10n.of(context).packUsage),
+                                trailing: Material(
+                                  borderRadius: BorderRadius.circular(
+                                    AppConfig.borderRadius / 2,
+                                  ),
+                                  color: theme.colorScheme.surfaceContainerLow,
+                                  child: SizedBox(
+                                    width: 140,
+                                    child: DropdownButton<PackUsageSelection>(
+                                      isExpanded: true,
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8.0,
                                       ),
-                              ),
-                              const ListDivider(),
-                              SwitchListTile.adaptive(
-                                title: Text(L10n.of(context).useAsSticker),
-                                value: controller.packUses(
-                                  ImagePackUsage.sticker,
-                                ),
-                                onChanged:
-                                    controller.packUses(
-                                          ImagePackUsage.sticker,
-                                        ) &&
-                                        !controller.packUses(
-                                          ImagePackUsage.emoticon,
-                                        )
-                                    ? null
-                                    : (_) => controller.togglePackUsage(
-                                        ImagePackUsage.sticker,
+                                      borderRadius: BorderRadius.circular(
+                                        AppConfig.borderRadius / 2,
                                       ),
+                                      underline: const SizedBox.shrink(),
+                                      value: packUsage,
+                                      hint: Text(L10n.of(context).none),
+                                      items: PackUsageSelection.values
+                                          .map(
+                                            (usage) => DropdownMenuItem(
+                                              value: usage,
+                                              child: Text(
+                                                usage.localized(
+                                                  L10n.of(context),
+                                                ),
+                                              ),
+                                            ),
+                                          )
+                                          .toList(),
+                                      onChanged: controller.readonly
+                                          ? null
+                                          : (usage) {
+                                              if (usage == null) return;
+                                              controller.setPackUsage(
+                                                usage.usages,
+                                              );
+                                            },
+                                    ),
+                                  ),
+                                ),
                               ),
-                              const ListDivider(),
+                              const SizedBox(height: 16),
                             ],
                             if (!controller.readonly) ...[
                               Padding(
@@ -417,3 +436,27 @@ class _EmoteImage extends StatelessWidget {
 }
 
 class SubmitLineIntent extends Intent {}
+
+extension on PackUsageSelection {
+  String localized(L10n l10n) {
+    switch (this) {
+      case PackUsageSelection.sticker:
+        return l10n.useAsSticker;
+      case PackUsageSelection.emoticon:
+        return l10n.useAsEmoji;
+      case PackUsageSelection.both:
+        return l10n.both;
+    }
+  }
+
+  Set<ImagePackUsage> get usages {
+    switch (this) {
+      case PackUsageSelection.sticker:
+        return {ImagePackUsage.sticker};
+      case PackUsageSelection.emoticon:
+        return {ImagePackUsage.emoticon};
+      case PackUsageSelection.both:
+        return {ImagePackUsage.sticker, ImagePackUsage.emoticon};
+    }
+  }
+}

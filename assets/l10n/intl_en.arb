@@ -1511,6 +1511,11 @@
         "type": "String",
         "placeholders": {}
     },
+    "both": "Both",
+    "@both": {
+        "type": "String",
+        "placeholders": {}
+    },
     "noPasswordRecoveryDescription": "You have not added a way to recover your password yet.",
     "@noPasswordRecoveryDescription": {
         "type": "String",
@@ -3319,6 +3324,7 @@
     "oneOfYourDevicesIsNotVerified": "One of your devices is not verified",
     "noticeChatBackupDeviceVerification": "Note: When you connect all your devices to the key backup, they are automatically verified.",
     "continueText": "Continue",
+    "continueAs": "Continue as...",
     "welcomeText": "Hey Hey 👋 This is Extera. You can sign in to any homeserver, which is compatible with https://matrix.org. And then chat with anyone. It's a huge decentralized messaging network!",
     "blur": "Blur:",
     "opacity": "Opacity:",
@@ -3870,6 +3876,9 @@
     "interactiveVerification": "Interactive verification",
     "interactiveVerificationDescription": "If you are next to each other or communicate over a secure channel, then you may verify all devices at once.",
     "messageLayout": "Message layout",
+    "readReceiptsStyle": "Read receipts style",
+    "readReceiptsCheckmarks": "Check marks",
+    "readReceiptsAvatars": "Avatars",
     "bubblesLayout": "New Bubbles",
     "legacyBubblesLayout": "Bubbles",
     "modernLayout": "Modern",
@@ -4399,5 +4408,42 @@
         "placeholders": {
             "parentSpace": {"type": "String"}
         }
-    }
+    },
+    "packUsage": "Usage",
+    "useSoftIgnores": "Use soft ignores",
+    "@useSoftIgnores": {},
+    "useSoftIgnoresDescription": "Uses soft ignores (MSC4584) by default. It does not require re-syncing, but can be incompatible with other clients.",
+    "@useSoftIgnoresDescription": {},
+    "softIgnoredUsers": "Soft-ignored users",
+    "@softIgnoredUsers": {},
+    "softIgnoreListDescription": "You can soft-ignore users who are disturbing you. Their messages will be hidden on this device without blocking them account-wide. Other clients may not support this feature yet.",
+    "@softIgnoreListDescription": {},
+    "softIgnoreUsername": "Soft-ignore username",
+    "@softIgnoreUsername": {},
+    "thereAreCountUsersSoftIgnored": "Right now there are {count} users soft-ignored.",
+    "@thereAreCountUsersSoftIgnored": {
+        "type": "String",
+        "count": {}
+    },
+    "unignoreUser": "Unignore user",
+    "@unignoreUser": {},
+    "activityPrivacy": "Activity privacy",
+    "activityPrivacyDescription": "Control which apps can share your current activity (games, music, etc.) with other people",
+    "shareActivity": "Share your activity",
+    "shareActivityDescription": "Let local apps (games, music players) update your public status with what you are currently doing",
+    "richPresenceDefaultAllowNew": "Allow new apps by default",
+    "richPresenceDefaultAllowDescription": "When off, newly connected apps can't share activity until you allow them",
+    "richPresenceApps": "Apps with access",
+    "richPresenceNoApps": "No apps have connected yet",
+    "richPresenceServerPort": "Listening for apps on port {port}",
+    "@richPresenceServerPort": {
+        "type": "String",
+        "placeholders": {
+            "port": {
+                "type": "int"
+            }
+        }
+    },
+    "hiddenMessage": "Hidden message",
+    "@hiddenMessage": {}
 }

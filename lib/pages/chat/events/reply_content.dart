@@ -7,6 +7,7 @@ import 'package:extera_next/utils/animated_emoji.dart';
 import 'package:extera_next/utils/font_family.dart';
 import 'package:extera_next/utils/matrix_sdk_extensions/cached_localized_body.dart';
 import 'package:extera_next/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:extera_next/utils/matrix_sdk_extensions/msc4584_soft_ignore.dart';
 
 class ReplyContent extends StatelessWidget {
   final Event replyEvent;
@@ -32,6 +33,10 @@ class ReplyContent extends StatelessWidget {
     final displayEvent = timeline != null
         ? replyEvent.getDisplayEvent(timeline)
         : replyEvent;
+    final client = replyEvent.room.client;
+    final hideReplyContent =
+        AppSettings.useSoftIgnores.value &&
+        client.isSoftIgnoredUser(replyEvent.senderId);
     final fontSize =
         AppSettings.fontSizeFactor.value * AppSettings.messageFontSize.value;
 
@@ -76,41 +81,50 @@ class ReplyContent extends StatelessWidget {
           fit: .loose,
           child: Padding(
             padding: const .symmetric(horizontal: 6, vertical: 4),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                FutureBuilder<User?>(
-                  initialData: displayEvent.senderFromMemoryOrFallback,
-                  future: displayEvent.fetchSenderUserCached(),
-                  builder: (context, snapshot) {
-                    return Text(
-                      snapshot.data?.calcDisplayname() ??
-                          displayEvent.senderFromMemoryOrFallback
-                              .calcDisplayname(),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: textStyle.copyWith(fontWeight: FontWeight.bold),
-                    );
-                  },
-                ),
-                AnimatedEmojiText(
-                  displayEvent
-                      .calcLocalizedBodyFallbackCached(
-                        MatrixLocals(L10n.of(context)),
-                        withSenderNamePrefix: false,
-                        hideReply: true,
-                        plaintextBody: true,
-                      )
-                      .split('\n')
-                      .first,
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
-                  style: textStyle,
-                  fontSize: fontSize,
-                ),
-              ],
-            ),
+            child: hideReplyContent
+                ? Text(
+                    L10n.of(context).hiddenMessage,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyle.copyWith(fontStyle: FontStyle.italic),
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      FutureBuilder<User?>(
+                        initialData: displayEvent.senderFromMemoryOrFallback,
+                        future: displayEvent.fetchSenderUserCached(),
+                        builder: (context, snapshot) {
+                          return Text(
+                            snapshot.data?.calcDisplayname() ??
+                                displayEvent.senderFromMemoryOrFallback
+                                    .calcDisplayname(),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: textStyle.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          );
+                        },
+                      ),
+                      AnimatedEmojiText(
+                        displayEvent
+                            .calcLocalizedBodyFallbackCached(
+                              MatrixLocals(L10n.of(context)),
+                              withSenderNamePrefix: false,
+                              hideReply: true,
+                              plaintextBody: true,
+                            )
+                            .split('\n')
+                            .first,
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                        style: textStyle,
+                        fontSize: fontSize,
+                      ),
+                    ],
+                  ),
           ),
         ),
       ],

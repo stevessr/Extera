@@ -18,7 +18,7 @@ class _FailingDatabase implements DatabaseApi {
 const consentTitle = 'Open link in browser';
 
 Event makeEvent(Room room, String formattedBody) => Event(
-  eventId: '\$ev1',
+  eventId: EventId('\$ev1'),
   type: EventTypes.Message,
   originServerTs: DateTime.now(),
   content: {
@@ -28,7 +28,7 @@ Event makeEvent(Room room, String formattedBody) => Event(
     'formatted_body': formattedBody,
   },
   room: room,
-  senderId: '@other:example.invalid',
+  senderId: UserId('@other:example.invalid'),
 );
 
 Future<void> pumpContent(WidgetTester tester, Event event) async {
@@ -59,7 +59,7 @@ void main() {
       database: _FailingDatabase(),
       httpClient: MockClient((request) async => http.Response('{}', 404)),
     );
-    final room = Room(id: '!room:example.invalid', client: client);
+    final room = Room(id: RoomId('!room:example.invalid'), client: client);
     await pumpContent(
       tester,
       makeEvent(room, '<a href="https://example.com">https://example.com</a>'),
@@ -79,7 +79,7 @@ void main() {
       database: _FailingDatabase(),
       httpClient: MockClient((request) async => http.Response('{}', 404)),
     );
-    final room = Room(id: '!room:example.invalid', client: client);
+    final room = Room(id: RoomId('!room:example.invalid'), client: client);
     await pumpContent(tester, makeEvent(room, 'https://example.com'));
     final link = find.text('https://example.com');
     expect(link, findsOneWidget);
@@ -96,7 +96,7 @@ void main() {
       database: _FailingDatabase(),
       httpClient: MockClient((request) async => http.Response('{}', 404)),
     );
-    final room = Room(id: '!room:example.invalid', client: client);
+    final room = Room(id: RoomId('!room:example.invalid'), client: client);
     await pumpContent(
       tester,
       makeEvent(room, '<a href="https://example.com">line1<br>line2</a>'),

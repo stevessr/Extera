@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:extera_next/utils/matrix_sdk_extensions/msc4584_soft_ignore.dart';
+
 extension InterestingPresencesExtension on Client {
   Set<String> get interestingPresences {
     final allHeroes = rooms
@@ -8,7 +10,9 @@ extension InterestingPresencesExtension on Client {
         .fold(
           <String>{},
           (previousValue, element) => previousValue..addAll(element ?? {}),
-        );
+        )
+        .where((user) => !shouldHideSoftIgnoredUser(user))
+        .toSet();
     allHeroes.add(userID!);
     return allHeroes;
   }

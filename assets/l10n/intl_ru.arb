@@ -1510,6 +1510,11 @@
         "type": "String",
         "placeholders": {}
     },
+    "both": "Оба",
+    "@both": {
+        "type": "String",
+        "placeholders": {}
+    },
     "noPasswordRecoveryDescription": "Вы ещё не добавили способ восстановления пароля.",
     "@noPasswordRecoveryDescription": {
         "type": "String",
@@ -3294,6 +3299,7 @@
     "oneOfYourDevicesIsNotVerified": "Одно из ваших устройств не подтверждено",
     "noticeChatBackupDeviceVerification": "Примечание: Если вы подключите все свои устройства к резервному копированию ключей, они будут подтверждены автоматически.",
     "continueText": "Продолжить",
+    "continueAs": "Продолжить от имени...",
     "welcomeText": "Добро пожаловать в Extera - приложение для Matrix, огромной децентрализованной сети обмена сообщениями!",
     "blur": "Размытие:",
     "opacity": "Прозрачность:",
@@ -3922,6 +3928,9 @@
     "interactiveVerification": "Интерактивное подтверждение",
     "interactiveVerificationDescription": "Если вы находитесь рядом или общаетесь через надёжный канал связи, вы можете подтвердить все устройства.",
     "messageLayout": "Вид сообщений",
+    "readReceiptsStyle": "Вид прочтений",
+    "readReceiptsCheckmarks": "Галочки",
+    "readReceiptsAvatars": "Аватары",
     "bubblesLayout": "Новые пузыри",
     "legacyBubblesLayout": "Пузыри",
     "modernLayout": "Современный",
@@ -4344,5 +4353,22 @@
         "placeholders": {
             "parentSpace": {"type": "String"}
         }
-    }
+    },
+    "useSoftIgnores": "Использовать мягкий игнор",
+    "useSoftIgnoresDescription": "Использует мягкий игнор (MSC4584) по умолчанию. Не требует повторной синхронизации, но может быть несовместимо с другими клиентами.",
+    "softIgnoredUsers": "Мягко игнорируемые пользователи",
+    "softIgnoreListDescription": "Вы можете мягко игнорировать пользователей, которые вам мешают. Их сообщения будут скрыты на этом устройстве без полной блокировки аккаунта. Другие клиенты могут пока не поддерживать эту функцию.",
+    "softIgnoreUsername": "Мягко игнорировать пользователя",
+    "thereAreCountUsersSoftIgnored": "Сейчас мягко игнорируется {count} пользователей.",
+    "unignoreUser": "Не игнорировать пользователя",
+    "activityPrivacy": "Приватность активности",
+    "activityPrivacyDescription": "Управление тем, какие приложения могут делиться Вашей текущей активностью (игры, музыка и т. д.) с другими",
+    "shareActivity": "Делиться активностью",
+    "shareActivityDescription": "Разрешить приложениям (играм, проигрывателям) показывать в Вашем статусе, чем Вы сейчас занимаетесь",
+    "richPresenceDefaultAllowNew": "Разрешать новые приложения по умолчанию",
+    "richPresenceDefaultAllowDescription": "Если выключено, новые подключённые приложения не смогут делиться активностью, пока Вы их не разрешите",
+    "richPresenceApps": "Приложения с доступом",
+    "richPresenceNoApps": "Приложения ещё не подключались",
+    "richPresenceServerPort": "Ожидание приложений на порту {port}",
+    "hiddenMessage": "Сообщение скрыто"
 }

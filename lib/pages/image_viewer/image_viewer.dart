@@ -340,7 +340,7 @@ class ImageViewerController extends State<ImageViewer> {
           // include spaces that advertise this room as a child. Some homeservers
           // can temporarily expose only one side of the relation during sync.
           ...room.spaceParents
-              .map((parent) => client.getRoomById(parent.roomId ?? ''))
+              .map((parent) => client.getRoomById(RoomId(parent.roomId ?? '')))
               .whereType<Room>()
               .where((space) => space.isSpace),
           ...client.rooms.where(
@@ -431,22 +431,7 @@ class ImageViewerController extends State<ImageViewer> {
         room.getState(EventTypes.RoomMember, userId)?.content.copy() ??
         <String, Object?>{'membership': room.membership.name};
     content['avatar_url'] = mxc.toString();
-    await room.client.setRoomStateWithKey(
-      room.id,
-      EventTypes.RoomMember,
-      userId,
-      content,
-    );
-    // Local echo so the UI updates instantly instead of waiting for the
-    // sync round trip to deliver our own state change back.
-    room.setState(
-      StrippedStateEvent(
-        type: EventTypes.RoomMember,
-        senderId: userId,
-        stateKey: userId,
-        content: content,
-      ),
-    );
+    await room.setOwnMemberContent(content);
   }
 
   static const maxScaleFactor = 1.5;

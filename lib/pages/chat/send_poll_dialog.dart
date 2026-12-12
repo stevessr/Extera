@@ -3,6 +3,7 @@ import 'package:matrix/matrix.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:extera_next/generated/l10n/l10n.dart';
+import 'package:extera_next/utils/poll_events.dart';
 
 class SendPollDialog extends StatefulWidget {
   final Room room;
@@ -29,7 +30,7 @@ class SendPollDialogState extends State<SendPollDialog> {
     TextEditingController(),
   ];
   int _maxSelections = 1;
-  String _kind = 'org.matrix.msc3381.poll.disclosed';
+  String _kind = PollEvents.typeDisclosed;
 
   void _addAnswer() {
     setState(() {
@@ -70,32 +71,34 @@ class SendPollDialogState extends State<SendPollDialog> {
     }
 
     final pollContent = {
-      'org.matrix.msc3381.poll.start': {
+      PollEventContent.startContentKey: {
         'question': {
-          'org.matrix.msc1767.text': question,
-          'm.text': question,
-          'body': question,
-          'msgtype': 'm.text',
+          PollEventContent.mTextJsonKey: [
+            {'body': question},
+          ],
         },
         'answers': answers
             .map(
               (answer) => {
-                'id': const Uuid().v4(),
-                'org.matrix.msc1767.text': answer,
-                'm.text': answer,
+                'm.id': const Uuid().v4(),
+                PollEventContent.mTextJsonKey: [
+                  {'body': answer},
+                ],
               },
             )
             .toList(),
         'max_selections': _maxSelections,
         'kind': _kind,
       },
-      'org.matrix.msc1767.text': "$question\n${answers.join('\n')}",
+      PollEventContent.mTextJsonKey: [
+        {'body': "$question\n${answers.join('\n')}".trim()},
+      ],
     };
 
     try {
       final sentEventId = await widget.room.sendEvent(
         pollContent,
-        type: 'org.matrix.msc3381.poll.start',
+        type: PollEventContent.startType,
         inReplyTo: widget.replyEvent,
         threadLastEventId:
             widget.thread?.lastEvent != null &&
@@ -249,12 +252,12 @@ class SendPollDialogState extends State<SendPollDialog> {
                 showSelectedIcon: false, // Cleaner look for text-only segments
                 segments: [
                   ButtonSegment<String>(
-                    value: 'org.matrix.msc3381.poll.disclosed',
+                    value: PollEvents.typeDisclosed,
                     label: Text(l10n.publicPoll),
                     icon: const Icon(Icons.visibility_outlined),
                   ),
                   ButtonSegment<String>(
-                    value: 'org.matrix.msc3381.poll.undisclosed',
+                    value: PollEvents.typeUndisclosed,
                     label: Text(l10n.anonymousPoll),
                     icon: const Icon(Icons.visibility_off_outlined),
                   ),

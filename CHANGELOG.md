@@ -1,3 +1,15 @@
+## Extera 26.6.0
+- Translate into Czech (@silly_gander)
+- Fix twemoji eyes and watermelon (@marina)
+- Add soft-ignoring users
+- Use stable MSC3381 polls
+- Add support for receiving rich presence data from local apps (Data transport section from MSC4544)
+- Add option for viewing read receipts using avatars instead of check marks
+- Fix being unable to vote in some polls
+- Fix text color in public room dialog
+- Change some icons
+- Change some translations
+
 ## Extera 26.5.9
 - Add support for more languages (Finnish, Ukrainian, Polish, Turkish)
 - Use new group page for creating chats/subspaces in spaces

@@ -94,7 +94,7 @@ class SettingsChatController extends State<SettingsChat> {
       if (rooms == null) return;
 
       for (final roomEntry in rooms.entries) {
-        final room = client.getRoomById(roomEntry.key);
+        final room = client.getRoomById(RoomId(roomEntry.key));
         final referencedStateKeys = roomEntry.value;
         if (room == null || referencedStateKeys is! Map) continue;
 

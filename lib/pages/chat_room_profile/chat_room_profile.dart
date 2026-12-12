@@ -43,7 +43,8 @@ class ChatRoomProfileController extends State<ChatRoomProfile> {
   Future<Profile> get accountProfile =>
       _accountProfile ??= Matrix.of(context).client.fetchOwnProfile();
 
-  Room get room => Matrix.of(context).client.getRoomById(widget.roomId)!;
+  Room get room =>
+      Matrix.of(context).client.getRoomById(RoomId(widget.roomId))!;
 
   Map<String, dynamic> get _memberContent =>
       _overrideContent ??
@@ -174,7 +175,7 @@ class ChatRoomProfileController extends State<ChatRoomProfile> {
     });
     final result = await showFutureLoadingDialog(
       context: context,
-      future: () => _sendMemberState(content),
+      future: () => room.setOwnMemberContent(content),
     );
     if (result.error != null) return;
     if (mounted) {
@@ -182,27 +183,6 @@ class ChatRoomProfileController extends State<ChatRoomProfile> {
         _overrideContent = content;
       });
     }
-  }
-
-  Future<void> _sendMemberState(Map<String, dynamic> content) async {
-    final client = room.client;
-    final userId = client.userID!;
-    await client.setRoomStateWithKey(
-      room.id,
-      EventTypes.RoomMember,
-      userId,
-      content,
-    );
-    // Local echo so the UI updates instantly instead of waiting for the
-    // sync round trip to deliver our own state change back.
-    room.setState(
-      StrippedStateEvent(
-        type: EventTypes.RoomMember,
-        senderId: userId,
-        stateKey: userId,
-        content: content,
-      ),
-    );
   }
 
   @override

@@ -50,13 +50,18 @@ typedef _SpaceChildDeps = ({
   int notificationCount,
   int highlightCount,
   bool markedUnread,
+  EventId? previewId,
+  EventStatus? previewStatus,
+  bool previewRedacted,
+  bool hasReadReceipt,
+  String? typingText,
 });
 
 final MemoizedTileCache<_SpaceChildDeps, Widget> _spaceChildTiles =
     MemoizedTileCache(maxEntries: 512);
 
 class SpaceView extends StatefulWidget {
-  final String spaceId;
+  final RoomId spaceId;
 
   final void Function() onBack;
   final void Function(String spaceId) toParentSpace;
@@ -80,21 +85,26 @@ class SpaceView extends StatefulWidget {
 
 class _LastMessageSubtitle extends StatelessWidget {
   final Room joinedRoom;
-  final Client client;
+  final Event? lastEvent;
+  final bool hasReadReceipt;
+  final String typingText;
   final ThemeData theme;
 
   const _LastMessageSubtitle({
     required this.joinedRoom,
-    required this.client,
+    required this.lastEvent,
+    required this.hasReadReceipt,
+    required this.typingText,
     required this.theme,
   });
 
   @override
   Widget build(BuildContext context) {
-    final lastEvent = joinedRoom.lastEvent;
-    final ownMessage = lastEvent?.senderId == client.userID;
-    final isDirectChat = joinedRoom.directChatMatrixID != null;
-    final typingText = joinedRoom.getLocalizedTypingText(context);
+    final lastEvent = this.lastEvent;
+    final ownMessage =
+        lastEvent != null && lastEvent.senderId == joinedRoom.client.userID;
+    final directChatMatrixId = joinedRoom.directChatMatrixID;
+    final isDirectChat = directChatMatrixId != null;
     final unread = joinedRoom.isUnread;
     final needLastEventSender = lastEvent == null
         ? false
@@ -105,9 +115,7 @@ class _LastMessageSubtitle extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.center,
       children: <Widget>[
-        if (typingText.isEmpty &&
-            ownMessage &&
-            lastEvent?.status.isSending == true) ...[
+        if (typingText.isEmpty && ownMessage && lastEvent.status.isSending) ...[
           const SizedBox(
             width: 16,
             height: 16,
@@ -177,19 +185,11 @@ class _LastMessageSubtitle extends StatelessWidget {
                     spacing: 2,
                     children: [
                       if (joinedRoom.membership == Membership.join &&
-                          lastEvent?.senderId == client.userID)
+                          ownMessage)
                         Icon(
-                          lastEvent != null &&
-                                  lastEvent.receipts
-                                      .where(
-                                        (receipt) =>
-                                            joinedRoom.directChatMatrixID ==
-                                                null
-                                            ? receipt.user.id != client.userID!
-                                            : receipt.user.id ==
-                                                  joinedRoom.directChatMatrixID,
-                                      )
-                                      .isNotEmpty
+                          lastEvent.status == EventStatus.error
+                              ? Icons.close
+                              : hasReadReceipt
                               ? Icons.done_all
                               : Icons.done,
                           size: 16,
@@ -416,7 +416,7 @@ class _SpaceViewState extends State<SpaceView> {
     );
   }
 
-  void _showSpaceChildEditMenu(BuildContext posContext, String roomId) async {
+  void _showSpaceChildEditMenu(BuildContext posContext, RoomId roomId) async {
     final overlay =
         Overlay.of(posContext).context.findRenderObject() as RenderBox;
 
@@ -644,7 +644,7 @@ class _SpaceViewState extends State<SpaceView> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.delete_outlined),
+                    const Icon(Icons.logout_outlined),
                     const SizedBox(width: 12),
                     Text(L10n.of(context).leave),
                   ],
@@ -665,7 +665,7 @@ class _SpaceViewState extends State<SpaceView> {
                     .map((parent) {
                       final roomId = parent.roomId;
                       if (roomId == null) return null;
-                      return room.client.getRoomById(roomId);
+                      return room.client.getRoomById(RoomId(roomId));
                     })
                     .whereType<Room>()
                     .toList();
@@ -770,7 +770,7 @@ class _SpaceViewState extends State<SpaceView> {
                         if (joinedRoom?.membership == Membership.leave) {
                           joinedRoom = null;
                         }
-                        final client = Matrix.of(context).client;
+                        final preview = joinedRoom?.previewLastEvent;
                         final displayname =
                             item.name ??
                             item.canonicalAlias ??
@@ -795,6 +795,15 @@ class _SpaceViewState extends State<SpaceView> {
                           notificationCount: joinedRoom?.notificationCount ?? 0,
                           highlightCount: joinedRoom?.highlightCount ?? 0,
                           markedUnread: joinedRoom?.markedUnread ?? false,
+                          previewId: preview?.eventId,
+                          previewStatus: preview?.status,
+                          previewRedacted: preview?.redacted ?? false,
+                          hasReadReceipt:
+                              joinedRoom?.hasPreviewReadReceipt(preview) ??
+                              false,
+                          typingText: joinedRoom?.getLocalizedTypingText(
+                            context,
+                          ),
                         );
                         return _spaceChildTiles.get(item.roomId, deps, () {
                           final avatarUrl = deps.avatarUrl;
@@ -909,7 +918,9 @@ class _SpaceViewState extends State<SpaceView> {
                                       ? null
                                       : _LastMessageSubtitle(
                                           joinedRoom: joinedRoom,
-                                          client: client,
+                                          lastEvent: preview,
+                                          hasReadReceipt: deps.hasReadReceipt,
+                                          typingText: deps.typingText ?? '',
                                           theme: theme,
                                         ),
                                 ),

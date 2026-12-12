@@ -35,6 +35,10 @@ enum AppSettings<T> {
     'xyz.extera.bubbleSide',
     'both',
   ), // oneSide | adaptive | both
+  readReceiptsStyle<String>(
+    'xyz.extera.readReceiptsStyle',
+    'checkmarks',
+  ), // checkmarks | avatars
 
   chatFilter<String>('xyz.extera.chatFilter', ''),
   uiFont<String>('xyz.extera.uiFont', 'Roboto'),
@@ -67,6 +71,7 @@ enum AppSettings<T> {
     'xyz.extera.next.useExperimentalGalleries',
     false,
   ),
+  useSoftIgnores<bool>('xyz.extera.next.useSoftIgnores', false),
   livekitServerUrl<String>('xyz.extera.livekit_server_url', ''),
   applicationName<String>('xyz.extera.app_name', 'Extera'),
   logoUrl<String>('xyz.extera.logo_url', 'https://extera.xyz/logo.svg'),
@@ -134,6 +139,15 @@ enum AppSettings<T> {
     true,
   ),
   ringtone<String>('xyz.extera.next.ringtone', 'system'),
+  richPresenceEnabled<bool>('xyz.extera.next.richPresenceEnabled', false),
+  richPresenceDefaultAllow<bool>(
+    'xyz.extera.next.richPresenceDefaultAllow',
+    false,
+  ),
+  richPresenceAppPolicies<String>(
+    'xyz.extera.next.richPresenceAppPolicies',
+    '{}',
+  ),
   audioRecordingNumChannels<int>('audioRecordingNumChannels', 1),
   audioRecordingAutoGain<bool>('audioRecordingAutoGain', true),
   audioRecordingEchoCancel<bool>('audioRecordingEchoCancel', false),

@@ -72,10 +72,11 @@ class _PeopleViewState extends State<PeopleView> {
 
   Widget _buildProfileItem(
     BuildContext context,
-    String userId,
+    String rawUserId,
     CachedProfileInformation? profile,
   ) {
     final client = Matrix.of(context).client;
+    final userId = UserId(rawUserId);
     final directChatId = client.getDirectChatFromUserId(userId);
 
     return InkWell(

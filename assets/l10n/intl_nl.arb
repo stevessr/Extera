@@ -1,6 +1,6 @@
 {
 	"@@locale": "nl",
-	"@@last_modified": "2026-11-05T13:20:48.643Z",
+	"@@last_modified": "2026-12-04T14:01:19.579Z",
 	"@choicesSelected": {
 		"type": "String",
 		"placeholders": {
@@ -4283,5 +4283,51 @@
 				"type": "String"
 			}
 		}
-	}
+	},
+	"both": "Beide",
+	"continueAs": "Doorgaan als...",
+	"readReceiptsStyle": "Stijl leesbevestigingen",
+	"readReceiptsCheckmarks": "Vinkjes",
+	"readReceiptsAvatars": "Avatars",
+	"packUsage": "Gebruik",
+	"useSoftIgnores": "Gebruik zachte negeringen",
+	"useSoftIgnoresDescription": "Gebruikt standaard zachte negeringen (MSC4584). Dit vereist geen hersynchronisatie, maar kan incompatibel zijn met andere clients.",
+	"softIgnoredUsers": "Zacht genegeerde gebruikers",
+	"softIgnoreListDescription": "Je kunt gebruikers die je storen zacht negeren. Hun berichten worden op dit apparaat verborgen zonder hen accountbreed te blokkeren. Andere clients ondersteunen deze functie mogelijk nog niet.",
+	"softIgnoreUsername": "Gebruikersnaam zacht negeren",
+	"thereAreCountUsersSoftIgnored": "Momenteel worden {count} gebruikers zacht genegeerd.",
+	"unignoreUser": "Gebruiker niet meer negeren",
+	"activityPrivacy": "Activiteitsprivacy",
+	"activityPrivacyDescription": "Bepaal welke apps je huidige activiteit (games, muziek, enz.) met anderen kunnen delen",
+	"shareActivity": "Deel je activiteit",
+	"shareActivityDescription": "Laat lokale apps (games, muziekspelers) je openbare status bijwerken met waar je momenteel mee bezig bent",
+	"richPresenceDefaultAllowNew": "Nieuwe apps standaard toestaan",
+	"richPresenceDefaultAllowDescription": "Als dit uit staat, kunnen nieuw verbonden apps geen activiteit delen totdat je ze toestaat",
+	"richPresenceApps": "Apps met toegang",
+	"richPresenceNoApps": "Er zijn nog geen apps verbonden",
+	"richPresenceServerPort": "Luistert naar apps op poort {port}",
+	"hiddenMessage": "Verborgen bericht",
+	"@both": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@useSoftIgnores": {},
+	"@useSoftIgnoresDescription": {},
+	"@softIgnoredUsers": {},
+	"@softIgnoreListDescription": {},
+	"@softIgnoreUsername": {},
+	"@thereAreCountUsersSoftIgnored": {
+		"type": "String",
+		"count": {}
+	},
+	"@unignoreUser": {},
+	"@richPresenceServerPort": {
+		"type": "String",
+		"placeholders": {
+			"port": {
+				"type": "int"
+			}
+		}
+	},
+	"@hiddenMessage": {}
 }

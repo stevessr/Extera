@@ -1594,11 +1594,11 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: cd2a24887001efff64ed12a78aaaae892b81ed22
-      resolved-ref: cd2a24887001efff64ed12a78aaaae892b81ed22
+      ref: "8588e67eda3c808ecf6265068b47eb1274baa675"
+      resolved-ref: "8588e67eda3c808ecf6265068b47eb1274baa675"
       url: "https://github.com/stevessr/matrix-dart-sdk.git"
     source: git
-    version: "18.0.0"
+    version: "20.0.0"
   meta:
     dependency: transitive
     description:

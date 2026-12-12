@@ -33,7 +33,8 @@ class ThreadPage extends StatefulWidget {
 class _ThreadPageState extends State<ThreadPage> {
   late final Future<Thread?> _threadFuture = _resolveThread();
 
-  Room? get _room => Matrix.of(context).client.getRoomById(widget.roomId);
+  Room? get _room =>
+      Matrix.of(context).client.getRoomById(RoomId(widget.roomId));
 
   /// Looks up the thread to display.
   ///
@@ -53,7 +54,7 @@ class _ThreadPageState extends State<ThreadPage> {
       final stored = (await room.getThreads())[rootEventId];
       if (stored != null) return room.threads[rootEventId] = stored;
 
-      final rootEvent = await room.getEventById(rootEventId);
+      final rootEvent = await room.getEventById(EventId(rootEventId));
       if (rootEvent == null) return null;
       return room.threads[rootEventId] = await room.getThread(rootEvent);
     } catch (e, s) {
@@ -172,7 +173,7 @@ class _ThreadChatController extends ChatController {
     // post a threaded receipt for the latest synced thread event explicitly.
     _threadReadMarkerFuture = currentTimeline
         .setReadMarker(
-          eventId: eventId,
+          eventId: EventId(eventId),
           public: shouldSendPublicReadReceipts(room.client, roomId),
         )
         .then((_) {

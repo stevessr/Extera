@@ -5,9 +5,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:extera_next/config/app_settings.dart';
 import 'package:extera_next/config/localizations.dart';
 import 'package:extera_next/generated/l10n/l10n.dart';
 import 'package:extera_next/pages/chat_list/chat_list_item.dart';
+import 'package:extera_next/utils/matrix_sdk_extensions/msc4584_soft_ignore.dart';
 import 'package:extera_next/widgets/matrix.dart';
 
 class _FailingDatabase implements DatabaseApi {
@@ -25,21 +27,25 @@ class _TestClient extends Client {
       );
 
   @override
-  String? get userID => '@self:example.invalid';
+  UserId get userID => const UserId('@self:example.invalid');
 }
 
 Room _room(Client client) {
-  final room = Room(id: '!room:example.invalid', client: client)
-    ..summary = RoomSummary.fromJson({
+  final room = Room(
+    id: RoomId('!room:example.invalid'),
+    client: client,
+    summary: RoomSummary.fromJson({
       'm.heroes': ['@alice:example.invalid'],
       'm.joined_member_count': 2,
-    });
+    }),
+  );
   // Named room so the hero-user FutureBuilder path stays dormant.
+  // ignore: invalid_use_of_internal_member
   room.setState(
     StrippedStateEvent(
       type: EventTypes.RoomName,
       stateKey: '',
-      senderId: '@alice:example.invalid',
+      senderId: UserId('@alice:example.invalid'),
       content: {'name': 'Test Room'},
     ),
   );
@@ -47,7 +53,7 @@ Room _room(Client client) {
 }
 
 Future<void> _pumpItem(WidgetTester tester, Client client, Room room) async {
-  final store = await SharedPreferences.getInstance();
+  final store = await AppSettings.init(loadWebConfigFile: false);
   await tester.pumpWidget(
     Matrix(
       clients: [client],
@@ -81,6 +87,44 @@ void main() {
     expect(identical(tileBefore, tileAfter), isTrue);
   });
 
+  testWidgets('soft ignore invalidates a cached preview', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final store = await AppSettings.init(loadWebConfigFile: false);
+    await store.setBool(AppSettings.useSoftIgnores.key, true);
+    addTearDown(() => store.remove(AppSettings.useSoftIgnores.key));
+    final client = _TestClient();
+    final room = _room(client);
+    const user = UserId('@alice:example.invalid');
+    // ignore: invalid_use_of_internal_member
+    room.setState(
+      StrippedStateEvent(
+        type: EventTypes.RoomMember,
+        stateKey: user,
+        senderId: user,
+        content: {'membership': 'join', 'displayname': 'Alice'},
+      ),
+    );
+    // ignore: invalid_use_of_internal_member
+    room.lastEvent = Event(
+      room: room,
+      eventId: EventId(r'$preview'),
+      senderId: user,
+      type: EventTypes.Message,
+      originServerTs: DateTime.now(),
+      content: {'msgtype': MessageTypes.Text, 'body': 'Preview text'},
+    );
+    await _pumpItem(tester, client, room);
+    expect(find.textContaining('Preview text'), findsOneWidget);
+    client.accountData[softIgnoreEventType] = BasicEvent(
+      type: softIgnoreEventType,
+      content: {
+        'users': {user: 'ignore'},
+      },
+    );
+    await _pumpItem(tester, client, room);
+    expect(find.textContaining('Preview text'), findsNothing);
+  });
+
   testWidgets('rebuilds the tile when the notification count changes', (
     tester,
   ) async {
@@ -91,6 +135,8 @@ void main() {
     await _pumpItem(tester, client, room);
     final tileBefore = tester.widget<ListTile>(find.byType(ListTile));
 
+    // Simulate an unread-count sync without a homeserver.
+    // ignore: invalid_use_of_internal_member
     room.notificationCount += 1;
     await _pumpItem(tester, client, room);
     final tileAfter = tester.widget<ListTile>(find.byType(ListTile));
@@ -107,11 +153,12 @@ void main() {
     expect(find.text('Test Room'), findsOneWidget);
     final tileBefore = tester.widget<ListTile>(find.byType(ListTile));
 
+    // ignore: invalid_use_of_internal_member
     room.setState(
       StrippedStateEvent(
         type: EventTypes.RoomName,
         stateKey: '',
-        senderId: '@alice:example.invalid',
+        senderId: UserId('@alice:example.invalid'),
         content: {'name': 'Renamed Room'},
       ),
     );

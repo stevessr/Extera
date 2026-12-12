@@ -4,7 +4,6 @@ import 'package:matrix/matrix.dart';
 import 'package:extera_next/config/app_config.dart';
 import 'package:extera_next/generated/l10n/l10n.dart';
 import 'package:extera_next/utils/adaptive_bottom_sheet.dart';
-import 'package:extera_next/utils/poll_events.dart';
 import 'package:extera_next/widgets/avatar.dart';
 import 'package:extera_next/widgets/list_divider.dart';
 
@@ -18,10 +17,8 @@ Future<void> showPollResultsDialog(
   Event pollEvent, {
   Timeline? timeline,
 }) async {
-  final content =
-      pollEvent.content[PollEvents.pollStart] as Map<String, dynamic>;
-  final kind = content['kind'] as String?;
-  final isDisclosed = kind == 'org.matrix.msc3381.poll.disclosed';
+  final pollContent = pollEvent.parsedPollEventContent.pollStartContent;
+  final isDisclosed = pollContent.kind == PollKind.disclosed;
 
   // Check if poll has ended
   if (timeline != null) {
@@ -55,8 +52,6 @@ Future<void> showPollResultsDialog(
     });
   }
 
-  final List<dynamic> answers = content['answers'] ?? [];
-
   if (!context.mounted) return;
 
   showAdaptiveBottomSheet(
@@ -64,7 +59,7 @@ Future<void> showPollResultsDialog(
     useRootNavigator: false,
     builder: (context) => _PollResultsDialog(
       pollEvent: pollEvent,
-      answers: answers,
+      answers: pollContent.answers,
       pollResults: results,
       pollVoters: voters,
       showVoters: shouldShowVoters,
@@ -75,7 +70,7 @@ Future<void> showPollResultsDialog(
 
 class _PollResultsDialog extends StatelessWidget {
   final Event pollEvent;
-  final List<dynamic> answers;
+  final List<PollAnswer> answers;
   final Map<String, int> pollResults;
   final Map<String, List<String>> pollVoters;
   final bool showVoters;
@@ -103,13 +98,9 @@ class _PollResultsDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final content =
-        pollEvent.content[PollEvents.pollStart] as Map<String, dynamic>;
-    final question =
-        content['question']?['m.text'] as String? ??
-        content['question']?['org.matrix.msc1767.text'] as String? ??
-        content['question']?['body'] as String? ??
-        'Poll';
+    final questionText =
+        pollEvent.parsedPollEventContent.pollStartContent.question.mText;
+    final question = questionText.isEmpty ? 'Poll' : questionText;
 
     return Scaffold(
       appBar: AppBar(
@@ -174,12 +165,10 @@ class _PollResultsDialog extends StatelessWidget {
               itemCount: answers.length,
               itemBuilder: (context, index) {
                 final answer = answers[index];
-                final answerMap = answer as Map<String, dynamic>;
-                final answerId = answerMap['id'] as String;
-                final answerText =
-                    answerMap['m.text'] as String? ??
-                    answerMap['org.matrix.msc1767.text'] as String? ??
-                    'Answer';
+                final answerId = answer.id;
+                final answerText = answer.mText.isEmpty
+                    ? 'Answer'
+                    : answer.mText;
                 final voteCount = pollResults[answerId] ?? 0;
                 final percentage = _getPercentage(answerId);
                 final voterIds = pollVoters[answerId] ?? [];
@@ -254,7 +243,9 @@ class _PollResultsDialog extends StatelessWidget {
                               runSpacing: 8,
                               children: voterIds.map((userId) {
                                 return FutureBuilder<User?>(
-                                  future: pollEvent.room.requestUser(userId),
+                                  future: pollEvent.room.requestUser(
+                                    UserId(userId),
+                                  ),
                                   builder: (context, snapshot) {
                                     final user = snapshot.data;
                                     final displayName =

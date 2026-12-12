@@ -137,6 +137,7 @@ abstract class ClientManager {
         EventTypes.CallHangup,
         EventTypes.GroupCallMember,
         PollEvents.pollStart,
+        PollEvents.pollStartUnstable,
       },
       logLevel: kReleaseMode ? Level.warning : Level.verbose,
       database: await flutterMatrixSdkDatabaseBuilder(clientName),

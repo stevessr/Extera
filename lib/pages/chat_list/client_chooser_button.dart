@@ -139,7 +139,7 @@ class ClientChooserButton extends StatelessWidget {
                       Expanded(
                         child: Text(
                           snapshot.data?.displayName ??
-                              client.userID!.localpart!,
+                              client.userID!.localpart,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),

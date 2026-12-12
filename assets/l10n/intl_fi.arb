@@ -128,7 +128,7 @@
 	"yourChatBackupHasBeenSetUp": "Avainvarmuuskopiosi on määritetty.",
 	"chatBackup": "Avainvarmuuskopio",
 	"@@locale": "fi",
-	"@@last_modified": "2026-11-05T13:55:08.460Z",
+	"@@last_modified": "2026-12-04T14:02:49.460Z",
 	"chatBackupDescription": "Vanhat viestisi on suojattu palautusavaimella. Varmista, ettet menetä sitä.",
 	"chatDetails": "Keskustelun tiedot",
 	"chatHasBeenAddedToThisSpace": "Keskustelu on lisätty tähän tilaan",
@@ -4282,5 +4282,51 @@
 				"type": "String"
 			}
 		}
-	}
+	},
+	"both": "Molemmat",
+	"continueAs": "Jatka käyttäjänä...",
+	"readReceiptsStyle": "Lukukuittausten tyyli",
+	"readReceiptsCheckmarks": "Valintamerkit",
+	"readReceiptsAvatars": "Avatarit",
+	"packUsage": "Käyttö",
+	"useSoftIgnores": "Käytä pehmeää ignorointia",
+	"useSoftIgnoresDescription": "Käyttää oletuksena pehmeää ignorointia (MSC4584). Se ei vaadi uudelleensynkronointia, mutta voi olla yhteensopimaton muiden asiakasohjelmien kanssa.",
+	"softIgnoredUsers": "Pehmeästi ignoroidut käyttäjät",
+	"softIgnoreListDescription": "Voit pehmeästi ignoroida käyttäjiä, jotka häiritsevät sinua. Heidän viestinsä piilotetaan tällä laitteella estämättä heitä koko tilillä. Muut asiakasohjelmat eivät välttämättä vielä tue tätä ominaisuutta.",
+	"softIgnoreUsername": "Pehmeästi ignoroitava käyttäjänimi",
+	"thereAreCountUsersSoftIgnored": "Tällä hetkellä pehmeästi ignoroituja käyttäjiä on {count}.",
+	"unignoreUser": "Lopeta käyttäjän ignorointi",
+	"activityPrivacy": "Aktiivisuuden yksityisyys",
+	"activityPrivacyDescription": "Hallitse, mitkä sovellukset voivat jakaa nykyisen aktiivisuutesi (pelit, musiikki jne.) muiden ihmisten kanssa.",
+	"shareActivity": "Jaa aktiivisuutesi",
+	"shareActivityDescription": "Salli paikallisten sovellusten (pelien, musiikkisoittimien) päivittää julkisen tilasi kertomaan, mitä teet juuri nyt.",
+	"richPresenceDefaultAllowNew": "Salli uudet sovellukset oletuksena",
+	"richPresenceDefaultAllowDescription": "Kun tämä on pois päältä, äskettäin yhdistetyt sovellukset eivät voi jakaa aktiivisuutta ennen kuin sallit ne.",
+	"richPresenceApps": "Sovellukset, joilla on käyttöoikeus",
+	"richPresenceNoApps": "Sovelluksia ei ole vielä yhdistetty.",
+	"richPresenceServerPort": "Kuunnellaan sovelluksia portilla {port}",
+	"hiddenMessage": "Piilotettu viesti",
+	"@both": {
+		"type": "String",
+		"placeholders": {}
+	},
+	"@useSoftIgnores": {},
+	"@useSoftIgnoresDescription": {},
+	"@softIgnoredUsers": {},
+	"@softIgnoreListDescription": {},
+	"@softIgnoreUsername": {},
+	"@thereAreCountUsersSoftIgnored": {
+		"type": "String",
+		"count": {}
+	},
+	"@unignoreUser": {},
+	"@richPresenceServerPort": {
+		"type": "String",
+		"placeholders": {
+			"port": {
+				"type": "int"
+			}
+		}
+	},
+	"@hiddenMessage": {}
 }
