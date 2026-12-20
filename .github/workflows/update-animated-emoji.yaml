@@ -36,7 +36,7 @@ jobs:
 
       - name: Regenerate animated emoji metadata
         run: |
-          dart run tool/generate_animated_emoji.dart
+          dart tool/generate_animated_emoji.dart
           dart format lib/config/animated_emoji_data.dart
 
       - name: Detect metadata changes

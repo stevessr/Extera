@@ -56,4 +56,6 @@ runs:
 
     - name: Download animated emoji
       shell: bash
-      run: dart run tool/download_animated_emoji.dart
+      # Avoid "dart run" so pure-Dart asset tools do not trigger native build
+      # hooks (e.g. cnativeapi requiring GTK/X11 headers on Linux runners).
+      run: dart tool/download_animated_emoji.dart
