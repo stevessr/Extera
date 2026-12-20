@@ -18,6 +18,7 @@ import 'package:extera_next/utils/font_family.dart';
 import 'package:extera_next/utils/katex_fonts.dart';
 import 'package:extera_next/utils/latex_renderer.dart';
 import 'package:extera_next/widgets/avatar.dart';
+import 'package:extera_next/widgets/matrix.dart';
 import 'package:extera_next/widgets/message_selection_area.dart';
 import 'package:extera_next/widgets/mxc_image.dart';
 
@@ -25,7 +26,7 @@ import '../../../utils/url_launcher.dart';
 
 class HtmlMessage extends StatefulWidget {
   final String html;
-  final Room room;
+  final Room? room;
   final Color textColor;
   final double fontSize;
   final TextStyle linkStyle;
@@ -45,7 +46,7 @@ class HtmlMessage extends StatefulWidget {
   const HtmlMessage({
     super.key,
     required this.html,
-    required this.room,
+    this.room,
     required this.fontSize,
     required this.linkStyle,
     this.textColor = Colors.black,
@@ -169,7 +170,7 @@ class _HtmlMessageState extends State<HtmlMessage> {
   int _spoilerCounter = 0;
 
   String get html => widget.html;
-  Room get room => widget.room;
+  Room? get room => widget.room;
   Color get textColor => widget.textColor;
   double get fontSize => widget.fontSize;
   TextStyle get linkStyle => widget.linkStyle;
@@ -281,7 +282,11 @@ class _HtmlMessageState extends State<HtmlMessage> {
 
     if (node is! dom.Element ||
         !HtmlMessage.allowedHtmlTags.contains(node.localName)) {
-      var text = node.text ?? '';
+      final raw = node.text ?? '';
+
+      final text = raw.trim().isEmpty && raw.contains('\n')
+        ? ''
+        : raw.replaceAll(RegExp(r'\s+'), ' ');
 
       final parentTag = node.parent?.localName;
       if (const {
@@ -296,9 +301,6 @@ class _HtmlMessageState extends State<HtmlMessage> {
           text.trim().isEmpty) {
         return const TextSpan();
       }
-
-      text = text.replaceAll(RegExp(r'\s+'), ' ');
-      if (text.isEmpty) return const TextSpan();
 
       return insideAnchor
           ? TextSpan(
@@ -318,6 +320,16 @@ class _HtmlMessageState extends State<HtmlMessage> {
             ?.primaryIdentifier;
         if (matrixId != null) {
           if (matrixId.sigil == '@') {
+            final room = this.room;
+            // Without a room the user cannot be resolved, render a plain link.
+            if (room == null) {
+              return WidgetSpan(
+                child: GestureDetector(
+                  onTap: () => onOpen(LinkableElement(matrixId, href)),
+                  child: Text(matrixId, style: linkStyle),
+                ),
+              );
+            }
             final user = room.unsafeGetUserFromMemoryOrFallback(
               UserId(matrixId),
             );
@@ -334,9 +346,10 @@ class _HtmlMessageState extends State<HtmlMessage> {
             );
           }
           if (matrixId.sigil == '#' || matrixId.sigil == '!') {
+            final client = this.room?.client ?? Matrix.of(context).client;
             final room = matrixId.sigil == '!'
-                ? this.room.client.getRoomById(RoomId(matrixId))
-                : this.room.client.getRoomByAlias(RoomAlias(matrixId));
+                ? client.getRoomById(RoomId(matrixId))
+                : client.getRoomByAlias(RoomAlias(matrixId));
             return WidgetSpan(
               child: MatrixPill(
                 name: room?.getLocalizedDisplayname() ?? matrixId,

@@ -44,19 +44,14 @@ extension RoomStatusExtension on Room {
   }
 
   /// The newest event that should be previewed in the chat list.
+  ///
+  /// The SDK does not expose a synchronous room timeline, so only the last
+  /// event is considered; a soft ignored sender yields no preview.
   Event? get previewLastEvent {
     final lastEvent = this.lastEvent;
     if (lastEvent == null ||
         !client.shouldHideSoftIgnoredUser(lastEvent.senderId)) {
       return lastEvent;
-    }
-    final events = timeline?.events;
-    if (events == null) return null;
-    for (final event in events) {
-      if (event.isVisibleInGui &&
-          !client.shouldHideSoftIgnoredUser(event.senderId)) {
-        return event;
-      }
     }
     return null;
   }

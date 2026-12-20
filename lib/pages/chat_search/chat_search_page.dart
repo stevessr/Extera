@@ -14,6 +14,14 @@ class ChatSearchPage extends StatefulWidget {
   ChatSearchController createState() => ChatSearchController();
 }
 
+List<Event> _mergeSearchResults(List<Event>? previous, List<Event> found) {
+  final seen = <String>{};
+  return [
+    ...?previous?.where((event) => seen.add(event.eventId)),
+    ...found.where((event) => seen.add(event.eventId)),
+  ];
+}
+
 class ChatSearchController extends State<ChatSearchPage>
     with SingleTickerProviderStateMixin {
   Room? get room =>
@@ -62,7 +70,10 @@ class ChatSearchController extends State<ChatSearchPage>
             limit: 32,
           )
           .map(
-            (result) => ([...?previousSearchResult, ...result.$1], result.$2),
+            (result) => (
+              _mergeSearchResults(previousSearchResult, result.$1),
+              result.$2,
+            ),
           )
           .asBroadcastStream();
     });
@@ -86,7 +97,10 @@ class ChatSearchController extends State<ChatSearchPage>
             limit: 32,
           )
           .map(
-            (result) => ([...?previousSearchResult, ...result.$1], result.$2),
+            (result) => (
+              _mergeSearchResults(previousSearchResult, result.$1),
+              result.$2,
+            ),
           )
           .asBroadcastStream();
     });
@@ -110,7 +124,10 @@ class ChatSearchController extends State<ChatSearchPage>
             limit: 32,
           )
           .map(
-            (result) => ([...?previousSearchResult, ...result.$1], result.$2),
+            (result) => (
+              _mergeSearchResults(previousSearchResult, result.$1),
+              result.$2,
+            ),
           )
           .asBroadcastStream();
     });
@@ -142,6 +159,7 @@ class ChatSearchController extends State<ChatSearchPage>
     tabController.removeListener(_onTabChanged);
     tabController.dispose();
     searchController.dispose();
+    timeline?.cancelSubscriptions();
     super.dispose();
   }
 

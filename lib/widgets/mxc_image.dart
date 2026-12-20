@@ -276,6 +276,7 @@ class _MxcImageState extends State<MxcImage> {
               filterQuality: widget.isThumbnail
                   ? FilterQuality.low
                   : FilterQuality.medium,
+              cacheWidth: _cacheDimensionFor(widget.width, context),
               errorBuilder: _imageError,
             ),
     );
@@ -360,6 +361,18 @@ class _MxcImageState extends State<MxcImage> {
     });
   }
 
+  int? _cacheDimensionFor(double? logical, BuildContext context) {
+    if (!widget.isThumbnail ||
+        logical == null ||
+        logical.isInfinite ||
+        logical <= 0) {
+      return null;
+    }
+    final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
+    final pixels = (logical * devicePixelRatio).round();
+    return pixels > 0 ? pixels : null;
+  }
+
   Future<void> _load(int generation) async {
     if (!mounted) return;
     final client =
@@ -368,44 +381,52 @@ class _MxcImageState extends State<MxcImage> {
     final event = widget.event;
 
     if (uri != null) {
-      final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
-      final width = widget.width;
-      final realWidth = width == null ? null : width * devicePixelRatio;
-      final height = widget.height;
-      final realHeight = height == null ? null : height * devicePixelRatio;
-      final forceStaticThumbnail = PowerSaveMode.isEnabled && widget.animated;
-      final effectiveIsThumbnail = widget.isThumbnail || forceStaticThumbnail;
+      final useUri = event == null || !event.isAttachmentEncrypted
+          ? true
+          : event.hasThumbnail &&
+                !event.isThumbnailEncrypted &&
+                uri == event.thumbnailMxcUrl;
+      if (useUri) {
+        final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
+        final width = widget.width;
+        final realWidth = width == null ? null : width * devicePixelRatio;
+        final height = widget.height;
+        final realHeight = height == null ? null : height * devicePixelRatio;
+        final forceStaticThumbnail = PowerSaveMode.isEnabled && widget.animated;
+        final effectiveIsThumbnail = widget.isThumbnail || forceStaticThumbnail;
 
-      // Some homeservers cannot rasterize SVG media into thumbnails.
-      // Use the original response when thumbnail generation is unsupported.
-      Uint8List remoteData;
-      try {
-        remoteData = await client.downloadMxcCached(
-          uri,
-          width: effectiveIsThumbnail ? (realWidth ?? 512) : realWidth,
-          height: effectiveIsThumbnail ? (realHeight ?? 512) : realHeight,
-          thumbnailMethod: widget.thumbnailMethod,
-          isThumbnail: effectiveIsThumbnail,
-          animated: _effectiveAnimated,
-        );
-      } catch (error, stackTrace) {
-        if (!effectiveIsThumbnail) rethrow;
-        Logs().d(
-          'Unable to load mxc thumbnail; trying original',
-          error,
-          stackTrace,
-        );
-        remoteData = await client.downloadMxcCached(
-          uri,
-          isThumbnail: false,
-          animated: _effectiveAnimated,
-        );
+        // Some homeservers cannot rasterize SVG media into thumbnails.
+        // Use the original response when thumbnail generation is unsupported.
+        Uint8List remoteData;
+        try {
+          remoteData = await client.downloadMxcCached(
+            uri,
+            width: effectiveIsThumbnail ? (realWidth ?? 512) : realWidth,
+            height: effectiveIsThumbnail ? (realHeight ?? 512) : realHeight,
+            thumbnailMethod: widget.thumbnailMethod,
+            isThumbnail: effectiveIsThumbnail,
+            animated: _effectiveAnimated,
+          );
+        } catch (error, stackTrace) {
+          if (!effectiveIsThumbnail) rethrow;
+          Logs().d(
+            'Unable to load mxc thumbnail; trying original',
+            error,
+            stackTrace,
+          );
+          remoteData = await client.downloadMxcCached(
+            uri,
+            isThumbnail: false,
+            animated: _effectiveAnimated,
+          );
+        }
+        if (!mounted || generation != _loadGeneration) return;
+        setState(() {
+          _imageData = remoteData;
+          _loadFailed = false;
+        });
+        return;
       }
-      if (!mounted || generation != _loadGeneration) return;
-      setState(() {
-        _imageData = remoteData;
-        _loadFailed = false;
-      });
     }
 
     if (event != null) {

@@ -68,6 +68,10 @@
     },
     "doNotSendIfCantClean": "Не отправлять неочищенные картинки",
     "doNotSendIfCantCleanDescription": "Не отправлять картинку, если не удаётся удалить метаданные EXIF",
+    "enableMetrics": "Включить аналитику",
+    "enableMetricsDescription": "Ежедневно отправлять пинг в Extera",
+    "analyticsOptInTitle": "Дайте нам знать, что проект жив",
+    "analyticsOptInMessage": "Включить отправку анонимной статистики использования? Мы собираем только язык приложения, версию приложения и платформу. Мы не собираем ваш Matrix ID, сообщения, контакты и другие личные данные.",
     "repeatPassword": "Повторите пароль",
     "@repeatPassword": {},
     "notAnImage": "Это не картинка.",
@@ -975,6 +979,10 @@
     "@customEmojisAndStickers": {},
     "customEmojisAndStickersBody": "Добавить или поделиться пользовательскими эмодзи или стикерами, которые могут быть применены в любом чате.",
     "@customEmojisAndStickersBody": {},
+    "clearRecentEmojis": "Очистить недавние эмодзи",
+    "@clearRecentEmojis": {},
+    "clearRecentEmojisConfirmation": "Очистить историю недавних эмодзи для этого аккаунта?",
+    "@clearRecentEmojisConfirmation": {},
     "emoteShortcode": "Код эмодзи",
     "@emoteShortcode": {
         "type": "String",
@@ -1072,6 +1080,16 @@
     },
     "fontSize": "Размер шрифта",
     "@fontSize": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "forgetChat": "Забыть чат",
+    "@forgetChat": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "forgetSpace": "Забыть пространство",
+    "@forgetSpace": {
         "type": "String",
         "placeholders": {}
     },
@@ -2513,6 +2531,11 @@
     },
     "youHaveBeenBannedFromThisChat": "Вы были забанены в этом чате",
     "@youHaveBeenBannedFromThisChat": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "youHaveBeenBannedFromThisSpace": "Вас забанили в этом пространстве",
+    "@youHaveBeenBannedFromThisSpace": {
         "type": "String",
         "placeholders": {}
     },
@@ -4370,5 +4393,6 @@
     "richPresenceApps": "Приложения с доступом",
     "richPresenceNoApps": "Приложения ещё не подключались",
     "richPresenceServerPort": "Ожидание приложений на порту {port}",
-    "hiddenMessage": "Сообщение скрыто"
+    "hiddenMessage": "Сообщение скрыто",
+    "profileInfoNotLoaded": "Часть информации профиля не загружена: пользователь игнорируется или забанен."
 }

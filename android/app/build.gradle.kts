@@ -43,7 +43,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
         isCoreLibraryDesugaringEnabled = true
     }
-
     signingConfigs {
        create("release") {
             keyAlias = "dummyAlias"

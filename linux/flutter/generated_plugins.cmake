@@ -12,7 +12,6 @@ list(APPEND FLUTTER_PLUGIN_LIST
   flutter_webrtc
   gtk
   handy_window
-  hotkey_manager_linux
   livekit_client
   open_file_linux
   pasteboard

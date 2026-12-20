@@ -7,6 +7,9 @@ abstract class AppConfig {
   static const String bannerProfileField = 'chat.commet.profile_banner';
 
   static const String aboutProfileField = 'xyz.extera.about';
+  static const String biographyProfileField = 'm.biography';
+  static const String unstableBiographyProfileField = 'gay.fomx.biography';
+  static const String commetBioProfileField = 'chat.commet.profile_bio';
   static const String updateCheckUrl =
       'https://source.extera.xyz/api/v1/repos/Extera/Extera/releases';
   static const String downloadUpdateUrl = 'https://extera.xyz/';
@@ -33,6 +36,8 @@ abstract class AppConfig {
   static const Color secondaryColor = Color(0xFF41a2bc);
   static String _privacyUrl =
       'https://source.extera.xyz/Extera/Extera/src/branch/main/PRIVACY.md';
+
+  static const String metricsUrl = 'https://metric.extera.xyz/ping';
 
   static String get privacyUrl => _privacyUrl;
   static const String website = 'https://extera.xyz';

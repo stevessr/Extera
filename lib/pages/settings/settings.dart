@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart' hide Category;
 
 import 'package:collection/collection.dart';
 import 'package:file_picker/file_picker.dart';
@@ -19,7 +19,9 @@ import 'package:extera_next/utils/client_profile_extension.dart';
 import 'package:extera_next/utils/file_selector.dart';
 import 'package:extera_next/utils/platform_infos.dart';
 import 'package:extera_next/utils/profile_field_capabilities.dart';
+import 'package:extera_next/utils/profile_bio.dart';
 import 'package:extera_next/utils/timezone_init.dart';
+import 'package:extera_next/widgets/adaptive_dialogs/show_bio_edit_dialog.dart';
 import 'package:extera_next/widgets/adaptive_dialogs/show_modal_action_popup.dart';
 import 'package:extera_next/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:extera_next/widgets/adaptive_dialogs/show_text_input_dialog.dart';
@@ -38,8 +40,7 @@ class Settings extends StatefulWidget {
 }
 
 class SettingsController extends State<Settings> {
-  Future<String?>? aboutFuture;
-  bool isQueryingAbout = false;
+  Future<ProfileBio?>? bioFuture;
 
   // Uri? bannerUrl;
   Future<String?>? bannerFuture;
@@ -48,24 +49,6 @@ class SettingsController extends State<Settings> {
 
   Future<String?>? timezoneFuture;
   bool hasTimezone = false;
-
-  Future<String?> _getAbout() async {
-    final client = Matrix.of(context).client;
-    try {
-      final aboutResponse = await client.getProfileField(
-        client.userID!,
-        AppConfig.aboutProfileField,
-      );
-      if (aboutResponse.containsKey(AppConfig.aboutProfileField) &&
-          aboutResponse[AppConfig.aboutProfileField] is String &&
-          aboutResponse[AppConfig.aboutProfileField].toString().length <= 256) {
-        return aboutResponse[AppConfig.aboutProfileField].toString();
-      }
-    } catch (ex) {
-      Logs().e("Failed to query About field", ex);
-    }
-    return null;
-  }
 
   Future<String?> _getBanner() async {
     final client = Matrix.of(context).client;
@@ -106,8 +89,6 @@ class SettingsController extends State<Settings> {
     return null;
   }
 
-  // bool aboutUpdated = false;
-
   Future<Profile>? profileFuture;
 
   void updateProfile() => setState(() {
@@ -115,9 +96,8 @@ class SettingsController extends State<Settings> {
     profileFuture = null;
   });
 
-  void updateAbout() => setState(() {
-    // aboutUpdated = true;
-    aboutFuture = null;
+  void updateBio() => setState(() {
+    bioFuture = null;
   });
 
   void updateBanner() => setState(() {
@@ -140,34 +120,74 @@ class SettingsController extends State<Settings> {
     return canModify;
   }
 
-  void setAboutAction() async {
-    if (!await _canModifyProfileField(AppConfig.aboutProfileField)) return;
-    final about = await aboutFuture;
-    final input = await showTextInputDialog(
-      useRootNavigator: false,
-      context: context,
-      title: L10n.of(context).editAbout,
-      message: L10n.of(context).editAboutDescription,
-      okLabel: L10n.of(context).ok,
-      cancelLabel: L10n.of(context).cancel,
-      initialText: about ?? "",
-      hintText: L10n.of(context).aboutExample,
-      maxLength: 256,
-      maxLines: 1,
+  Future<ProfileBio?> loadBio() async {
+    final client = Matrix.of(context).client;
+    final userId = client.userID;
+    if (userId == null) return null;
+    final profile = await client.getUserProfile(
+      userId,
+      maxCacheAge: const Duration(seconds: 1),
     );
-    if (input == null) return;
-    final matrix = Matrix.of(context);
+    return ProfileBio.fromAdditionalProperties(profile.additionalProperties);
+  }
+
+  void setBioAction() async {
+    final bio = await bioFuture;
+    if (!mounted) return;
+    final edited = await showBioEditDialog(
+      context: context,
+      initialText: bio?.text ?? '',
+    );
+    if (!mounted) return;
+    if (edited == null) return;
+    final text = edited.trim();
+    final client = Matrix.of(context).client;
+    final userId = client.userID;
+    if (userId == null) return;
     final success = await showFutureLoadingDialog(
       context: context,
-      future: () => matrix.client.setProfileField(
-        matrix.client.userID!,
-        AppConfig.aboutProfileField,
-        {AppConfig.aboutProfileField: input},
-      ),
+      future: () async {
+        if (text.isEmpty) {
+          await client.deleteProfileField(
+            userId,
+            AppConfig.biographyProfileField,
+          );
+          await client.deleteProfileField(
+            userId,
+            AppConfig.unstableBiographyProfileField,
+          );
+          await client.deleteProfileField(
+            userId,
+            AppConfig.commetBioProfileField,
+          );
+          await client.deleteProfileField(userId, AppConfig.aboutProfileField);
+        } else {
+          final fields = ProfileBio.buildFields(text, client);
+          // MSC4440 (stable + unstable prefix) plus the legacy extera and
+          // commet fields; markdown and emote shortcodes are already converted.
+          await client.setProfileField(
+            userId,
+            AppConfig.biographyProfileField,
+            {AppConfig.biographyProfileField: fields.extensible},
+          );
+          await client.setProfileField(
+            userId,
+            AppConfig.unstableBiographyProfileField,
+            {AppConfig.unstableBiographyProfileField: fields.extensible},
+          );
+          await client.setProfileField(
+            userId,
+            AppConfig.commetBioProfileField,
+            {AppConfig.commetBioProfileField: fields.commet},
+          );
+          await client.setProfileField(userId, AppConfig.aboutProfileField, {
+            'xyz.extera.about': text,
+          });
+        }
+      },
     );
-    if (success.error == null) {
-      updateAbout();
-    }
+    if (success.error != null) return;
+    updateBio();
   }
 
   void setTimezoneAction() async {
@@ -568,7 +588,7 @@ class SettingsController extends State<Settings> {
   Widget build(BuildContext context) {
     final client = Matrix.of(context).client;
     profileFuture ??= client.getProfileFromUserId(client.userID!);
-    aboutFuture ??= _getAbout();
+    bioFuture ??= loadBio();
     bannerFuture ??= _getBanner();
     timezoneFuture ??= _getTimezone();
 

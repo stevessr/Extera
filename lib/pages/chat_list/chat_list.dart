@@ -16,10 +16,12 @@ import 'package:extera_next/generated/l10n/l10n.dart';
 import 'package:extera_next/pages/chat_list/chat_list_view.dart';
 import 'package:extera_next/pages/chat_list/invite_dialog.dart';
 import 'package:extera_next/utils/adaptive_bottom_sheet.dart';
+import 'package:extera_next/utils/analytics.dart';
 import 'package:extera_next/utils/check_updates.dart';
 import 'package:extera_next/utils/localized_exception_extension.dart';
 import 'package:extera_next/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:extera_next/utils/matrix_sdk_extensions/msc4584_soft_ignore.dart';
+import 'package:extera_next/utils/membership_extension.dart';
 import 'package:extera_next/utils/platform_infos.dart';
 import 'package:extera_next/utils/show_scaffold_dialog.dart';
 import 'package:extera_next/utils/show_update_snackbar.dart';
@@ -149,10 +151,13 @@ class ChatListController extends State<ChatList>
       return;
     }
 
-    if (room.membership == Membership.ban) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(L10n.of(context).youHaveBeenBannedFromThisChat)),
-      );
+    // Banned rooms report Membership.leave on room level; check ban first.
+    if (room.isBanned) {
+      if (room.isSpace) {
+        setActiveSpace(room.id);
+        return;
+      }
+      context.go('/rooms/${room.id}');
       return;
     }
 
@@ -579,6 +584,7 @@ class ChatListController extends State<ChatList>
         ).backgroundPush?.setupPush(Matrix.of(context).widget.clients);
         UpdateNotifier.showUpdateSnackBar(context);
         checkForUpdates(context);
+        checkAnalytics(context);
       }
 
       // Workaround for system UI overlay style not applied on app start

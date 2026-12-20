@@ -9,6 +9,7 @@ import 'package:extera_next/pages/chat_list/unread_bubble.dart';
 import 'package:extera_next/utils/matrix_sdk_extensions/cached_localized_body.dart';
 import 'package:extera_next/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:extera_next/utils/matrix_sdk_extensions/room_space_children_extension.dart';
+import 'package:extera_next/utils/membership_extension.dart';
 import 'package:extera_next/utils/memoized_tile_cache.dart';
 import 'package:extera_next/utils/room_status_extension.dart';
 import 'package:extera_next/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
@@ -315,6 +316,15 @@ class ChatListItem extends StatelessWidget {
                     ),
                   ),
                   ChatCallIndicator(room: room),
+                  if (room.isBanned)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 4.0),
+                      child: Icon(
+                        Icons.block_outlined,
+                        size: 16,
+                        color: theme.colorScheme.error,
+                      ),
+                    ),
                   if (isMuted)
                     const Padding(
                       padding: EdgeInsets.only(left: 4.0),
@@ -429,7 +439,9 @@ class ChatListItem extends StatelessWidget {
                                   hideEdit: true,
                                   plaintextBody: true,
                                   removeMarkdown: true,
-                                  withSenderNamePrefix: !isDirectChat,
+                                  withSenderNamePrefix:
+                                      !isDirectChat ||
+                                      directChatMatrixId != lastEvent.senderId,
                                 ),
                             builder: (context, snapshot) => Row(
                               mainAxisSize: MainAxisSize.min,

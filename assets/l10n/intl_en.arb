@@ -58,6 +58,10 @@
     },
     "doNotSendIfCantClean": "Strictly no EXIF",
     "doNotSendIfCantCleanDescription": "Do not send the image if there was an error cleaning EXIF metadata",
+    "enableMetrics": "Enable metrics",
+    "enableMetricsDescription": "Send ping to Extera daily",
+    "analyticsOptInTitle": "Let us know the project is alive",
+    "analyticsOptInMessage": "Would you like to send anonymous usage stats? We collect only your app language, app version and platform. We do not collect your Matrix ID, messages, contacts or any other personal data.",
     "repeatPassword": "Repeat password",
     "@repeatPassword": {},
     "notAnImage": "Not an image file.",
@@ -965,6 +969,10 @@
     "@customEmojisAndStickers": {},
     "customEmojisAndStickersBody": "Add or share custom emojis or stickers which can be used in any chat.",
     "@customEmojisAndStickersBody": {},
+    "clearRecentEmojis": "Clear recent emojis",
+    "@clearRecentEmojis": {},
+    "clearRecentEmojisConfirmation": "Clear the recent emoji history for this account?",
+    "@clearRecentEmojisConfirmation": {},
     "emoteShortcode": "Emote shortcode",
     "@emoteShortcode": {
         "type": "String",
@@ -1062,6 +1070,16 @@
     },
     "fontSize": "Font size",
     "@fontSize": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "forgetChat": "Forget chat",
+    "@forgetChat": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "forgetSpace": "Forget space",
+    "@forgetSpace": {
         "type": "String",
         "placeholders": {}
     },
@@ -2534,6 +2552,11 @@
     },
     "youHaveBeenBannedFromThisChat": "You have been banned from this chat",
     "@youHaveBeenBannedFromThisChat": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "youHaveBeenBannedFromThisSpace": "You have been banned from this space",
+    "@youHaveBeenBannedFromThisSpace": {
         "type": "String",
         "placeholders": {}
     },
@@ -4445,5 +4468,7 @@
         }
     },
     "hiddenMessage": "Hidden message",
-    "@hiddenMessage": {}
+    "@hiddenMessage": {},
+    "profileInfoNotLoaded": "Some profile information was not loaded because this user is ignored or banned.",
+    "@profileInfoNotLoaded": {}
 }
